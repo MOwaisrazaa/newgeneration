@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bawany Traders | Premium & Smart Accessories</title>
+  <meta name="description" content="Shop the latest smartwatches, wireless earbuds, cables, chargers and smart home accessories in Pakistan. Fast delivery and cash on delivery.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="preloader-active">
+
+  <!-- ==========================================
+       PRELOADER / WELCOME SCREEN (ENHANCED TECH PRELOADER)
+       ========================================== -->
+  <div id="preloader">
+    <!-- Animated background particles -->
+    <div class="preloader-bg-particles">
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+      <span class="p-dot"></span>
+    </div>
+    
+    <div class="preloader-card">
+      <!-- HUD Tech Corners -->
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+      
+      <!-- Hologram Scanline -->
+      <div class="hologram-scanline"></div>
+
+      <div class="preloader-content">
+        <!-- Tech Spinner Rings + Logo -->
+        <div class="preloader-logo-wrapper">
+          <div class="spinner-ring outer-ring"></div>
+          <div class="spinner-ring inner-ring"></div>
+          <img src="images/logo.png" alt="Bawany Traders Logo" class="preloader-logo">
+          <div class="preloader-glow"></div>
+        </div>
+        
+        <div class="preloader-text">
+          <span class="preloader-title" id="preloaderTitle">
+            <span class="preloader-letter">B</span>
+            <span class="preloader-letter">A</span>
+            <span class="preloader-letter">W</span>
+            <span class="preloader-letter">A</span>
+            <span class="preloader-letter">N</span>
+            <span class="preloader-letter">Y</span>
+          </span>
+          <span class="preloader-subtitle">TRADERS OFFICIAL</span>
+        </div>
+        
+        <!-- Progress Bar & Percentage Counter -->
+        <div class="preloader-progress-box">
+          <div class="preloader-progress-container">
+            <div class="preloader-progress-bar"></div>
+          </div>
+          <div class="preloader-status">
+            <span class="preloader-loading-text">Connecting to Server...</span>
+            <span class="preloader-percentage" id="preloaderPercent">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HEADER SECTION
+       ========================================== -->
+  <header>
+    <!-- Top Bar Ticker -->
+    <div class="top-bar-ticker">
+      <div class="container">
+        <div class="ticker-left">
+          <a href="mailto:info@bawanytradersofficial.com"><i class="far fa-envelope"></i> info@bawanytradersofficial.com</a>
+        </div>
+        <div class="ticker-center">
+          <div class="ticker-wrapper">
+            <div class="ticker-text">JOIN OUR COMMUNITY GROUP TODAY - SEND YOUR NAME, CITY & AREA TO 0314-0270274</div>
+          </div>
+        </div>
+        <div class="ticker-right">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="main-nav">
+      <div class="container">
+        <!-- Hamburger Menu for Mobile -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="logo" id="brandLogo">
+          <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+          <div class="logo-text-wrapper">
+            <span class="logo-title">BAWANY</span>
+            <span class="logo-subtitle">TRADERS OFFICIAL</span>
+          </div>
+        </a>
+
+        <!-- Search Container -->
+        <div class="search-container">
+          <select class="search-category" id="searchCategory" aria-label="Select category filter">
+            <option>All Categories</option>
+            <option>Smart Watches</option>
+            <option>Audio / Earbuds</option>
+            <option>Charging & Cables</option>
+            <option>Smart Home</option>
+            <option>Car Accessories</option>
+          </select>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search for products, brands and more..." aria-label="Search inputs">
+          <button class="search-btn" id="searchBtn" aria-label="Execute search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <!-- Action Items (Wishlist, Cart, Account) -->
+        <div class="nav-actions">
+
+          <a href="wishlist.html" class="nav-action-item" id="wishlistAction">
+            <i class="far fa-heart"></i>
+            <span>Wishlist</span>
+            <span class="badge" id="wishlistBadge">4</span>
+          </a>
+          <a href="cart.html" class="nav-action-item" id="cartAction">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="badge" id="cartBadge">0</span>
+          </a>
+          <div class="nav-action-item" id="accountAction">
+            <i class="far fa-user"></i>
+            <span>Account</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Bar -->
+    <nav class="sub-nav">
+      <div class="container">
+        <!-- Category Dropdown Button -->
+        <div class="category-dropdown">
+          <button class="category-btn" id="categoryBtn">
+            <i class="fas fa-bars"></i>
+            <span>Shop by Categories</span>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </button>
+          <!-- Category Hover/Click Menu -->
+          <div class="category-menu" id="categoryMenu">
+            <a href="#"><i class="fas fa-laptop" style="margin-right: 10px; width: 15px;"></i> Electronics</a>
+            <a href="#"><i class="fas fa-clock" style="margin-right: 10px; width: 15px;"></i> Smart Watches</a>
+            <a href="#"><i class="fas fa-headphones" style="margin-right: 10px; width: 15px;"></i> Audio / Earbuds</a>
+            <a href="#"><i class="fas fa-bolt" style="margin-right: 10px; width: 15px;"></i> Charging & Cables</a>
+            <a href="#"><i class="fas fa-home" style="margin-right: 10px; width: 15px;"></i> Smart Home</a>
+            <a href="#"><i class="fas fa-car" style="margin-right: 10px; width: 15px;"></i> Car Accessories</a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="products.html">All Products</a>
+          
+          <a href="deals.html">Deals</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="track.html">Track Order</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Sidebar / Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+        <div class="logo-text-wrapper">
+          <span class="logo-title">BAWANY</span>
+          <span class="logo-subtitle">TRADERS OFFICIAL</span>
+        </div>
+      </a>
+      <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-menu">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="#">Best Sellers</a>
+        <a href="deals.html">Deals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="drawer-categories-title">Categories</div>
+      <div class="drawer-menu">
+        <a href="#">Smart Watches</a>
+        <a href="#">Audio / Earbuds</a>
+        <a href="#">Charging & Cables</a>
+        <a href="#">Smart Home</a>
+        <a href="#">Car Accessories</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HERO BANNER SECTION (CAROUSEL SLIDER)
+       ========================================== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-slider">
+        <div class="slide-track">
+          
+          <!-- Slide 1: Discover Premium Gadgets (Purple) -->
+          <div class="slide active">
+            <img src="images/hero-banner1.png" alt="Discover Premium Gadgets" class="slide-img">
+          </div>
+
+          <!-- Slide 2: Next-Gen Gadgets (Blue) -->
+          <div class="slide">
+            <img src="images/hero-banner2.jpg" alt="Next-Gen Gadgets For Smart Living" class="slide-img">
+          </div>
+
+          <!-- Slide 3: Must-Have Gadgets (Light) -->
+          <div class="slide">
+            <img src="images/hero-banner3.jpg" alt="Must-Have Gadgets for Everyday Life" class="slide-img">
+          </div>
+
+          <!-- Slide 4: Next-Level Gadgets (Green) -->
+          <div class="slide">
+            <img src="images/hero-banner4.jpg" alt="Next-Level Gadgets For Modern Living" class="slide-img">
+          </div>
+
+        </div>
+
+        <!-- Carousel Dots -->
+        <div class="carousel-dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <!-- Slider Arrows -->
+        <button class="slider-arrow prev-arrow" id="prevSlide" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-arrow next-arrow" id="nextSlide" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SHOP BY CATEGORY SECTION
+       ========================================== -->
+  <section class="category-section">
+    <div class="container">
+      <h2 class="section-title reveal-on-scroll">Shop by Category</h2>
+      
+      <div class="category-slider-wrapper reveal-on-scroll reveal-scale">
+        <!-- Minimalist Left Navigation Arrow -->
+        <button class="category-arrow prev" id="catPrevBtn" aria-label="Previous categories">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <!-- Scroll Slider Container -->
+        <div class="category-slider-container" id="categorySlider">
+          <div class="category-track">
+            
+            <!-- Group 1 -->
+            <div class="category-group">
+              <!-- Card 1: Smart Watches -->
+              <a href="products.html" class="category-card" id="catWatches1">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-watches.png" alt="Smart Watches">
+                </div>
+                <span class="category-title">Smart Watches</span>
+              </a>
+
+              <!-- Card 2: Audio / Earbuds -->
+              <a href="products.html" class="category-card" id="catAudio1">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-audio.png" alt="Audio / Earbuds">
+                </div>
+                <span class="category-title">Audio / Earbuds</span>
+              </a>
+
+              <!-- Card 3: Charging & Cables -->
+              <a href="products.html" class="category-card" id="catCharging1">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-charging.png" alt="Charging & Cables">
+                </div>
+                <span class="category-title">Charging & Cables</span>
+              </a>
+
+              <!-- Card 4: Smart Home -->
+              <a href="products.html" class="category-card" id="catSmartHome1">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-smarthome.png" alt="Smart Home">
+                </div>
+                <span class="category-title">Smart Home</span>
+              </a>
+
+              <!-- Card 5: Car Accessories -->
+              <a href="products.html" class="category-card" id="catCar1">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-car.png" alt="Car Accessories">
+                </div>
+                <span class="category-title">Car Accessories</span>
+              </a>
+            </div>
+
+            <!-- Group 2 (Duplicate for Seamless Infinite Loop) -->
+            <div class="category-group" aria-hidden="true">
+              <!-- Card 1: Smart Watches -->
+              <a href="products.html" class="category-card" id="catWatches2">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-watches.png" alt="Smart Watches">
+                </div>
+                <span class="category-title">Smart Watches</span>
+              </a>
+
+              <!-- Card 2: Audio / Earbuds -->
+              <a href="products.html" class="category-card" id="catAudio2">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-audio.png" alt="Audio / Earbuds">
+                </div>
+                <span class="category-title">Audio / Earbuds</span>
+              </a>
+
+              <!-- Card 3: Charging & Cables -->
+              <a href="products.html" class="category-card" id="catCharging2">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-charging.png" alt="Charging & Cables">
+                </div>
+                <span class="category-title">Charging & Cables</span>
+              </a>
+
+              <!-- Card 4: Smart Home -->
+              <a href="products.html" class="category-card" id="catSmartHome2">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-smarthome.png" alt="Smart Home">
+                </div>
+                <span class="category-title">Smart Home</span>
+              </a>
+
+              <!-- Card 5: Car Accessories -->
+              <a href="products.html" class="category-card" id="catCar2">
+                <div class="category-img-wrapper">
+                  <img src="images/cat-car.png" alt="Car Accessories">
+                </div>
+                <span class="category-title">Car Accessories</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Minimalist Right Navigation Arrow -->
+        <button class="category-arrow next" id="catNextBtn" aria-label="Next categories">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FEATURED PRODUCTS SECTION
+       ========================================== -->
+  <section class="section-padding">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="featured-header">
+        <h2>Featured Products</h2>
+        <a href="#" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" data-stagger="true">
+        
+        <!-- Product 1: Apple AirPods Pro 2 -->
+        <div class="product-card reveal-on-scroll" id="prodAirpods">
+          <span class="product-badge">-20%</span>
+          <button class="wishlist-btn-corner active" aria-label="Remove from wishlist"><i class="fas fa-heart"></i></button>
+          
+          <div class="product-img-wrapper">
+            <a href="product-detail.html?product=airpods">
+              <img src="images/prod-airpods.png" alt="Apple AirPods Pro 2nd Gen">
+            </a>
+          </div>
+          
+          <div class="product-info">
+            <h3 class="product-title"><a href="product-detail.html?product=airpods">Apple AirPods Pro 2nd Generation (USB-C)</a></h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="rating-count">(128)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-old">Rs. 49,999</span>
+              <span class="price-current">Rs. 39,999</span>
+            </div>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 2: Samsung Galaxy Watch 6 -->
+        <div class="product-card reveal-on-scroll" id="prodGalaxyWatch">
+          <span class="product-badge">-15%</span>
+          <button class="wishlist-btn-corner active" aria-label="Remove from wishlist"><i class="fas fa-heart"></i></button>
+          
+          <div class="product-img-wrapper">
+            <a href="product-detail.html?product=galaxywatch">
+              <img src="images/prod-galaxywatch.png" alt="Samsung Galaxy Watch 6 Classic">
+            </a>
+          </div>
+          
+          <div class="product-info">
+            <h3 class="product-title"><a href="product-detail.html?product=galaxywatch">Samsung Galaxy Watch 6 Classic 47mm</a></h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+              <span class="rating-count">(96)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-old">Rs. 59,999</span>
+              <span class="price-current">Rs. 50,999</span>
+            </div>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 3: Sony WF-1000XM5 -->
+        <div class="product-card reveal-on-scroll" id="prodSony">
+          <span class="product-badge">-18%</span>
+          <button class="wishlist-btn-corner active" aria-label="Remove from wishlist"><i class="fas fa-heart"></i></button>
+          
+          <div class="product-img-wrapper">
+            <a href="product-detail.html?product=sony">
+              <img src="images/prod-sony.png" alt="Sony WF-1000XM5 Wireless Earbuds">
+            </a>
+          </div>
+          
+          <div class="product-info">
+            <h3 class="product-title"><a href="product-detail.html?product=sony">Sony WF-1000XM5 Wireless Earbuds</a></h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="rating-count">(87)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-old">Rs. 44,999</span>
+              <span class="price-current">Rs. 36,999</span>
+            </div>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Product 4: Anker 737 Power Bank -->
+        <div class="product-card reveal-on-scroll" id="prodAnker">
+          <span class="product-badge">-22%</span>
+          <button class="wishlist-btn-corner active" aria-label="Remove from wishlist"><i class="fas fa-heart"></i></button>
+          
+          <div class="product-img-wrapper">
+            <a href="product-detail.html?product=anker">
+              <img src="images/prod-anker.png" alt="Anker 737 Power Bank">
+            </a>
+          </div>
+          
+          <div class="product-info">
+            <h3 class="product-title"><a href="product-detail.html?product=anker">Anker 737 Power Bank (PowerCore 24K)</a></h3>
+            <div class="product-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="rating-count">(72)</span>
+            </div>
+            <div class="product-price">
+              <span class="price-old">Rs. 29,999</span>
+              <span class="price-current">Rs. 23,499</span>
+            </div>
+            <button class="add-to-cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TRUST / VALUE PROPS SECTION
+       ========================================== -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-grid" data-stagger="true">
+        
+        <!-- Prop 1: Free Shipping -->
+        <div class="trust-item reveal-on-scroll">
+          <div class="trust-icon-wrapper">
+            <i class="fas fa-shipping-fast"></i>
+          </div>
+          <div class="trust-text">
+            <h4>Free Shipping Nationwide</h4>
+            <p>On all orders above Rs. 2,500</p>
+          </div>
+        </div>
+
+        <!-- Prop 2: 7-Day Replacement Warranty -->
+        <div class="trust-item reveal-on-scroll">
+          <div class="trust-icon-wrapper">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <div class="trust-text">
+            <h4>7-Day Replacement Warranty</h4>
+            <p>Hassle-free returns within 7 days</p>
+          </div>
+        </div>
+
+        <!-- Prop 3: 100% Authentic Products -->
+        <div class="trust-item reveal-on-scroll">
+          <div class="trust-icon-wrapper">
+            <i class="fas fa-check-shield"></i>
+          </div>
+          <div class="trust-text">
+            <h4>100% Authentic Products</h4>
+            <p>Sourced from official brands only</p>
+          </div>
+        </div>
+
+        <!-- Prop 4: Cash on Delivery -->
+        <div class="trust-item reveal-on-scroll">
+          <div class="trust-icon-wrapper">
+            <i class="fas fa-hand-holding-usd"></i>
+          </div>
+          <div class="trust-text">
+            <h4>Cash on Delivery</h4>
+            <p>Pay when you receive your order</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER SECTION (DARK THEME)
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top" data-stagger="true">
+        
+        <!-- Column 1: Brand details -->
+        <div class="footer-column footer-brand reveal-on-scroll">
+          <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+            <div class="logo-text-wrapper">
+              <span class="logo-title" style="color: var(--white);">BAWANY</span>
+              <span class="logo-subtitle">TRADERS OFFICIAL</span>
+            </div>
+          </a>
+          <p>Your trusted destination for the latest gadgets, electronics & smart accessories in Pakistan.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Useful Links -->
+        <div class="footer-column reveal-on-scroll">
+          <h3>Useful Links</h3>
+          <ul class="footer-links-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Service -->
+        <div class="footer-column reveal-on-scroll">
+          <h3>Customer Service</h3>
+          <ul class="footer-links-list">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Warranty Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="footer-column reveal-on-scroll">
+          <h3>Newsletter</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">Subscribe to get updates on new arrivals, exclusive deals & offers.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" id="newsletterInput" placeholder="Enter your email" required aria-label="Email address for subscription">
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe to newsletter">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom -->
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2026 Bawany Traders. All Rights Reserved.</p>
+          <p>Powered by <a href="https://snipezon.com" target="_blank" style="color: var(--primary-teal); text-decoration: none; font-weight: 600;">snipezon.com</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+/* ==========================================================================
+   BAWANY TRADERS - PROFESSIONAL IMAGE SKELETON LOADING SYSTEM
+   Lightweight, pure CSS shimmer, zero layout shift, accessibility-friendly
+   ========================================================================== */
+
+/* Shimmer Animation Keyframe */
+@keyframes bwt-skeleton-shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Base Skeleton Container */
+.skeleton-active,
+[data-image-skeleton].skeleton-active {
+    position: relative !important;
+    overflow: hidden !important;
+    background-color: #f1f5f9 !important;
+}
+
+/* Neutral Soft Light-Gray Shimmer Wave */
+.skeleton-active::after,
+[data-image-skeleton].skeleton-active::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        rgba(241, 245, 249, 0) 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(241, 245, 249, 0) 100%
+    ) !important;
+    animation: bwt-skeleton-shimmer 1.8s infinite ease-in-out !important;
+    pointer-events: none !important;
+    z-index: 5 !important;
+}
+
+/* When successfully loaded, remove shimmer wave cleanly */
+.skeleton-active.is-loaded::after,
+.is-loaded::after,
+[data-image-skeleton].is-loaded::after {
+    display: none !important;
+    animation: none !important;
+}
+
+.skeleton-active.is-loaded,
+[data-image-skeleton].is-loaded {
+    background-color: transparent !important;
+}
+
+/* Smooth Fade-in on Images */
+.skeleton-img {
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
+}
+
+/* Revealed states */
+.skeleton-active.is-loaded img,
+.skeleton-active.is-loaded .product-img-main,
+.skeleton-active.is-loaded .slide-img,
+.skeleton-active.is-loaded .bawany-banner__img,
+.is-loaded > .skeleton-img,
+.is-loaded a > .skeleton-img,
+.is-loaded picture > .skeleton-img,
+.skeleton-img.is-loaded {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Keep blurred decorative background hidden while skeleton is active */
+.skeleton-active .product-img-bg {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.35s ease !important;
+}
+
+.skeleton-active.is-loaded .product-img-bg {
+    opacity: 0.35 !important;
+    visibility: visible !important;
+}
+
+/* Error State: Stop shimmer, show graceful placeholder */
+.skeleton-active.is-error::after,
+.is-error::after,
+[data-image-skeleton].is-error::after {
+    display: none !important;
+    animation: none !important;
+}
+
+.skeleton-active.is-error,
+[data-image-skeleton].is-error {
+    background-color: #f8fafc !important;
+}
+
+.skeleton-active.is-error img,
+.is-error .skeleton-img,
+.is-error .product-img-main,
+.is-error .slide-img {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    display: none !important;
+}
+
+/* Clean Fallback Container */
+.skeleton-fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    background-color: #f8fafc;
+    color: #94a3b8;
+    z-index: 6;
+    pointer-events: none;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.is-error .skeleton-fallback {
+    display: flex !important;
+}
+
+.skeleton-fallback-icon {
+    width: 28px;
+    height: 28px;
+    stroke: #94a3b8;
+    opacity: 0.8;
+}
+
+.skeleton-fallback-text {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 0.02em;
+    user-select: none;
+}
+
+/* Category images circular skeleton support */
+.category-img-wrapper.skeleton-active {
+    border-radius: 50% !important;
+}
+
+.category-img-wrapper.skeleton-active::after {
+    border-radius: 50% !important;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-active::after,
+    [data-image-skeleton].skeleton-active::after {
+        animation: none !important;
+        display: none !important;
+    }
+    .skeleton-active,
+    [data-image-skeleton].skeleton-active {
+        background-color: #f1f5f9 !important;
+    }
+    .skeleton-img {
+        transition: none !important;
+    }
+}

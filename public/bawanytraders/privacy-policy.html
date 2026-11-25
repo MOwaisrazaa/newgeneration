@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Bawany Traders</title>
+  <meta name="description" content="Read the Bawany Traders Privacy Policy. Learn how we collect, use, protect, and manage your personal data when using our website and services.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER SECTION
+       ========================================== -->
+  <header>
+    <!-- Top Bar Ticker -->
+    <div class="top-bar-ticker">
+      <div class="container">
+        <div class="ticker-left">
+          <a href="mailto:info@bawanytradersofficial.com"><i class="far fa-envelope"></i> info@bawanytradersofficial.com</a>
+        </div>
+        <div class="ticker-center">
+          <div class="ticker-wrapper">
+            <div class="ticker-text">JOIN OUR COMMUNITY GROUP TODAY - SEND YOUR NAME, CITY & AREA TO 0314-0270274</div>
+          </div>
+        </div>
+        <div class="ticker-right">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="main-nav">
+      <div class="container">
+        <!-- Hamburger Menu for Mobile -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="logo" id="brandLogo">
+          <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+          <div class="logo-text-wrapper">
+            <span class="logo-title">BAWANY</span>
+            <span class="logo-subtitle">TRADERS OFFICIAL</span>
+          </div>
+        </a>
+
+        <!-- Search Container -->
+        <div class="search-container">
+          <select class="search-category" id="searchCategory" aria-label="Select category filter">
+            <option>All Categories</option>
+            <option>Smart Watches</option>
+            <option>Audio / Earbuds</option>
+            <option>Charging & Cables</option>
+            <option>Smart Home</option>
+            <option>Car Accessories</option>
+          </select>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search for products, brands and more..." aria-label="Search inputs">
+          <button class="search-btn" id="searchBtn" aria-label="Execute search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <!-- Action Items (Wishlist, Cart, Account) -->
+        <div class="nav-actions">
+
+          <a href="wishlist.html" class="nav-action-item" id="wishlistAction">
+            <i class="far fa-heart"></i>
+            <span>Wishlist</span>
+            <span class="badge" id="wishlistBadge">4</span>
+          </a>
+          <a href="cart.html" class="nav-action-item" id="cartAction">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="badge" id="cartBadge">0</span>
+          </a>
+          <div class="nav-action-item" id="accountAction">
+            <i class="far fa-user"></i>
+            <span>Account</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Bar -->
+    <nav class="sub-nav">
+      <div class="container">
+        <!-- Category Dropdown Button -->
+        <div class="category-dropdown">
+          <button class="category-btn" id="categoryBtn">
+            <i class="fas fa-bars"></i>
+            <span>Shop by Categories</span>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </button>
+          <!-- Category Hover/Click Menu -->
+          <div class="category-menu" id="categoryMenu">
+            <a href="#"><i class="fas fa-laptop" style="margin-right: 10px; width: 15px;"></i> Electronics</a>
+            <a href="#"><i class="fas fa-clock" style="margin-right: 10px; width: 15px;"></i> Smart Watches</a>
+            <a href="#"><i class="fas fa-headphones" style="margin-right: 10px; width: 15px;"></i> Audio / Earbuds</a>
+            <a href="#"><i class="fas fa-bolt" style="margin-right: 10px; width: 15px;"></i> Charging & Cables</a>
+            <a href="#"><i class="fas fa-home" style="margin-right: 10px; width: 15px;"></i> Smart Home</a>
+            <a href="#"><i class="fas fa-car" style="margin-right: 10px; width: 15px;"></i> Car Accessories</a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="products.html">All Products</a>
+          <a href="deals.html">Deals</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="track.html">Track Order</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Sidebar / Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+        <div class="logo-text-wrapper">
+          <span class="logo-title">BAWANY</span>
+          <span class="logo-subtitle">TRADERS OFFICIAL</span>
+        </div>
+      </a>
+      <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-menu">
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="#">Best Sellers</a>
+        <a href="deals.html">Deals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="drawer-categories-title">Categories</div>
+      <div class="drawer-menu">
+        <a href="#">Smart Watches</a>
+        <a href="#">Audio / Earbuds</a>
+        <a href="#">Charging & Cables</a>
+        <a href="#">Smart Home</a>
+        <a href="#">Car Accessories</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       BREADCRUMB SECTION
+       ========================================== -->
+  <div class="breadcrumb-container" style="padding: 15px 0 0 0; background-color: #ffffff;">
+    <div class="container">
+      <div class="about-breadcrumb" style="font-size: 0.85rem; color: #00969A; font-weight: 500;">
+        <a href="index.html" style="color: #00969A; text-decoration: none;">Home</a> 
+        <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin: 0 8px; color: #00969A;"></i> 
+        <span style="color: #4a5568;">Privacy Policy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HERO HEADER SECTION
+       ========================================== -->
+  <section class="privacy-hero-section" style="padding: 20px 0 40px 0; background-color: #ffffff;">
+    <div class="container">
+      <div class="privacy-hero-grid">
+        <div class="privacy-hero-content">
+          <h1 class="privacy-title">Privacy Policy</h1>
+          <span class="privacy-last-updated">Last Updated: May 20, 2026</span>
+          <p class="privacy-subtitle">Bawany Traders ("we", "our", or "us") respects your privacy and is committed to protecting your personal data.<br>This Privacy Policy explains how we collect, use, share, and protect your information when you use our website and services.</p>
+        </div>
+        <div class="privacy-hero-visual">
+          <img src="images/privacy-illustration.png" alt="Privacy Security Illustration" class="privacy-ill-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       POLICY CONTENT LAYOUT
+       ========================================== -->
+  <section class="privacy-content-section" style="padding: 0 0 60px 0; background-color: #f8fafc;">
+    <div class="container">
+      <div class="privacy-layout-grid">
+        
+        <!-- Left: Page Index Sidebar -->
+        <aside class="privacy-sidebar">
+          <div class="sidebar-card">
+            <h4 class="sidebar-title">In this page</h4>
+            <ul class="sidebar-menu">
+              <li><a href="#sec1">1. Information We Collect</a></li>
+              <li><a href="#sec2">2. How We Use Your Information</a></li>
+              <li><a href="#sec3">3. How We Share Your Information</a></li>
+              <li><a href="#sec4">4. Cookies & Tracking Technologies</a></li>
+              <li><a href="#sec5">5. Data Security</a></li>
+              <li><a href="#sec6">6. Your Rights and Choices</a></li>
+              <li><a href="#sec7">7. Data Retention</a></li>
+              <li><a href="#sec8">8. Children's Privacy</a></li>
+              <li><a href="#sec9">9. Third-Party Links</a></li>
+              <li><a href="#sec10">10. Changes to This Policy</a></li>
+              <li><a href="#sec11">11. Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Question Support Widget -->
+          <div class="sidebar-support-widget">
+            <div class="widget-icon-box"><i class="fas fa-headset"></i></div>
+            <h4>Have questions?</h4>
+            <p>We're here to help.</p>
+            <a href="contact.html" class="widget-btn">Contact Us</a>
+          </div>
+        </aside>
+
+        <!-- Right: Policy Detailed Accordions -->
+        <div class="privacy-accordions-container">
+          
+          <!-- Accordion 1 -->
+          <details class="policy-accordion" id="sec1" open>
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">1</span>
+                <span class="policy-heading">Information We Collect</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>We collect information you provide directly to us, such as your name, email address, phone number, shipping address, billing address, and payment information when you place an order or create an account.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 2 -->
+          <details class="policy-accordion" id="sec2">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">2</span>
+                <span class="policy-heading">How We Use Your Information</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>We use the information we collect to process your orders, provide customer support, improve our products and services, send order updates and promotional offers, and ensure a secure shopping experience.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 3 -->
+          <details class="policy-accordion" id="sec3">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">3</span>
+                <span class="policy-heading">How We Share Your Information</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>We do not sell your personal information. We may share your information with trusted service providers who assist us in operating our website and conducting our business, such as payment processors and delivery partners.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 4 -->
+          <details class="policy-accordion" id="sec4">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">4</span>
+                <span class="policy-heading">Cookies and Tracking Technologies</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>We use cookies and similar technologies to enhance your browsing experience, analyze website traffic, remember your preferences, and display relevant content and ads.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 5 -->
+          <details class="policy-accordion" id="sec5">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">5</span>
+                <span class="policy-heading">Data Security</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>We implement industry-standard security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 6 -->
+          <details class="policy-accordion" id="sec6">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">6</span>
+                <span class="policy-heading">Your Rights and Choices</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>You have the right to access, update, or delete your personal information. You can also opt out of marketing communications at any time.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 7 -->
+          <details class="policy-accordion" id="sec7">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">7</span>
+                <span class="policy-heading">Data Retention</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>We retain your personal information only for as long as necessary to fulfill the purposes outlined in this policy, unless a longer retention period is required by law.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 8 -->
+          <details class="policy-accordion" id="sec8">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">8</span>
+                <span class="policy-heading">Children's Privacy</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>Our website is not intended for children under the age of 13. We do not knowingly collect personal information from children.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 9 -->
+          <details class="policy-accordion" id="sec9">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">9</span>
+                <span class="policy-heading">Third-Party Links</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of those websites.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 10 -->
+          <details class="policy-accordion" id="sec10">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">10</span>
+                <span class="policy-heading">Changes to This Policy</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+            </div>
+          </details>
+
+          <!-- Accordion 11 -->
+          <details class="policy-accordion" id="sec11">
+            <summary class="policy-summary">
+              <div class="summary-left">
+                <span class="policy-number">11</span>
+                <span class="policy-heading">Contact Us</span>
+              </div>
+              <i class="fas fa-chevron-down policy-chevron"></i>
+            </summary>
+            <div class="policy-content">
+              <p>If you have any questions about this Privacy Policy, please contact us.</p>
+              
+              <!-- Contact Grid Panel inside Accordion -->
+              <div class="policy-contact-details">
+                <div class="policy-contact-item">
+                  <i class="far fa-envelope"></i>
+                  <span>Email: <a href="mailto:hello@bawanytraders.pk">hello@bawanytraders.pk</a></span>
+                </div>
+                <div class="policy-contact-item">
+                  <i class="fas fa-phone-alt"></i>
+                  <span>Phone: <a href="tel:03140270274">0314-0270274</a></span>
+                </div>
+                <div class="policy-contact-item">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>Address: Bawany Traders Official, Shop # F-6, Central Mall, Saddar, Karachi, Pakistan</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PROPS BAR SECTION
+       ========================================== -->
+  <section class="props-bar-section">
+    <div class="container">
+      <div class="props-bar">
+        <div class="prop-item">
+          <i class="fas fa-truck"></i>
+          <div class="prop-text">
+            <h6>Free Shipping Nationwide</h6>
+            <p>On all orders above Rs. 5,000</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-sync-alt"></i>
+          <div class="prop-text">
+            <h6>7-Day Replacement Warranty</h6>
+            <p>Hassle free replacement</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-award"></i>
+          <div class="prop-text">
+            <h6>100% Authentic Products</h6>
+            <p>Sourced directly from brands</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-hand-holding-usd"></i>
+          <div class="prop-text">
+            <h6>Cash on Delivery Available</h6>
+            <p>Pay when you receive</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER SECTION (DARK THEME)
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        
+        <!-- Column 1: Brand details -->
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+            <div class="logo-text-wrapper">
+              <span class="logo-title" style="color: var(--white);">BAWANY</span>
+              <span class="logo-subtitle">TRADERS OFFICIAL</span>
+            </div>
+          </a>
+          <p>Your trusted destination for the latest gadgets, electronics & smart accessories in Pakistan.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Useful Links -->
+        <div class="footer-column">
+          <h3>Useful Links</h3>
+          <ul class="footer-links-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Service -->
+        <div class="footer-column">
+          <h3>Customer Service</h3>
+          <ul class="footer-links-list">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Warranty Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="footer-column">
+          <h3>Newsletter</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">Subscribe to get updates on new arrivals, exclusive deals & offers.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" id="newsletterInput" placeholder="Enter your email" required aria-label="Email address for subscription">
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe to newsletter">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom -->
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2026 Bawany Traders. All Rights Reserved.</p>
+          <p>Powered by <a href="https://snipezon.com" target="_blank" style="color: var(--primary-teal); text-decoration: none; font-weight: 600;">snipezon.com</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

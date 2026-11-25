@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hot Deals | Bawany Traders</title>
+  <meta name="description" content="Discover unbeatable, limited-time hot deals on smart watches, earbuds, cables, smart home products, and accessories at Bawany Traders.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER SECTION
+       ========================================== -->
+  <header>
+    <!-- Top Bar Ticker -->
+    <div class="top-bar-ticker">
+      <div class="container">
+        <div class="ticker-left">
+          <a href="mailto:info@bawanytraders.com"><i class="far fa-envelope"></i> info@bawanytraders.com</a>
+        </div>
+        <div class="ticker-center">
+          <div class="ticker-wrapper">
+            <div class="ticker-text">JOIN OUR COMMUNITY GROUP TODAY - SEND YOUR NAME, CITY & AREA TO 0314-0270274</div>
+          </div>
+        </div>
+        <div class="ticker-right">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="main-nav">
+      <div class="container">
+        <!-- Hamburger Menu for Mobile -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="logo" id="brandLogo">
+          <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+          <div class="logo-text-wrapper">
+            <span class="logo-title">BAWANY</span>
+            <span class="logo-subtitle">TRADERS OFFICIAL</span>
+          </div>
+        </a>
+
+        <!-- Search Container -->
+        <div class="search-container">
+          <select class="search-category" id="searchCategory" aria-label="Select category filter">
+            <option>All Categories</option>
+            <option>Smart Watches</option>
+            <option>Audio / Earbuds</option>
+            <option>Charging & Cables</option>
+            <option>Smart Home</option>
+            <option>Car Accessories</option>
+          </select>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search for products, brands and more..." aria-label="Search inputs">
+          <button class="search-btn" id="searchBtn" aria-label="Execute search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <!-- Action Items (Wishlist, Cart, Account) -->
+        <div class="nav-actions">
+
+          <a href="wishlist.html" class="nav-action-item" id="wishlistAction">
+            <i class="far fa-heart"></i>
+            <span>Wishlist</span>
+            <span class="badge" id="wishlistBadge">4</span>
+          </a>
+          <a href="cart.html" class="nav-action-item" id="cartAction">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="badge" id="cartBadge">0</span>
+          </a>
+          <div class="nav-action-item" id="accountAction">
+            <i class="far fa-user"></i>
+            <span>Account</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Bar -->
+    <nav class="sub-nav">
+      <div class="container">
+        <!-- Category Dropdown Button -->
+        <div class="category-dropdown">
+          <button class="category-btn" id="categoryBtn">
+            <i class="fas fa-bars"></i>
+            <span>Shop by Categories</span>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </button>
+          <!-- Category Hover/Click Menu -->
+          <div class="category-menu" id="categoryMenu">
+            <a href="#"><i class="fas fa-laptop" style="margin-right: 10px; width: 15px;"></i> Electronics</a>
+            <a href="#"><i class="fas fa-clock" style="margin-right: 10px; width: 15px;"></i> Smart Watches</a>
+            <a href="#"><i class="fas fa-headphones" style="margin-right: 10px; width: 15px;"></i> Audio / Earbuds</a>
+            <a href="#"><i class="fas fa-bolt" style="margin-right: 10px; width: 15px;"></i> Charging & Cables</a>
+            <a href="#"><i class="fas fa-home" style="margin-right: 10px; width: 15px;"></i> Smart Home</a>
+            <a href="#"><i class="fas fa-car" style="margin-right: 10px; width: 15px;"></i> Car Accessories</a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="products.html">All Products</a>
+          <a href="deals.html" class="active">Deals</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="track.html">Track Order</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Sidebar / Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+        <div class="logo-text-wrapper">
+          <span class="logo-title">BAWANY</span>
+          <span class="logo-subtitle">TRADERS OFFICIAL</span>
+        </div>
+      </a>
+      <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-menu">
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="#">Best Sellers</a>
+        <a href="deals.html" class="active">Deals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="drawer-categories-title">Categories</div>
+      <div class="drawer-menu">
+        <a href="#">Smart Watches</a>
+        <a href="#">Audio / Earbuds</a>
+        <a href="#">Charging & Cables</a>
+        <a href="#">Smart Home</a>
+        <a href="#">Car Accessories</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       BREADCRUMB SECTION
+       ========================================== -->
+  <div class="breadcrumb-container" style="padding: 20px 0; background-color: #f8fafc; border-bottom: 1px solid var(--border-gray);">
+    <div class="container">
+      <div class="about-breadcrumb" style="font-size: 0.85rem; color: var(--text-muted);">
+        <a href="index.html" style="color: var(--text-muted); text-decoration: none;">Home</a> 
+        <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin: 0 8px;"></i> 
+        <span style="color: var(--dark-navy); font-weight: 600;">Deals</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       COMING SOON BANNER CARD
+       ========================================== -->
+  <section class="deals-banner-section" style="padding: 60px 0; background-color: #f8fafc;">
+    <div class="container">
+      <div class="deals-coming-soon-card reveal-on-scroll reveal-scale">
+        <div class="deals-cs-grid">
+          
+          <!-- Left Column (Content) -->
+          <div class="deals-cs-content">
+            <span class="deals-badge">Exciting Offers Ahead</span>
+            <h1 class="deals-main-title">Hot Deals <br><span>Coming Soon!</span></h1>
+            <p class="deals-subtitle">We're preparing exclusive discounts and unbeatable offers just for you.</p>
+            
+            <div class="deals-launch-box">
+              <span class="launch-label">Deals launch in:</span>
+              <div class="countdown-timer">
+                <div class="countdown-item">
+                  <span class="countdown-num" id="days">00</span>
+                  <span class="countdown-label"><i class="far fa-calendar-alt"></i> DAYS</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-num" id="hours">00</span>
+                  <span class="countdown-label"><i class="far fa-clock"></i> HOURS</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-num" id="minutes">00</span>
+                  <span class="countdown-label"><i class="far fa-clock"></i> MINUTES</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="countdown-num" id="seconds">00</span>
+                  <span class="countdown-label"><i class="far fa-clock"></i> SECONDS</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="deals-notify-box">
+              <p class="notify-title"><i class="far fa-bell"></i> Be the first to know when the best deals go live!</p>
+              <form class="deals-notify-form" id="dealsNotifyForm">
+                <input type="email" class="notify-input" placeholder="Enter your email address" required aria-label="Notify email address">
+                <button type="submit" class="notify-btn">Notify Me</button>
+              </form>
+              <span class="notify-subtext"><i class="fas fa-user-shield"></i> No spam, ever. Unsubscribe anytime.</span>
+            </div>
+          </div>
+          
+          <!-- Right Column (3D Visual) -->
+          <div class="deals-cs-visual">
+            <div class="deals-image-wrapper">
+              <img src="images/deals-illustration.png" alt="Hot Deals Coming Soon" class="deals-3d-img">
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="deals-progress-container">
+          <div class="progress-header">
+            <span><i class="fas fa-rocket"></i> Preparing Amazing Offers</span>
+            <span class="progress-percentage">78%</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" style="width: 78%;"></div>
+          </div>
+          <p class="progress-subtext">Our team is working hard to bring you the best value on top products.</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       DEALS FEATURES SECTION
+       ========================================== -->
+  <section class="deals-features-section" style="padding: 40px 0; background-color: var(--white); border-bottom: 1px solid var(--border-gray);">
+    <div class="container">
+      <div class="deals-features-row">
+        <!-- Feature 1 -->
+        <div class="deals-feature-card">
+          <div class="deals-feature-icon">
+            <i class="fas fa-tags"></i>
+          </div>
+          <div class="deals-feature-info">
+            <h5>Best Prices</h5>
+            <p>Unbeatable deals on top brands</p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="deals-feature-card">
+          <div class="deals-feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="deals-feature-info">
+            <h5>100% Authentic</h5>
+            <p>Original products you can trust</p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="deals-feature-card">
+          <div class="deals-feature-icon">
+            <i class="fas fa-truck"></i>
+          </div>
+          <div class="deals-feature-info">
+            <h5>Fast Delivery</h5>
+            <p>Quick & reliable shipping</p>
+          </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="deals-feature-card">
+          <div class="deals-feature-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div class="deals-feature-info">
+            <h5>Trusted Support</h5>
+            <p>We're here to help you always</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PROPS BAR SECTION
+       ========================================== -->
+  <section class="props-bar-section">
+    <div class="container">
+      <div class="props-bar">
+        <div class="prop-item">
+          <i class="fas fa-truck"></i>
+          <div class="prop-text">
+            <h6>Free Shipping Nationwide</h6>
+            <p>On all orders above Rs. 5,000</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-sync-alt"></i>
+          <div class="prop-text">
+            <h6>7-Day Replacement Warranty</h6>
+            <p>Hassle free replacement</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-award"></i>
+          <div class="prop-text">
+            <h6>100% Authentic Products</h6>
+            <p>Sourced directly from brands</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-hand-holding-usd"></i>
+          <div class="prop-text">
+            <h6>Cash on Delivery</h6>
+            <p>Pay when you receive</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER SECTION (DARK THEME)
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        
+        <!-- Column 1: Brand details -->
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+            <div class="logo-text-wrapper">
+              <span class="logo-title" style="color: var(--white);">BAWANY</span>
+              <span class="logo-subtitle">TRADERS OFFICIAL</span>
+            </div>
+          </a>
+          <p>Your trusted destination for the latest gadgets, electronics & smart accessories in Pakistan.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Useful Links -->
+        <div class="footer-column">
+          <h3>Useful Links</h3>
+          <ul class="footer-links-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Service -->
+        <div class="footer-column">
+          <h3>Customer Service</h3>
+          <ul class="footer-links-list">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Warranty Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="footer-column">
+          <h3>Newsletter</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">Subscribe to get updates on new arrivals, exclusive deals & offers.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" id="newsletterInput" placeholder="Enter your email" required aria-label="Email address for subscription">
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe to newsletter">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom -->
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2026 Bawany Traders. All Rights Reserved.</p>
+          <p>Powered by <a href="https://snipezon.com" target="_blank" style="color: var(--primary-teal); text-decoration: none; font-weight: 600;">snipezon.com</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

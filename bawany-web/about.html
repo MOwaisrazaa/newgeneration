@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Bawany Traders</title>
+  <meta name="description" content="Learn more about Bawany Traders, our journey, values, and why we are Pakistan's most trusted premium electronics flagship store.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       HEADER SECTION
+       ========================================== -->
+  <header>
+    <!-- Top Bar Ticker -->
+    <div class="top-bar-ticker">
+      <div class="container">
+        <div class="ticker-left">
+          <a href="mailto:info@bawanytraders.com"><i class="far fa-envelope"></i> info@bawanytraders.com</a>
+        </div>
+        <div class="ticker-center">
+          <div class="ticker-wrapper">
+            <div class="ticker-text">JOIN OUR COMMUNITY GROUP TODAY - SEND YOUR NAME, CITY & AREA TO 0314-0270274</div>
+          </div>
+        </div>
+        <div class="ticker-right">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="main-nav">
+      <div class="container">
+        <!-- Hamburger Menu for Mobile -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="logo" id="brandLogo">
+          <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+          <div class="logo-text-wrapper">
+            <span class="logo-title">BAWANY</span>
+            <span class="logo-subtitle">TRADERS OFFICIAL</span>
+          </div>
+        </a>
+
+        <!-- Search Container -->
+        <div class="search-container">
+          <select class="search-category" id="searchCategory" aria-label="Select category filter">
+            <option>All Categories</option>
+            <option>Smart Watches</option>
+            <option>Audio / Earbuds</option>
+            <option>Charging & Cables</option>
+            <option>Smart Home</option>
+            <option>Car Accessories</option>
+          </select>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search for products, brands and more..." aria-label="Search inputs">
+          <button class="search-btn" id="searchBtn" aria-label="Execute search">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <!-- Action Items (Wishlist, Cart, Account) -->
+        <div class="nav-actions">
+
+          <a href="wishlist.html" class="nav-action-item" id="wishlistAction">
+            <i class="far fa-heart"></i>
+            <span>Wishlist</span>
+            <span class="badge" id="wishlistBadge">4</span>
+          </a>
+          <a href="cart.html" class="nav-action-item" id="cartAction">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span class="badge" id="cartBadge">0</span>
+          </a>
+          <div class="nav-action-item" id="accountAction">
+            <i class="far fa-user"></i>
+            <span>Account</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Bar -->
+    <nav class="sub-nav">
+      <div class="container">
+        <!-- Category Dropdown Button -->
+        <div class="category-dropdown">
+          <button class="category-btn" id="categoryBtn">
+            <i class="fas fa-bars"></i>
+            <span>Shop by Categories</span>
+            <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
+          </button>
+          <!-- Category Hover/Click Menu -->
+          <div class="category-menu" id="categoryMenu">
+            <a href="#"><i class="fas fa-laptop" style="margin-right: 10px; width: 15px;"></i> Electronics</a>
+            <a href="#"><i class="fas fa-clock" style="margin-right: 10px; width: 15px;"></i> Smart Watches</a>
+            <a href="#"><i class="fas fa-headphones" style="margin-right: 10px; width: 15px;"></i> Audio / Earbuds</a>
+            <a href="#"><i class="fas fa-bolt" style="margin-right: 10px; width: 15px;"></i> Charging & Cables</a>
+            <a href="#"><i class="fas fa-home" style="margin-right: 10px; width: 15px;"></i> Smart Home</a>
+            <a href="#"><i class="fas fa-car" style="margin-right: 10px; width: 15px;"></i> Car Accessories</a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="products.html">All Products</a>
+        
+          <a href="deals.html">Deals</a>
+          <a href="about.html" class="active">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="track.html">Track Order</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Sidebar / Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-nav-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+        <div class="logo-text-wrapper">
+          <span class="logo-title">BAWANY</span>
+          <span class="logo-subtitle">TRADERS OFFICIAL</span>
+        </div>
+      </a>
+      <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-menu">
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="#">Best Sellers</a>
+        <a href="deals.html">Deals</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="drawer-categories-title">Categories</div>
+      <div class="drawer-menu">
+        <a href="#">Smart Watches</a>
+        <a href="#">Audio / Earbuds</a>
+        <a href="#">Charging & Cables</a>
+        <a href="#">Smart Home</a>
+        <a href="#">Car Accessories</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ABOUT HERO BANNER
+       ========================================== -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-breadcrumb">
+        <a href="index.html">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.75rem; margin: 0 5px;"></i> <span>About Us</span>
+      </div>
+      <h1 class="about-title-large">About<br><span class="text-teal">Bawany Traders</span></h1>
+      <div class="about-sep-line"></div>
+      <p class="about-hero-text">Your trusted destination for premium gadgets, electronics and smart accessories. We bring the latest technology to make your everyday life smarter and easier.</p>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       OUR STORY / WHO WE ARE
+       ========================================== -->
+  <section class="section-padding" style="background-color: var(--white);">
+    <div class="container">
+      <div class="about-content-grid">
+        
+        <!-- Showcase Image -->
+        <div class="about-img-container reveal-on-scroll reveal-left">
+          <img src="images/about-showcase.png" alt="Bawany Traders Flagship Store Showcase">
+        </div>
+
+        <!-- Story Text -->
+        <div class="about-text reveal-on-scroll reveal-right">
+          <span class="section-badge">OUR STORY</span>
+          <h2 class="about-section-heading">Built on Trust. Driven by Passion.</h2>
+          <p class="about-text-p">Bawany Traders was founded with a simple mission - to deliver 100% authentic technology products with a focus on quality, affordability and excellent customer service.</p>
+          <p class="about-text-p">From the latest smartwatches to must-have accessories, we carefully curate every product to ensure you get the best value and latest innovation under one roof.</p>
+          
+          <!-- Features list -->
+          <div class="about-feature-grid">
+            
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-award"></i></div>
+              <div class="about-feature-text">
+                <h5>100% Authentic</h5>
+                <p>Genuine products from trusted brands.</p>
+              </div>
+            </div>
+
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-tags"></i></div>
+              <div class="about-feature-text">
+                <h5>Best Prices</h5>
+                <p>Competitive prices and regular deals.</p>
+              </div>
+            </div>
+
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="about-feature-text">
+                <h5>Secure Shopping</h5>
+                <p>Safe payments and data protection.</p>
+              </div>
+            </div>
+
+            <div class="about-feature-item">
+              <div class="about-feature-icon"><i class="fas fa-headset"></i></div>
+              <div class="about-feature-text">
+                <h5>Customer Support</h5>
+                <p>We're here to help you every step of the way.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       STATS SECTION
+       ========================================== -->
+  <section class="about-stats-section">
+    <div class="container">
+      <div class="about-stats-card">
+        <div class="stat-col">
+          <div class="stat-number">10K+</div>
+          <div class="stat-title">Happy Customers</div>
+          <div class="stat-desc">Across Pakistan</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-number">500+</div>
+          <div class="stat-title">Products</div>
+          <div class="stat-desc">And Growing</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-number">4.8/5</div>
+          <div class="stat-title">Store Rating</div>
+          <div class="stat-desc">Based on Reviews</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-number">2,500+</div>
+          <div class="stat-title">Orders Delivered</div>
+          <div class="stat-desc">Successfully</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       OUR VALUES SECTION
+       ========================================== -->
+  <section class="section-padding" style="border-top: 1px solid var(--border-gray); background-color: #F8FAFC;">
+    <div class="container">
+      <span class="section-badge" style="display: block; text-align: center; margin: 0 auto 10px auto;">OUR VALUES</span>
+      <h2 class="section-title" style="text-align: center; margin-bottom: 40px; font-size: 2.2rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif;">What We Stand For</h2>
+      
+      <div class="values-grid">
+        
+        <div class="value-card-v2">
+          <div class="value-icon-v2"><i class="fas fa-gem"></i></div>
+          <h4>Quality First</h4>
+          <p>We never compromise on product quality.</p>
+        </div>
+
+        <div class="value-card-v2">
+          <div class="value-icon-v2"><i class="fas fa-users"></i></div>
+          <h4>Customer Focused</h4>
+          <p>You are at the heart of everything we do.</p>
+        </div>
+
+        <div class="value-card-v2">
+          <div class="value-icon-v2"><i class="fas fa-award"></i></div>
+          <h4>Integrity</h4>
+          <p>Honesty and transparency in every step.</p>
+        </div>
+
+        <div class="value-card-v2">
+          <div class="value-icon-v2"><i class="fas fa-rocket"></i></div>
+          <h4>Innovation</h4>
+          <p>Bringing the latest tech to your doorstep.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       OUR TEAM SECTION
+       ========================================== -->
+  <section class="section-padding" style="border-top: 1px solid var(--border-gray); background-color: var(--white);">
+    <div class="container">
+      <div class="about-team-grid">
+        
+        <!-- Team Text Info -->
+        <div class="about-team-info">
+          <span class="section-badge">OUR TEAM</span>
+          <h2 class="about-section-heading">The People Behind Bawany Traders</h2>
+          <p class="about-text-p">A dedicated team of tech enthusiasts working tirelessly to bring you the best gadgets and an unbeatable shopping experience.</p>
+          <button class="btn btn-teal" style="padding: 12px 30px; font-size: 1rem;">Get in Touch <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
+        </div>
+
+        <!-- Team Photo Image -->
+        <div class="team-img-container">
+          <img src="images/about-team.png" alt="Bawany Traders Official Operations Team">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PROPS BAR SECTION
+       ========================================== -->
+  <section class="props-bar-section">
+    <div class="container">
+      <div class="props-bar">
+        <div class="prop-item">
+          <i class="fas fa-truck"></i>
+          <div class="prop-text">
+            <h6>Free Shipping Nationwide</h6>
+            <p>On all orders above Rs. 5,000</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-sync-alt"></i>
+          <div class="prop-text">
+            <h6>7-Day Replacement Warranty</h6>
+            <p>Hassle free replacement</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-award"></i>
+          <div class="prop-text">
+            <h6>100% Authentic Products</h6>
+            <p>Sourced directly from brands</p>
+          </div>
+        </div>
+        <div class="prop-item">
+          <i class="fas fa-hand-holding-usd"></i>
+          <div class="prop-text">
+            <h6>Cash on Delivery</h6>
+            <p>Pay when you receive</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER SECTION (DARK THEME)
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        
+        <!-- Column 1: Brand details -->
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Bawany Traders" class="logo-img">
+            <div class="logo-text-wrapper">
+              <span class="logo-title" style="color: var(--white);">BAWANY</span>
+              <span class="logo-subtitle">TRADERS OFFICIAL</span>
+            </div>
+          </a>
+          <p>Your trusted destination for the latest gadgets, electronics & smart accessories in Pakistan.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Useful Links -->
+        <div class="footer-column">
+          <h3>Useful Links</h3>
+          <ul class="footer-links-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Service -->
+        <div class="footer-column">
+          <h3>Customer Service</h3>
+          <ul class="footer-links-list">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Warranty Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter -->
+        <div class="footer-column">
+          <h3>Newsletter</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">Subscribe to get updates on new arrivals, exclusive deals & offers.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" id="newsletterInput" placeholder="Enter your email" required aria-label="Email address for subscription">
+            <button type="submit" class="newsletter-btn" aria-label="Subscribe to newsletter">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom -->
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2024 Bawany Traders. All Rights Reserved.</p>
+          <p>Powered by <a href="https://snipezon.com" target="_blank" style="color: var(--primary-teal); text-decoration: none; font-weight: 600;">snipezon.com</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
