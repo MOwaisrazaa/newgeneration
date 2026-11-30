@@ -442,8 +442,10 @@ document.addEventListener('DOMContentLoaded', () => {
           const badges = document.querySelectorAll('#cartBadge, #cartCount, .cart-count-badge');
           badges.forEach(badge => {
             if (badge.closest('#cartAction, .nav-action-item, header, nav')) {
-              badge.textContent = data.cartCount;
-              badge.style.display = 'flex';
+              const nextCount = parseInt(data.cartCount, 10) || 0;
+              badge.textContent = nextCount;
+              badge.classList.toggle('ng-badge-hidden', nextCount <= 0);
+              badge.style.display = nextCount > 0 ? 'inline-flex' : 'none';
             }
           });
 
@@ -2079,8 +2081,16 @@ document.addEventListener('DOMContentLoaded', () => {
           // Clear cart indicators
           const cartBadge = document.getElementById('cartBadge');
           const mobCartBadge = document.querySelector('.mobile-nav-drawer #cartBadge');
-          if (cartBadge) cartBadge.innerText = '0';
-          if (mobCartBadge) mobCartBadge.innerText = '0';
+          if (cartBadge) {
+            cartBadge.innerText = '0';
+            cartBadge.classList.add('ng-badge-hidden');
+            cartBadge.style.display = 'none';
+          }
+          if (mobCartBadge) {
+            mobCartBadge.innerText = '0';
+            mobCartBadge.classList.add('ng-badge-hidden');
+            mobCartBadge.style.display = 'none';
+          }
           
           // Show Modal Overlay
           if (orderModal) {

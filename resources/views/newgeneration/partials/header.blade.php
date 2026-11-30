@@ -49,11 +49,11 @@
         <!-- Category Dropdown Button (Desktop 4-square white outline icon -> opens off-canvas sidebar) -->
         <div class="category-dropdown ng-desktop-only-cat">
           <button type="button" class="ng-cat-trigger-btn" id="categoryBtn" aria-label="Open categories &amp; navigation menu" title="Categories &amp; Menu" aria-expanded="false" aria-controls="mobileDrawer">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.2"></rect>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.2"></rect>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.2"></rect>
+              <circle cx="17" cy="17" r="3.5"></circle>
             </svg>
           </button>
           <!-- Category Menu -->
@@ -90,11 +90,48 @@
       <!-- Inline Navigation Links (Desktop) -->
       <nav class="ng-inline-nav-links" aria-label="Main navigation">
         <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
-        <a href="{{ route('bawany.collection') }}" class="{{ request()->routeIs('bawany.collection') ? 'active' : '' }}">All Products</a>
-        <a href="{{ route('bawany.deals') }}" class="{{ request()->routeIs('bawany.deals') ? 'active' : '' }}">Deals</a>
-        <a href="{{ route('bawany.about') }}" class="{{ request()->routeIs('bawany.about') ? 'active' : '' }}">About Us</a>
+        <a href="{{ route('bawany.collection') }}" class="{{ request()->routeIs('bawany.collection') && !request('category') ? 'active' : '' }}">All Products</a>
+        <div class="ng-nav-dropdown" id="ngProductCatDropdown">
+          <button type="button"
+                  class="ng-nav-dropdown-trigger {{ request('category') ? 'active' : '' }}"
+                  id="ngProductCatTrigger"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  aria-controls="ngProductCatPanel">
+            <span>Product Categories</span>
+            <svg class="ng-nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="ng-nav-dropdown-panel" id="ngProductCatPanel" role="menu" aria-label="Product Categories">
+            <div class="ng-nav-dropdown-list">
+              @foreach($headerCategories ?? [] as $cat)
+                @php
+                  $catImage = $cat->image_url;
+                  $isFallbackLogo = \Illuminate\Support\Str::endsWith($catImage, '/logo.png') && file_exists(public_path('bawanytraders/images/logo-dark.png'));
+                  $displayCatImage = $isFallbackLogo ? asset('bawanytraders/images/logo-dark.png') : $catImage;
+                  $fallbackCatImage = file_exists(public_path('bawanytraders/images/logo-dark.png'))
+                    ? asset('bawanytraders/images/logo-dark.png')
+                    : asset('bawanytraders/images/logo.png');
+                @endphp
+                <a href="{{ route('bawany.collection', ['category' => $cat->slug]) }}"
+                   class="ng-nav-cat-row {{ request('category') == $cat->slug ? 'active' : '' }}"
+                   role="menuitem">
+                  <span class="ng-nav-cat-thumb-wrap {{ $isFallbackLogo ? 'is-fallback' : '' }}">
+                    <img src="{{ $displayCatImage }}"
+                         alt="{{ $cat->name }}"
+                         class="ng-nav-cat-thumb {{ $isFallbackLogo ? 'is-fallback' : '' }}"
+                         onerror="this.onerror=null; this.src='{{ $fallbackCatImage }}'; this.classList.add('is-fallback'); this.parentElement.classList.add('is-fallback');">
+                  </span>
+                  <span class="ng-nav-cat-name">{{ $cat->name }}</span>
+                </a>
+              @endforeach
+            </div>
+          </div>
+        </div>
+        <span class="ng-nav-pending-link" aria-disabled="true" title="Wholesale &amp; Bulk Buying page pending">Wholesale &amp; Bulk Buying</span>
+        <span class="ng-nav-pending-link" aria-disabled="true" title="Reviews page pending">Reviews</span>
         <a href="{{ route('bawany.contact') }}" class="{{ request()->routeIs('bawany.contact') ? 'active' : '' }}">Contact Us</a>
-        <a href="{{ route('bawany.track-order') }}" class="{{ request()->routeIs('bawany.track-order') ? 'active' : '' }}">{{ store_setting('track_order_btn_label', 'Track Order') }}</a>
       </nav>
 
       <!-- Action Items (Search, Phone, Wishlist, Account, Cart — Clean White Outline Icons) -->
@@ -116,11 +153,15 @@
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
         </a>
+        @php
+          $initialWishlistCount = (int) \App\Services\WishlistService::getWishlistCount();
+          $initialCartCount = (int) ($cartCount ?? 0);
+        @endphp
         <a href="{{ route('bawany.wishlist') }}" class="nav-action-item" id="wishlistAction" aria-label="Wishlist" title="Wishlist">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <span class="badge" id="wishlistBadge">{{ \App\Services\WishlistService::getWishlistCount() }}</span>
+          <span class="badge{{ $initialWishlistCount <= 0 ? ' ng-badge-hidden' : '' }}" id="wishlistBadge"@if($initialWishlistCount <= 0) style="display: none;"@endif>{{ $initialWishlistCount }}</span>
         </a>
         @auth
           <div class="nav-action-item account-dropdown-container" id="accountDropdownContainer">
@@ -162,7 +203,7 @@
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
-          <span class="badge" id="cartBadge">{{ $cartCount ?? 0 }}</span>
+          <span class="badge{{ $initialCartCount <= 0 ? ' ng-badge-hidden' : '' }}" id="cartBadge"@if($initialCartCount <= 0) style="display: none;"@endif>{{ $initialCartCount }}</span>
         </a>
       </div>
     </div>
@@ -268,6 +309,20 @@
             <span>Deals</span>
           </div>
         </a>
+        <div class="sidebar-menu-item sidebar-menu-item--pending" aria-disabled="true" title="Wholesale &amp; Bulk Buying page pending">
+          <div class="menu-item-left">
+            <i class="fas fa-warehouse menu-item-icon"></i>
+            <span>Wholesale &amp; Bulk Buying</span>
+          </div>
+          <span class="sidebar-pending-tag">Soon</span>
+        </div>
+        <div class="sidebar-menu-item sidebar-menu-item--pending" aria-disabled="true" title="Reviews page pending">
+          <div class="menu-item-left">
+            <i class="fas fa-star menu-item-icon"></i>
+            <span>Reviews</span>
+          </div>
+          <span class="sidebar-pending-tag">Soon</span>
+        </div>
         <a href="{{ route('bawany.wishlist') }}" class="sidebar-menu-item {{ request()->routeIs('bawany.wishlist') ? 'active' : '' }}">
           <div class="menu-item-left">
             <i class="far fa-heart menu-item-icon"></i>
@@ -689,5 +744,155 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   }
+
+  // Phase 8: Product Categories Navbar Dropdown (independent of 4-square sidebar)
+  const catDropdown = document.getElementById('ngProductCatDropdown');
+  const catTrigger = document.getElementById('ngProductCatTrigger');
+  const catPanel = document.getElementById('ngProductCatPanel');
+
+  if (catDropdown && catTrigger && catPanel) {
+    let hoverCloseTimer = null;
+    let openedByHoverAt = 0;
+
+    const openCatDropdown = (fromHover = false) => {
+      if (hoverCloseTimer) {
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = null;
+      }
+      if (fromHover && !catDropdown.classList.contains('is-open')) {
+        openedByHoverAt = Date.now();
+      }
+      catDropdown.classList.add('is-open');
+      catTrigger.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeCatDropdown = (restoreFocus = false) => {
+      if (hoverCloseTimer) {
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = null;
+      }
+      openedByHoverAt = 0;
+      catDropdown.classList.remove('is-open');
+      catTrigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) {
+        catTrigger.focus();
+      }
+    };
+
+    catTrigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (catDropdown.classList.contains('is-open')) {
+        if (openedByHoverAt && (Date.now() - openedByHoverAt) < 400) {
+          openedByHoverAt = 0;
+          return;
+        }
+        closeCatDropdown();
+      } else {
+        openCatDropdown(false);
+      }
+    });
+
+    catDropdown.addEventListener('mouseenter', function () {
+      if (window.innerWidth > 992) {
+        openCatDropdown(true);
+      }
+    });
+
+    catDropdown.addEventListener('mouseleave', function () {
+      if (window.innerWidth > 992) {
+        hoverCloseTimer = setTimeout(function () {
+          closeCatDropdown();
+        }, 140);
+      }
+    });
+
+    catPanel.addEventListener('mouseenter', function () {
+      if (hoverCloseTimer) {
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = null;
+      }
+    });
+
+    const catItems = Array.from(catPanel.querySelectorAll('.ng-nav-cat-row'));
+    catItems.forEach(function (item, idx) {
+      item.addEventListener('click', function () {
+        closeCatDropdown();
+      });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          catItems[(idx + 1) % catItems.length].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          catItems[(idx - 1 + catItems.length) % catItems.length].focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          catItems[0].focus();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          catItems[catItems.length - 1].focus();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          closeCatDropdown(true);
+        }
+      });
+    });
+
+    catTrigger.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        openCatDropdown();
+        if (catItems.length > 0) {
+          catItems[0].focus();
+        }
+      } else if (e.key === 'Escape' && catDropdown.classList.contains('is-open')) {
+        e.preventDefault();
+        closeCatDropdown(true);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!catDropdown.contains(e.target)) {
+        closeCatDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && catDropdown.classList.contains('is-open')) {
+        closeCatDropdown(true);
+      }
+    });
+
+    const sidebarTrigger = document.getElementById('categoryBtn');
+    if (sidebarTrigger) {
+      sidebarTrigger.addEventListener('click', function () {
+        closeCatDropdown();
+      });
+    }
+  }
+
+  // Phase 10: Keep wishlist and cart badges hidden when count <= 0 across reactive updates
+  const syncBadgeVisibility = function (badge) {
+    if (!badge) return;
+    const count = parseInt((badge.textContent || '').trim(), 10);
+    if (!Number.isFinite(count) || count <= 0) {
+      badge.classList.add('ng-badge-hidden');
+      badge.style.display = 'none';
+    } else {
+      badge.classList.remove('ng-badge-hidden');
+      badge.style.display = 'inline-flex';
+    }
+  };
+
+  ['wishlistBadge', 'cartBadge'].forEach(function (id) {
+    const badgeEl = document.getElementById(id);
+    if (!badgeEl) return;
+    syncBadgeVisibility(badgeEl);
+    const observer = new MutationObserver(function () {
+      syncBadgeVisibility(badgeEl);
+    });
+    observer.observe(badgeEl, { childList: true, characterData: true, subtree: true });
+  });
 });
 </script>
