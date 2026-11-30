@@ -689,6 +689,462 @@
     </div>
   </section>
 
+  <!-- ==========================================
+       PHASE 17 — ADDITIONAL CATEGORY PRODUCT COLLECTIONS
+       ========================================== -->
+  @php
+    $fragranceItems = collect($fragranceProducts ?? $perfumeProducts ?? []);
+    $trendingItems = collect($trendingProducts ?? []);
+    $jewelryItems = collect($jewelryProducts ?? $accessoriesProducts ?? []);
+    $watchesItems = collect($smartWatchesProducts ?? []);
+  @endphp
+
+  <!-- SECTION A — TOP PICKS FRAGRANCES (Lavender Carousel) -->
+  <section class="ng-p17-section ng-p17-fragrances" aria-label="Top Picks Fragrances">
+    <div class="container ng-lv-panel ng-p17-panel">
+      <div class="ng-lv-heading-row ng-p17-heading-row">
+        <span class="ng-lv-line" aria-hidden="true"></span>
+        <h2 class="ng-lv-title ng-p17-title">Top Picks Fragrances</h2>
+        <span class="ng-lv-line" aria-hidden="true"></span>
+      </div>
+
+      <div class="ng-fc-carousel-wrap ng-p17-carousel-wrap">
+        <button type="button" class="ng-fc-carousel-arrow ng-p17-arrow prev" aria-label="Previous fragrances" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        @if($fragranceItems->count() > 0)
+          <div class="products-grid ng-fc-track ng-p17-track" data-stagger="true">
+            @foreach($fragranceItems as $prod)
+              @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+            @endforeach
+          </div>
+        @else
+          <div class="ng-lv-empty-state">
+            <p>Fragrance &amp; perfume products will appear here once a dedicated fragrance collection is configured.</p>
+          </div>
+        @endif
+
+        <button type="button" class="ng-fc-carousel-arrow ng-p17-arrow next" aria-label="Next fragrances" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ng-na-view-all-wrap ng-p17-view-all-wrap">
+        <a href="{{ route('bawany.collection') }}" class="ng-na-view-all-btn ng-p17-view-all-btn ng-lv-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION B — TRENDING NOW (Aqua Grid) -->
+  <section class="ng-p17-section ng-p17-trending" aria-label="Trending Now">
+    <div class="container ng-hs-panel ng-p17-panel">
+      <div class="ng-hs-heading-row ng-p17-heading-row">
+        <span class="ng-hs-line" aria-hidden="true"></span>
+        <h2 class="ng-hs-title ng-p17-title">Trending Now</h2>
+        <span class="ng-hs-line" aria-hidden="true"></span>
+      </div>
+
+      @if($trendingItems->count() > 0)
+        <div class="products-grid ng-na-grid ng-p17-grid" data-stagger="true">
+          @foreach($trendingItems->take(8) as $prod)
+            @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+          @endforeach
+        </div>
+      @else
+        <div class="ng-hs-empty-state">
+          <p>Trending products will appear here once a dedicated trending collection is configured.</p>
+        </div>
+      @endif
+
+      <div class="ng-na-view-all-wrap ng-p17-view-all-wrap">
+        <a href="{{ route('bawany.collection') }}" class="ng-na-view-all-btn ng-p17-view-all-btn ng-hs-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION C — ELEGANT JEWELRY & ACCESSORIES (Cream & Gold Grid) -->
+  <section class="ng-p17-section ng-p17-jewelry" aria-label="Elegant Jewelry &amp; Accessories">
+    <div class="container ng-na-panel ng-ymal-panel ng-p17-panel">
+      <div class="ng-na-heading-row ng-p17-heading-row">
+        <span class="ng-na-line" aria-hidden="true"></span>
+        <h2 class="ng-na-title ng-p17-title">Elegant Jewelry &amp; Accessories</h2>
+        <span class="ng-na-line" aria-hidden="true"></span>
+      </div>
+
+      @if($jewelryItems->count() > 0)
+        <div class="products-grid ng-na-grid ng-p17-grid" data-stagger="true">
+          @foreach($jewelryItems->take(8) as $prod)
+            @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+          @endforeach
+        </div>
+      @else
+        <div class="ng-ymal-empty-state">
+          <p>Jewelry &amp; accessories products will appear here once a dedicated jewelry collection is configured.</p>
+        </div>
+      @endif
+
+      <div class="ng-na-view-all-wrap ng-p17-view-all-wrap">
+        <a href="{{ route('bawany.collection') }}" class="ng-na-view-all-btn ng-p17-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION D — EXCLUSIVE WATCHES (Lavender Carousel) -->
+  <section class="ng-p17-section ng-p17-watches" aria-label="Exclusive Watches">
+    <div class="container ng-lv-panel ng-p17-panel">
+      <div class="ng-lv-heading-row ng-p17-heading-row">
+        <span class="ng-lv-line" aria-hidden="true"></span>
+        <h2 class="ng-lv-title ng-p17-title">Exclusive Watches</h2>
+        <span class="ng-lv-line" aria-hidden="true"></span>
+      </div>
+
+      <div class="ng-fc-carousel-wrap ng-p17-carousel-wrap">
+        <button type="button" class="ng-fc-carousel-arrow ng-p17-arrow prev" aria-label="Previous watches" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        @if($watchesItems->count() > 0)
+          <div class="products-grid ng-fc-track ng-p17-track" data-stagger="true">
+            @foreach($watchesItems as $prod)
+              @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+            @endforeach
+          </div>
+        @else
+          <div class="ng-lv-empty-state">
+            <p>Watches will appear here once watch products are available.</p>
+          </div>
+        @endif
+
+        <button type="button" class="ng-fc-carousel-arrow ng-p17-arrow next" aria-label="Next watches" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ng-na-view-all-wrap ng-p17-view-all-wrap">
+        <a href="{{ route('bawany.smartwatches') }}" class="ng-na-view-all-btn ng-p17-view-all-btn ng-lv-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 18 — SECTION A: WATCH & SHOP
+       ========================================== -->
+  @php
+    $watchAndShopItems = collect($watchAndShopProducts ?? [])->filter(function ($item) {
+      $videoUrl = is_array($item) ? ($item['video_url'] ?? '') : ($item->video_url ?? '');
+      return is_string($videoUrl) && preg_match('/\.(mp4|webm|ogg)(\?.*)?$/i', $videoUrl);
+    })->values();
+  @endphp
+
+  <section class="ng-watch-shop-section" aria-label="Watch &amp; Shop">
+    <div class="container ng-ws-container">
+      <div class="ng-ws-header">
+        <div class="ng-ws-heading-group">
+          <span class="ng-ws-eyebrow">IN MOTION</span>
+          <h2 class="ng-ws-title">Watch &amp; Shop</h2>
+        </div>
+        <div class="ng-ws-arrows">
+          <button type="button" class="ng-ws-arrow prev" id="ngWsPrev" aria-label="Previous videos" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="ng-ws-arrow next" id="ngWsNext" aria-label="Next videos" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      @if($watchAndShopItems->count() > 0)
+        <div class="ng-ws-track" id="ngWsTrack">
+          @foreach($watchAndShopItems as $wsItem)
+            @php
+              $wsSlug = is_array($wsItem) ? ($wsItem['slug'] ?? '') : ($wsItem->slug ?? '');
+              $wsName = is_array($wsItem) ? ($wsItem['name'] ?? '') : ($wsItem->name ?? '');
+              $wsVideo = is_array($wsItem) ? ($wsItem['video_url'] ?? '') : ($wsItem->video_url ?? '');
+              $wsPoster = is_array($wsItem) ? ($wsItem['image'] ?? '') : ($wsItem->image_url ?? '');
+              $wsReg = (float) (is_array($wsItem) ? ($wsItem['price'] ?? 0) : ($wsItem->regular_price ?? 0));
+              $wsSale = is_array($wsItem) ? ($wsItem['sale_price'] ?? null) : ($wsItem->sale_price ?? null);
+              $wsHasSale = !is_null($wsSale) && (float) $wsSale > 0 && $wsReg > 0 && (float) $wsSale < $wsReg;
+              $wsUrl = $wsSlug ? route('bawany.product', ['slug' => $wsSlug]) : route('bawany.collection');
+            @endphp
+            <article class="ng-ws-card">
+              <div class="ng-ws-video-wrap">
+                <video class="ng-ws-video"
+                       src="{{ $wsVideo }}"
+                       @if($wsPoster) poster="{{ $wsPoster }}" @endif
+                       muted
+                       loop
+                       playsinline
+                       preload="metadata"
+                       aria-label="{{ $wsName }} video"></video>
+
+                <button type="button" class="ng-ws-play-btn" aria-label="Play or pause {{ $wsName }} video">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                </button>
+
+                <button type="button" class="ng-ws-sound-btn" aria-pressed="false" aria-label="Toggle sound for {{ $wsName }}">
+                  <svg class="ng-ws-sound-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                  <span class="ng-ws-sound-label">OFF</span>
+                </button>
+
+                <div class="ng-ws-progress-track" aria-hidden="true">
+                  <div class="ng-ws-progress-bar"></div>
+                </div>
+              </div>
+
+              <a href="{{ $wsUrl }}" class="ng-ws-product-strip">
+                @if($wsPoster)
+                  <img src="{{ $wsPoster }}" alt="{{ $wsName }}" class="ng-ws-thumb" loading="lazy">
+                @endif
+                <div class="ng-ws-prod-meta">
+                  <h3 class="ng-ws-prod-name">{{ $wsName }}</h3>
+                  <div class="ng-ws-prod-price">
+                    @if($wsHasSale)
+                      <span class="ng-ws-price-old">Rs. {{ number_format($wsReg) }}</span>
+                      <span class="ng-ws-price-cur">Rs. {{ number_format((float) $wsSale) }}</span>
+                    @else
+                      <span class="ng-ws-price-cur">Rs. {{ number_format($wsReg) }}</span>
+                    @endif
+                  </div>
+                </div>
+              </a>
+            </article>
+          @endforeach
+        </div>
+      @else
+        <div class="ng-ws-empty-state">
+          <p>Product demonstration videos will appear here once direct HTML5 video assets are uploaded for products.</p>
+        </div>
+      @endif
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 18 — SECTION B: WHAT OUR CLIENTS SAY
+       ========================================== -->
+  @php
+    $clientReviews = collect($approvedReviews ?? $reviews ?? []);
+    $avatarColors = ['#D81B60', '#7B1FA2', '#1976D2', '#00897B', '#E65100', '#0097A7'];
+  @endphp
+
+  <section class="ng-reviews-section" aria-label="What Our Clients Say">
+    <div class="container ng-rv-container">
+      <div class="ng-rv-header">
+        <span class="ng-rv-badge">FEEDBACK</span>
+        <h2 class="ng-rv-title">WHAT OUR CLIENTS SAY</h2>
+        <p class="ng-rv-subtitle">Real stories and reviews from our valued customers</p>
+      </div>
+
+      @if($clientReviews->count() > 0)
+        <div class="ng-rv-track" id="ngRvTrack">
+          @foreach($clientReviews as $idx => $rev)
+            @php
+              $revAuthor = trim((string) (is_array($rev) ? ($rev['author'] ?? $rev['user_name'] ?? 'Customer') : ($rev->user->name ?? 'Customer')));
+              $revInitial = strtoupper(mb_substr($revAuthor, 0, 1));
+              $revRating = max(1, min(5, (int) (is_array($rev) ? ($rev['rating'] ?? 5) : ($rev->rating ?? 5))));
+              $revTitle = is_array($rev) ? ($rev['title'] ?? '') : ($rev->title ?? '');
+              $revBody = is_array($rev) ? ($rev['comment'] ?? $rev['review'] ?? '') : ($rev->comment ?? $rev->review ?? '');
+              $revDate = is_array($rev) ? ($rev['date'] ?? '') : (optional($rev->created_at)->format('d M Y') ?? '');
+              $revVerified = (bool) (is_array($rev) ? ($rev['verified_purchase'] ?? false) : ($rev->verified_purchase ?? false));
+              $revColor = $avatarColors[$idx % count($avatarColors)];
+            @endphp
+            <article class="ng-rv-card">
+              <div class="ng-rv-card-head">
+                <div class="ng-rv-avatar" style="background: {{ $revColor }};" aria-hidden="true">{{ $revInitial }}</div>
+                <div class="ng-rv-author-meta">
+                  <div class="ng-rv-author-name">{{ $revAuthor }}</div>
+                  <div class="ng-rv-rating-row">
+                    <span class="ng-rv-stars" aria-label="{{ $revRating }} out of 5 stars">
+                      @for($s = 1; $s <= 5; $s++)
+                        <i class="{{ $s <= $revRating ? 'fas' : 'far' }} fa-star"></i>
+                      @endfor
+                    </span>
+                    @if($revVerified)
+                      <span class="ng-rv-verified-pill">
+                        <i class="fas fa-check"></i> Verified
+                      </span>
+                    @endif
+                  </div>
+                </div>
+              </div>
+
+              <div class="ng-rv-quote-box">
+                @if(!empty($revTitle))
+                  <h3 class="ng-rv-quote-title">{{ $revTitle }}</h3>
+                @endif
+                <p class="ng-rv-quote-text">{{ $revBody }}</p>
+                <span class="ng-rv-quote-mark" aria-hidden="true">&ldquo;</span>
+              </div>
+
+              <div class="ng-rv-card-foot">
+                <span class="ng-rv-date">{{ $revDate }}</span>
+                @if($revVerified)
+                  <span class="ng-rv-verified-foot">Verified Purchase</span>
+                @endif
+              </div>
+            </article>
+          @endforeach
+        </div>
+      @else
+        <div class="ng-rv-empty-state">
+          <p>Approved customer reviews will appear here once customers submit product feedback.</p>
+        </div>
+      @endif
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.ng-p17-carousel-wrap').forEach(function (wrap) {
+        const track = wrap.querySelector('.ng-p17-track');
+        const prevBtn = wrap.querySelector('.ng-p17-arrow.prev');
+        const nextBtn = wrap.querySelector('.ng-p17-arrow.next');
+        if (!track || !prevBtn || !nextBtn) return;
+
+        const updateArrows = function () {
+          const hasOverflow = track.scrollWidth > track.clientWidth + 4;
+          prevBtn.hidden = !hasOverflow;
+          nextBtn.hidden = !hasOverflow;
+          if (hasOverflow) {
+            prevBtn.disabled = track.scrollLeft <= 2;
+            nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+          }
+        };
+
+        prevBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -Math.max(280, track.clientWidth * 0.75), behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          track.scrollBy({ left: Math.max(280, track.clientWidth * 0.75), behavior: 'smooth' });
+        });
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+        updateArrows();
+      });
+
+      // Phase 18: Watch & Shop Carousel, Sound Toggle & Real Progress Bar
+      const wsTrack = document.getElementById('ngWsTrack');
+      const wsPrev = document.getElementById('ngWsPrev');
+      const wsNext = document.getElementById('ngWsNext');
+      if (wsTrack && wsPrev && wsNext) {
+        const updateWsArrows = function () {
+          const hasOverflow = wsTrack.scrollWidth > wsTrack.clientWidth + 4;
+          wsPrev.disabled = !hasOverflow || wsTrack.scrollLeft <= 2;
+          wsNext.disabled = !hasOverflow || wsTrack.scrollLeft + wsTrack.clientWidth >= wsTrack.scrollWidth - 2;
+        };
+        wsPrev.addEventListener('click', function () {
+          wsTrack.scrollBy({ left: -Math.max(220, wsTrack.clientWidth * 0.75), behavior: 'smooth' });
+        });
+        wsNext.addEventListener('click', function () {
+          wsTrack.scrollBy({ left: Math.max(220, wsTrack.clientWidth * 0.75), behavior: 'smooth' });
+        });
+        wsTrack.addEventListener('scroll', updateWsArrows, { passive: true });
+        window.addEventListener('resize', updateWsArrows);
+        updateWsArrows();
+      }
+
+      const wsVideos = Array.from(document.querySelectorAll('.ng-ws-video'));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.ng-ws-card').forEach(function (card) {
+        const video = card.querySelector('.ng-ws-video');
+        const playBtn = card.querySelector('.ng-ws-play-btn');
+        const soundBtn = card.querySelector('.ng-ws-sound-btn');
+        const soundLabel = card.querySelector('.ng-ws-sound-label');
+        const progressBar = card.querySelector('.ng-ws-progress-bar');
+        if (!video) return;
+
+        if (playBtn) {
+          playBtn.addEventListener('click', function () {
+            if (video.paused) {
+              video.play().catch(function () {});
+            } else {
+              video.pause();
+            }
+          });
+        }
+
+        if (soundBtn && soundLabel) {
+          soundBtn.addEventListener('click', function () {
+            const enabling = video.muted;
+            if (enabling) {
+              wsVideos.forEach(function (other) {
+                if (other !== video) {
+                  other.muted = true;
+                  const otherCard = other.closest('.ng-ws-card');
+                  const otherBtn = otherCard?.querySelector('.ng-ws-sound-btn');
+                  const otherLbl = otherCard?.querySelector('.ng-ws-sound-label');
+                  if (otherBtn) otherBtn.setAttribute('aria-pressed', 'false');
+                  if (otherLbl) otherLbl.textContent = 'OFF';
+                }
+              });
+            }
+            video.muted = !enabling;
+            soundBtn.setAttribute('aria-pressed', enabling ? 'true' : 'false');
+            soundLabel.textContent = enabling ? 'ON' : 'OFF';
+            if (enabling && video.paused) {
+              video.play().catch(function () {});
+            }
+          });
+        }
+
+        if (progressBar) {
+          video.addEventListener('timeupdate', function () {
+            if (video.duration && Number.isFinite(video.duration)) {
+              progressBar.style.width = Math.min(100, (video.currentTime / video.duration) * 100) + '%';
+            }
+          });
+        }
+      });
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window && wsVideos.length > 0) {
+        const vidObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) {
+              entry.target.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+        wsVideos.forEach(function (v) { vidObs.observe(v); });
+      }
+    });
+  </script>
+
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const hsWrap = document.querySelector('.ng-hs-carousel-wrap');
