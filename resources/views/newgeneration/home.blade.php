@@ -508,6 +508,187 @@
     </div>
   </section>
 
+  <!-- ==========================================
+       SECTION A — HOME ESSENTIALS ORGANIZERS
+       ========================================== -->
+  @php
+    $homeEssentialsItems = collect($products ?? [])->filter(function ($p) {
+      $cat = strtolower((string) ($p['category_slug'] ?? ''));
+      return in_array($cat, ['home-accessories', 'home-essentials', 'storage-organization', 'organizers'], true);
+    })->take(8)->values();
+
+    $youMayAlsoLikeItems = collect($products ?? [])->slice(8, 8)->values();
+
+    $discoveryChips = [
+      ['label' => 'Smart Watches', 'q' => 'Watch', 'icon' => 'clock'],
+      ['label' => 'Earbuds', 'q' => 'Earbuds', 'icon' => 'headphones'],
+      ['label' => 'Table Lamp', 'q' => 'Lamp', 'icon' => 'sun'],
+      ['label' => 'Home Accessories', 'q' => 'Organizer', 'icon' => 'home'],
+      ['label' => 'Kids Accessories', 'q' => 'Kids', 'icon' => 'gift'],
+    ];
+  @endphp
+
+  <section class="ng-lavender-section" aria-label="Home Essentials Organizers">
+    <div class="container ng-lv-panel">
+      <div class="ng-lv-heading-row">
+        <span class="ng-lv-line" aria-hidden="true"></span>
+        <h2 class="ng-lv-title">Home Essentials Organizers</h2>
+        <span class="ng-lv-line" aria-hidden="true"></span>
+      </div>
+
+      @if($homeEssentialsItems->count() > 0)
+        <div class="products-grid ng-na-grid ng-lv-grid" data-stagger="true">
+          @foreach($homeEssentialsItems as $prod)
+            @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+          @endforeach
+        </div>
+      @else
+        <div class="ng-lv-empty-state">
+          <p>No Home Essentials items are currently available in this collection.</p>
+        </div>
+      @endif
+
+      <div class="ng-na-view-all-wrap">
+        <a href="{{ route('bawany.collection', ['category' => 'home-accessories']) }}" class="ng-na-view-all-btn ng-lv-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION B — YOU MAY ALSO LIKE
+       ========================================== -->
+  <section class="ng-ymal-section" aria-label="You May Also Like">
+    <div class="container ng-na-panel ng-ymal-panel">
+      <div class="ng-na-heading-row">
+        <span class="ng-na-line" aria-hidden="true"></span>
+        <h2 class="ng-na-title">You May Also Like</h2>
+        <span class="ng-na-line" aria-hidden="true"></span>
+      </div>
+
+      @if($youMayAlsoLikeItems->count() > 0)
+        <div class="products-grid ng-na-grid" data-stagger="true">
+          @foreach($youMayAlsoLikeItems as $prod)
+            @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+          @endforeach
+        </div>
+      @else
+        <div class="ng-ymal-empty-state">
+          <p>Explore our full catalog for more products.</p>
+        </div>
+      @endif
+
+      <div class="ng-na-view-all-wrap">
+        <a href="{{ route('bawany.collection') }}" class="ng-na-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION C — PRODUCT DISCOVERY SEARCH BANNER
+       ========================================== -->
+  <section class="ng-discovery-section" aria-label="Product Discovery Search">
+    <div class="container">
+      <div class="ng-discovery-banner">
+        <div class="ng-discovery-left">
+          <h2 class="ng-discovery-urdu" dir="rtl" lang="ur">تلاش کریں اپنی پسندیدہ اشیاء</h2>
+          <p class="ng-discovery-subtitle">Explore our products at the best prices</p>
+
+          <div class="ng-discovery-trending-label">
+            <span aria-hidden="true">&#128293;</span>
+            <span>POPULAR SEARCHES</span>
+          </div>
+
+          <div class="ng-discovery-chips">
+            @foreach($discoveryChips as $chip)
+              <a href="{{ route('bawany.collection', ['q' => $chip['q']]) }}" class="ng-discovery-chip">
+                @if($chip['icon'] === 'clock')
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                @elseif($chip['icon'] === 'headphones')
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                @elseif($chip['icon'] === 'sun')
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line></svg>
+                @elseif($chip['icon'] === 'home')
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                @else
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect></svg>
+                @endif
+                <span>{{ $chip['label'] }}</span>
+              </a>
+            @endforeach
+          </div>
+
+          <button type="button" class="ng-discovery-focus-btn" onclick="var i=document.getElementById('ngDiscoverySearchInput'); if(i){i.focus(); i.scrollIntoView({behavior:'smooth', block:'center'});}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search &rarr;</span>
+          </button>
+        </div>
+
+        <div class="ng-discovery-right">
+          <div class="ng-discovery-glass">
+            <div class="ng-discovery-glass-top">
+              <div class="ng-discovery-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="ng-discovery-badge">&#9733; Quick Search</span>
+            </div>
+
+            <form action="{{ route('bawany.collection') }}" method="GET" class="ng-discovery-form">
+              <span class="ng-discovery-input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="text"
+                     name="q"
+                     id="ngDiscoverySearchInput"
+                     class="ng-discovery-input"
+                     placeholder="Try searching for Smart Watches, Lamps, Earbuds..."
+                     aria-label="Search New Generation products"
+                     required>
+              <button type="submit" class="ng-discovery-submit">
+                <span>Search</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+
+            <div class="ng-discovery-preview">
+              <div class="ng-discovery-preview-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <div class="ng-discovery-preview-text">
+                <h4>Search products</h4>
+                <p>Discover smart gadgets, home essentials &amp; everyday accessories</p>
+              </div>
+            </div>
+
+            <div class="ng-discovery-mini-chips">
+              @foreach($discoveryChips as $chip)
+                <a href="{{ route('bawany.collection', ['q' => $chip['q']]) }}" class="ng-discovery-mini-chip">{{ $chip['label'] }}</a>
+              @endforeach
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const hsWrap = document.querySelector('.ng-hs-carousel-wrap');
