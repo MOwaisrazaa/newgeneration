@@ -95,8 +95,8 @@
         
         <div class="product-price">
             @if($isOnSale)
-                <span class="price-current" style="color: #0d9488; font-weight: 700;">Rs. {{ number_format($salePrice) }}</span>
-                <span class="price-old" style="color: #6b7280; text-decoration: line-through; margin-left: 6px; font-size: 0.85em;">Rs. {{ number_format($regularPrice) }}</span>
+                <span class="price-current">Rs. {{ number_format($salePrice) }}</span>
+                <span class="price-old">Rs. {{ number_format($regularPrice) }}</span>
             @else
                 <span class="price-current">Rs. {{ number_format($regularPrice) }}</span>
             @endif

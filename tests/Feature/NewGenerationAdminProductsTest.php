@@ -11,7 +11,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
-class BawanyAdminProductsTest extends TestCase
+class NewGenerationAdminProductsTest extends TestCase
 {
     use RefreshDatabase;
 

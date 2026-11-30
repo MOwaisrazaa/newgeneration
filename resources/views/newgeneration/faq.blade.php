@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Frequently Asked Questions | Bawany Traders Official')
+@section('title', 'Frequently Asked Questions | New Generation')
 
 @section('content')
 
@@ -16,7 +16,7 @@
   <section style="padding: 40px 0 60px;">
     <div class="container" style="max-width: 900px;">
       
-      <div style="background: linear-gradient(135deg, #0B1325 0%, #1A263E 100%); padding: 30px; border-radius: 16px; margin-bottom: 35px; color: var(--white); display: flex; justify-content: space-between; align-items: center;">
+      <div style="background: linear-gradient(135deg, #153D30 0%, #1A263E 100%); padding: 30px; border-radius: 16px; margin-bottom: 35px; color: var(--white); display: flex; justify-content: space-between; align-items: center;">
         <div>
           <h1 style="font-size: 1.8rem; margin-bottom: 8px;">Frequently Asked Questions</h1>
           <p style="opacity: 0.85; font-size: 0.95rem;">Find quick answers about delivery, payments, returns, and orders.</p>

@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Order Status — Bawany Traders Official')
+@section('title', 'Order Status — New Generation')
 
 @section('content')
 @php
@@ -297,7 +297,7 @@
                             Please complete your payment using the instructions below. Once verified, we will process your shipment.
                         </p>
                     @else
-                        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(13, 148, 136, 0.2); border: 1px solid #0d9488; color: #2dd4bf; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;">
+                        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(13, 148, 136, 0.2); border: 1px solid #176B4D; color: #2dd4bf; padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;">
                             <i class="fas fa-circle-check" data-lucide="check-circle" style="font-size: 0.88rem; width: 15px; height: 15px;"></i> ORDER CONFIRMED
                         </div>
                         <h1 style="font-size: 2.1rem; font-weight: 800; color: #ffffff; margin: 0 0 8px 0; line-height: 1.2;">Thank You! Your Order Has Been Confirmed.</h1>
@@ -308,7 +308,7 @@
                     @endif
                 </div>
 
-                <div class="bwt-hero-icon-box" style="width: 72px; height: 72px; border-radius: 50%; background: rgba(13, 148, 136, 0.2); border: 2px solid #0d9488; color: #2dd4bf; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 20px rgba(13, 148, 136, 0.4);">
+                <div class="bwt-hero-icon-box" style="width: 72px; height: 72px; border-radius: 50%; background: rgba(13, 148, 136, 0.2); border: 2px solid #176B4D; color: #2dd4bf; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 20px rgba(13, 148, 136, 0.4);">
                     <i class="fas {{ $statusTone === 'pending' ? 'fa-credit-card' : 'fa-check' }}" data-lucide="{{ $statusTone === 'pending' ? 'credit-card' : 'check' }}" style="font-size: 1.8rem; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"></i>
                 </div>
             </div>
@@ -316,9 +316,9 @@
 
         <!-- 2. PAYMENT INSTRUCTIONS BANNER (IF PENDING) -->
         @if(isset($message) && $message && $statusTone === 'pending')
-            <div class="bwt-payment-instructions" style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 5px solid #0d9488; border-radius: 16px; padding: 24px 28px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+            <div class="bwt-payment-instructions" style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 5px solid #176B4D; border-radius: 16px; padding: 24px 28px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-                    <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(13, 148, 136, 0.1); color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(13, 148, 136, 0.1); color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                         <i class="fas fa-circle-info" data-lucide="info" style="font-size: 1.1rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;"></i>
                     </div>
                     <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin: 0;">Payment Instructions</h3>
@@ -338,7 +338,7 @@
                 <!-- A. Order Information Card -->
                 <div class="bwt-confirm-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-                        <i class="fas fa-file-invoice" data-lucide="file-text" style="font-size: 1.25rem; width: 22px; height: 22px; color: #0d9488; display: flex; align-items: center; justify-content: center;"></i>
+                        <i class="fas fa-file-invoice" data-lucide="file-text" style="font-size: 1.25rem; width: 22px; height: 22px; color: #176B4D; display: flex; align-items: center; justify-content: center;"></i>
                         <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0;">Order Information</h3>
                     </div>
 
@@ -347,7 +347,7 @@
                         
                         <!-- Box 1: Order Number -->
                         <div class="bwt-info-box" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-box-archive" data-lucide="package" style="font-size: 1.1rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;"></i>
                             </div>
                             <div style="flex: 1; min-width: 0;">
@@ -358,7 +358,7 @@
 
                         <!-- Box 2: Order Date -->
                         <div class="bwt-info-box" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-calendar-days" data-lucide="calendar" style="font-size: 1.1rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;"></i>
                             </div>
                             <div style="flex: 1; min-width: 0;">
@@ -369,7 +369,7 @@
 
                         <!-- Box 3: Payment Method -->
                         <div class="bwt-info-box" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px; overflow: hidden;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px; overflow: hidden;">
                                 @if($pmLogo && file_exists(public_path(parse_url($pmLogo, PHP_URL_PATH))))
                                     <img src="{{ $pmLogo }}" alt="{{ $payMethodName }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                                 @else
@@ -386,7 +386,7 @@
 
                         <!-- Box 4: Delivery Method -->
                         <div class="bwt-info-box" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas {{ $isStorePickup ? 'fa-store' : 'fa-truck-fast' }}" data-lucide="{{ $isStorePickup ? 'store' : 'truck' }}" style="font-size: 1.1rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;"></i>
                             </div>
                             <div style="flex: 1; min-width: 0;">
@@ -397,7 +397,7 @@
 
                         <!-- Box 5: Shipping / Pickup Address (Full Width) -->
                         <div class="bwt-info-box full-width" style="grid-column: span 2; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas {{ $isStorePickup ? 'fa-store' : 'fa-location-dot' }}" data-lucide="{{ $isStorePickup ? 'store' : 'map-pin' }}" style="font-size: 1.1rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;"></i>
                             </div>
                             <div style="flex: 1; min-width: 0;">
@@ -409,7 +409,7 @@
                         <!-- Box 6 (Home Delivery only): Estimated Delivery -->
                         @if(!$isStorePickup)
                             <div class="bwt-info-box full-width" style="grid-column: span 2; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <div style="width: 36px; height: 36px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                     <i class="fas fa-clock" data-lucide="clock" style="font-size: 1.1rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;"></i>
                                 </div>
                                 <div style="flex: 1; min-width: 0;">
@@ -429,12 +429,12 @@
                 <div class="bwt-confirm-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
                     <div style="margin-bottom: 18px;">
                         <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;">We’re Here for You</h3>
-                        <p style="font-size: 0.85rem; color: #64748b; margin: 0;">Shop with confidence at Bawany Traders Official.</p>
+                        <p style="font-size: 0.85rem; color: #64748b; margin: 0;">Shop with confidence at New Generation.</p>
                     </div>
 
                     <div class="bwt-guarantees-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
                         <div class="bwt-guarantee-item" style="display: flex; align-items: flex-start; gap: 12px; background: #f8fafc; padding: 14px 16px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(13, 148, 136, 0.1); color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(13, 148, 136, 0.1); color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-shield-halved" data-lucide="shield-check" style="font-size: 1.15rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;"></i>
                             </div>
                             <div>
@@ -444,7 +444,7 @@
                         </div>
 
                         <div class="bwt-guarantee-item" style="display: flex; align-items: flex-start; gap: 12px; background: #f8fafc; padding: 14px 16px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(13, 148, 136, 0.1); color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(13, 148, 136, 0.1); color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-truck-fast" data-lucide="truck" style="font-size: 1.15rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;"></i>
                             </div>
                             <div>
@@ -454,7 +454,7 @@
                         </div>
 
                         <div class="bwt-guarantee-item" style="display: flex; align-items: flex-start; gap: 12px; background: #f8fafc; padding: 14px 16px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(13, 148, 136, 0.1); color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(13, 148, 136, 0.1); color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-headset" data-lucide="headphones" style="font-size: 1.15rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;"></i>
                             </div>
                             <div>
@@ -484,8 +484,8 @@
                                         <h4 style="font-size: 0.84rem; font-weight: 700; color: #0f172a; margin: 0 0 6px 0; line-height: 1.25; height: 2.5em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">{{ $recProduct->name }}</h4>
                                     </div>
                                     <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
-                                        <span style="font-size: 0.88rem; font-weight: 800; color: #0d9488;">PKR {{ number_format((float) ($recProduct->weekly_price ?? 0)) }}</span>
-                                        <a href="{{ $pRoute }}" style="width: 32px; height: 32px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #0d9488; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="View Product">
+                                        <span style="font-size: 0.88rem; font-weight: 800; color: #176B4D;">PKR {{ number_format((float) ($recProduct->weekly_price ?? 0)) }}</span>
+                                        <a href="{{ $pRoute }}" style="width: 32px; height: 32px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #176B4D; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="View Product">
                                             <i class="fas fa-cart-shopping" data-lucide="shopping-cart" style="font-size: 0.95rem; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center;"></i>
                                         </a>
                                     </div>
@@ -537,7 +537,7 @@
                         </div>
 
                         @if($discountVal > 0)
-                            <div style="display: flex; justify-content: space-between; color: #0d9488;">
+                            <div style="display: flex; justify-content: space-between; color: #176B4D;">
                                 <span>Discount {{ $couponCodeStr ? '(' . $couponCodeStr . ')' : '' }}</span>
                                 <span style="font-weight: 700;">- PKR {{ number_format($discountVal) }}</span>
                             </div>
@@ -547,7 +547,7 @@
 
                         <div style="display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; color: #0f172a;">
                             <span>Total</span>
-                            <span style="color: #0d9488;">PKR {{ number_format($finalVal) }}</span>
+                            <span style="color: #176B4D;">PKR {{ number_format($finalVal) }}</span>
                         </div>
                     </div>
                 </div>
@@ -558,7 +558,7 @@
                         $tRoute = route('bawany.track-order', array_filter(['order_number' => $orderNo, 'email' => $custEmail, 'phone' => $custPhone]));
                     @endphp
                     <!-- 1. Track Order Button (Primary Teal Button) -->
-                    <a href="{{ $tRoute }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; background: #0d9488; color: #ffffff; font-weight: 700; font-size: 0.95rem; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3); transition: background 0.2s;">
+                    <a href="{{ $tRoute }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; background: #176B4D; color: #ffffff; font-weight: 700; font-size: 0.95rem; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3); transition: background 0.2s;">
                         <i class="fas fa-location-dot" data-lucide="map-pin" style="font-size: 1.05rem; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;"></i>
                         Track Order
                     </a>
@@ -566,18 +566,18 @@
                     <!-- 2. Dual Stacked Buttons: Download Invoice & Print Receipt -->
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                         <a href="{{ route('orders.invoice', $order->id) }}" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; font-weight: 700; font-size: 0.85rem; border-radius: 10px; text-decoration: none; transition: all 0.2s;">
-                            <i class="fas fa-download" data-lucide="download" style="font-size: 0.95rem; width: 16px; height: 16px; color: #0d9488; display: flex; align-items: center; justify-content: center;"></i>
+                            <i class="fas fa-download" data-lucide="download" style="font-size: 0.95rem; width: 16px; height: 16px; color: #176B4D; display: flex; align-items: center; justify-content: center;"></i>
                             Download Invoice
                         </a>
 
                         <button type="button" onclick="window.print()" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; font-weight: 700; font-size: 0.85rem; border-radius: 10px; cursor: pointer; transition: all 0.2s;">
-                            <i class="fas fa-print" data-lucide="printer" style="font-size: 0.95rem; width: 16px; height: 16px; color: #0d9488; display: flex; align-items: center; justify-content: center;"></i>
+                            <i class="fas fa-print" data-lucide="printer" style="font-size: 0.95rem; width: 16px; height: 16px; color: #176B4D; display: flex; align-items: center; justify-content: center;"></i>
                             Print Receipt
                         </button>
                     </div>
 
                     <!-- 3. Continue Shopping Button -->
-                    <a href="{{ route('home') }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; background: #ffffff; border: 1px solid #0d9488; color: #0d9488; font-weight: 700; font-size: 0.9rem; border-radius: 10px; text-decoration: none; transition: all 0.2s;">
+                    <a href="{{ route('home') }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; background: #ffffff; border: 1px solid #176B4D; color: #176B4D; font-weight: 700; font-size: 0.9rem; border-radius: 10px; text-decoration: none; transition: all 0.2s;">
                         <i class="fas fa-bag-shopping" data-lucide="shopping-bag" style="font-size: 0.95rem; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center;"></i>
                         Continue Shopping
                     </a>
@@ -590,18 +590,18 @@
         <!-- 4. NEWSLETTER AREA -->
         <div class="bwt-confirm-newsletter-bar" style="margin-top: 36px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
             <div class="bwt-newsletter-info" style="display: flex; align-items: center; gap: 16px;">
-                <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(13, 148, 136, 0.1); border: 1px solid rgba(13, 148, 136, 0.2); color: #0d9488; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(13, 148, 136, 0.1); border: 1px solid rgba(13, 148, 136, 0.2); color: #176B4D; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <i class="fas fa-envelope-circle-check" data-lucide="mail-check" style="font-size: 1.4rem; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;"></i>
                 </div>
                 <div>
-                    <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin: 0 0 2px 0;">Stay Updated with Bawany Traders Official</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin: 0 0 2px 0;">Stay Updated with New Generation</h3>
                     <p style="font-size: 0.82rem; color: #64748b; margin: 0;">Subscribe to our newsletter for exclusive offers and new arrivals.</p>
                 </div>
             </div>
 
             <form class="bwt-newsletter-form" action="{{ route('home') }}" method="GET" style="display: flex; gap: 10px; flex: 1; max-width: 460px;">
                 <input type="email" placeholder="Enter your email address" required style="flex: 1; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; font-size: 0.88rem; background: #f8fafc;">
-                <button type="submit" style="padding: 12px 24px; background: #0d9488; color: #ffffff; font-weight: 700; font-size: 0.88rem; border: none; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background 0.2s;">
+                <button type="submit" style="padding: 12px 24px; background: #176B4D; color: #ffffff; font-weight: 700; font-size: 0.88rem; border: none; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background 0.2s;">
                     Subscribe
                 </button>
             </form>

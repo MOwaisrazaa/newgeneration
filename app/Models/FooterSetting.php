@@ -31,7 +31,7 @@ class FooterSetting extends Model
         $address = store_setting('footer_address') ?: store_setting('address_line_1', 'Shop # F-6, Central Mall, Saddar, Karachi, Pakistan');
 
         return new self([
-            'brand_name' => store_setting('public_store_name', store_setting('store_name', 'Bawany Traders Official')),
+            'brand_name' => store_setting('public_store_name', store_setting('store_name', 'New Generation')),
             'brand_tagline' => store_setting('store_tagline', 'Quality you can trust, happiness they deserve.'),
             'brand_description' => store_setting('footer_description', store_setting('short_store_description')),
             'facebook_url' => store_setting('facebook_enabled', '1') == '1' ? store_setting('facebook_url') : null,
@@ -42,7 +42,7 @@ class FooterSetting extends Model
             'address' => $address,
             'email' => $email,
             'phone' => $phone,
-            'copyright_name' => store_setting('copyright_name', 'Bawany Traders Official'),
+            'copyright_name' => store_setting('copyright_name', 'NEW GENERATION'),
             'copyright_url' => url('/'),
             'footer_text' => store_setting('copyright_text', 'All Rights Reserved.'),
         ]);

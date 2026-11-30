@@ -1,7 +1,7 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Contact Us | Bawany Traders Official')
-@section('meta_description', 'Contact Bawany Traders Official at Shop No. F-6, Central Mall (near Gull Plaza), Saddar, Karachi for product inquiries, order support and customer assistance.')
+@section('title', 'Contact Us | New Generation')
+@section('meta_description', 'Contact New Generation at Shop No. F-6, Central Mall (near Gull Plaza), Saddar, Karachi for product inquiries, order support and customer assistance.')
 
 @section('content')
 
@@ -28,7 +28,7 @@
         
         <!-- Info Card 1: Visit Office -->
         @php
-          $storeName = store_setting('public_store_name') ?: store_setting('store_name', 'BAWANY TRADERS OFFICIAL');
+          $storeName = store_setting('public_store_name') ?: store_setting('store_name', 'NEW GENERATION');
           $officeAddress = \App\Services\StoreSettingsService::getFormattedAddress();
         @endphp
         @if(!empty($officeAddress))

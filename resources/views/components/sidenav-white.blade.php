@@ -3,9 +3,9 @@
     <div class="container-fluid px-1">
         <a class="navbar-brand font-weight-bolder ms-lg-0 " href="{{ route('dashboard') }}">
             <picture>
-                <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="navbar-brand-img" style="height: 30px;" alt="Bawany Traders Official Logo" width="30" height="30" loading="lazy">
+                <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="navbar-brand-img" style="height: 30px;" alt="New Generation Logo" width="30" height="30" loading="lazy">
             </picture>
-            <span class="ms-1">Bawany Traders Official</span>
+            <span class="ms-1">New Generation</span>
         </a>
         <button class="navbar-toggler shadow-none ms-2" type="button" data-bs-toggle="collapse"
             data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">

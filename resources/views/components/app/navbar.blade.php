@@ -136,13 +136,13 @@
         <a class="navbar-brand d-flex align-items-center navbar-brand-link" href="{{ route('dashboard') }}">
             <span class="d-flex align-items-center justify-content-center rounded-circle p-1 me-2 logo-container">
                 <picture>
-                    <img src="{{ asset('bawanytraders/assets/favicon.png') }}" alt="Bawany Traders Official Logo" width="40" height="40" style="height: 40px; width: auto;">
+                    <img src="{{ asset('bawanytraders/assets/favicon.png') }}" alt="New Generation Logo" width="40" height="40" style="height: 40px; width: auto;">
                 </picture>
             </span>
             <div class="d-flex flex-column brand-text-container">
-                <span class="fw-bold navbar-accent d-none d-md-block brand-title">Bawany Traders Official</span>
+                <span class="fw-bold navbar-accent d-none d-md-block brand-title">New Generation</span>
                 <span class="text-muted small d-none d-md-block brand-subtitle">Little Essentials, Big Joy</span>
-                <span class="fw-bold navbar-accent d-block d-md-none brand-title-mobile">BAWANY</span>
+                <span class="fw-bold navbar-accent d-block d-md-none brand-title-mobile">NEW GENERATION</span>
             </div>
         </a>
 

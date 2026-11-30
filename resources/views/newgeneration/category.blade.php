@@ -1,4 +1,4 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
 @section('title', $pageTitle)
 @section('meta_description', $pageDescription)
@@ -21,7 +21,7 @@
     <div class="container">
       
       <!-- Category Banner -->
-      <div class="catalog-hero-banner" style="background: linear-gradient(135deg, #0B1325 0%, #1A263E 100%); padding: 35px; border-radius: 16px; margin-bottom: 35px; color: var(--white);">
+      <div class="catalog-hero-banner" style="background: linear-gradient(135deg, #153D30 0%, #1A263E 100%); padding: 35px; border-radius: 16px; margin-bottom: 35px; color: var(--white);">
         <h1 style="font-size: 2rem; margin-bottom: 8px;">{{ $collectionLabel }}</h1>
         <p style="opacity: 0.85; font-size: 0.95rem; margin: 0; max-width: 700px;">{{ $pageDescription }}</p>
       </div>
@@ -88,7 +88,7 @@
                 @if(!empty($prod['is_free']))
                   <span class="price-current" style="color: #2563eb; font-weight: 600;">FREE</span>
                 @elseif($hasCatSale)
-                  <span class="price-current" style="color: #0d9488; font-weight: 700;">Rs. {{ number_format($prod['sale_price']) }}</span>
+                  <span class="price-current" style="color: #176B4D; font-weight: 700;">Rs. {{ number_format($prod['sale_price']) }}</span>
                   <span class="price-old" style="color: #6b7280; text-decoration: line-through; margin-left: 6px; font-size: 0.85em;">Rs. {{ number_format($prod['price']) }}</span>
                 @else
                   <span class="price-current">Rs. {{ number_format($prod['price']) }}</span>

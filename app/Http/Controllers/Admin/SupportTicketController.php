@@ -323,7 +323,7 @@ class SupportTicketController extends Controller
             TicketMessage::create([
                 'ticket_id' => $ticket->id,
                 'user_id' => Auth::id(),
-                'sender_name' => Auth::user() ? Auth::user()->name : 'Bawany Traders Support',
+                'sender_name' => Auth::user() ? Auth::user()->name : 'New Generation Support',
                 'sender_email' => Auth::user() ? Auth::user()->email : 'support@bawanytradersofficial.com',
                 'is_admin_reply' => !$isInternalNote,
                 'is_internal_note' => $isInternalNote,

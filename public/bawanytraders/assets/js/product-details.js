@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bawany Traders Official - Dynamic Product Detail Page (PDP) Interactions & Loader
+   New Generation - Dynamic Product Detail Page (PDP) Interactions & Loader
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderProductData(p) {
         // Update Document Title
-        document.title = `${p.name} | Bawany Traders Official`;
+        document.title = `${p.name} | New Generation`;
 
         // Update Breadcrumb
         const breadcrumbCat = document.querySelector('.pdp-breadcrumb-list li:nth-child(5) a');

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bawany Traders Official - Design System & Custom CSS Stylesheet
+   New Generation - Design System & Custom CSS Stylesheet
    ========================================================================== */
 
 /* 1. Global Reset & Variables */
@@ -39,7 +39,7 @@
     --radius-lg: 16px;
 }
 
-/* Bawany Traders Official Custom Theme Scrollbar for Storefront */
+/* New Generation Custom Theme Scrollbar for Storefront */
 ::-webkit-scrollbar {
     width: 9px;
     height: 9px;
@@ -4389,7 +4389,7 @@ img {
         height: 20px;
     }
 
-    /* 3. Center: Bawany Traders Official Logo */
+    /* 3. Center: New Generation Logo */
     .brand-logo-link, .logo {
         max-width: 165px;
         margin: 0 auto;
@@ -5762,7 +5762,7 @@ img {
 }
 
 /* ==========================================================================
-   Storefront Floating Product Action Card (Bawany Traders Official Premium Theme)
+   Storefront Floating Product Action Card (New Generation Premium Theme)
    ========================================================================== */
 #storefront-toast-container {
     position: fixed;
@@ -6175,9 +6175,9 @@ img {
 }
 
 /* ==========================================================================
-   Page Banner Component (.bawany-banner)
+   Page Banner Component (.ng-banner)
    ========================================================================== */
-.bawany-banner {
+.ng-banner {
     position: relative;
     width: 100%;
     min-height: 280px;
@@ -6187,7 +6187,7 @@ img {
     background-color: var(--primary-bg, #1a1a1a);
 }
 
-.bawany-banner__img {
+.ng-banner__img {
     position: absolute;
     top: 0;
     left: 0;
@@ -6197,7 +6197,7 @@ img {
     z-index: 1;
 }
 
-.bawany-banner__overlay {
+.ng-banner__overlay {
     position: absolute;
     top: 0;
     left: 0;
@@ -6207,32 +6207,32 @@ img {
     z-index: 2;
 }
 
-.bawany-banner__inner {
+.ng-banner__inner {
     position: relative;
     z-index: 3;
     padding: 3rem 1.5rem;
 }
 
-.bawany-banner__content {
+.ng-banner__content {
     max-width: 700px;
 }
 
-.bawany-banner--center .bawany-banner__content {
+.ng-banner--center .ng-banner__content {
     margin: 0 auto;
     text-align: center;
 }
 
-.bawany-banner--left .bawany-banner__content {
+.ng-banner--left .ng-banner__content {
     margin-right: auto;
     text-align: left;
 }
 
-.bawany-banner--right .bawany-banner__content {
+.ng-banner--right .ng-banner__content {
     margin-left: auto;
     text-align: right;
 }
 
-.bawany-banner__eyebrow {
+.ng-banner__eyebrow {
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -6241,7 +6241,7 @@ img {
     margin-bottom: 0.5rem;
 }
 
-.bawany-banner__title {
+.ng-banner__title {
     font-size: 2.25rem;
     font-weight: 800;
     line-height: 1.25;
@@ -6249,24 +6249,24 @@ img {
     margin-bottom: 0.75rem;
 }
 
-.bawany-banner__text {
+.ng-banner__text {
     font-size: 1.05rem;
     color: rgba(255, 255, 255, 0.85);
     margin-bottom: 1.25rem;
 }
 
-.bawany-banner__actions {
+.ng-banner__actions {
     display: flex;
     gap: 1rem;
     align-items: center;
 }
 
-.bawany-banner--center .bawany-banner__actions {
+.ng-banner--center .ng-banner__actions {
     justify-content: center;
 }
 
 /* ==========================================================================
-   Order Confirmation & Order Information Cards Grid (Bawany Traders Official Theme)
+   Order Confirmation & Order Information Cards Grid (New Generation Theme)
    ========================================================================== */
 .gt-order-info-cards-grid {
     display: grid;
@@ -6781,7 +6781,7 @@ img {
 
 
 /* ==========================================
-   About Us Page Styles (Migrated from bawany-web)
+   About Us Page Styles (Migrated from newgeneration-web)
    ========================================== */
 .about-hero {
   background: linear-gradient(rgba(11, 19, 37, 0.65), rgba(11, 19, 37, 0.85)), url('/bawanytraders/images/about-hero-bg.png') no-repeat center center / cover;
@@ -7152,7 +7152,7 @@ img {
 }
 
 /* ==========================================
-   Deals Page Styles (Migrated from bawany-web)
+   Deals Page Styles (Migrated from newgeneration-web)
    ========================================== */
 .deals-coming-soon-card {
   background: linear-gradient(135deg, #020b1e, #0a1f3d);
@@ -7603,7 +7603,7 @@ img {
 /* ==========================================
    TOP-RIGHT ADDED TO CART POPUP TOAST
    ========================================== */
-.bawany-cart-popup-toast {
+.ng-cart-popup-toast {
     position: fixed;
     top: 85px;
     right: 24px;
@@ -7623,7 +7623,7 @@ img {
     pointer-events: none;
 }
 
-.bawany-cart-popup-toast.active {
+.ng-cart-popup-toast.active {
     opacity: 1;
     transform: translateX(0);
     pointer-events: auto;
@@ -7753,7 +7753,7 @@ img {
 }
 
 @media (max-width: 576px) {
-    .bawany-cart-popup-toast {
+    .ng-cart-popup-toast {
         top: 75px;
         right: 16px;
         left: 16px;

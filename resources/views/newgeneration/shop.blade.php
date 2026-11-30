@@ -1,7 +1,7 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'All Products | Bawany Traders Official')
-@section('meta_description', 'Explore all products at Bawany Traders Official – smart gadgets, home essentials, kitchen accessories, kids items, storage solutions and everyday products with reliable delivery across Pakistan.')
+@section('title', 'All Products | New Generation')
+@section('meta_description', 'Explore all products at New Generation – smart gadgets, home essentials, kitchen accessories, kids items, storage solutions and everyday products with reliable delivery across Pakistan.')
 
 @section('content')
 
@@ -19,7 +19,7 @@
     <div class="container">
       
       <!-- Catalog Banner -->
-      <div class="catalog-hero-banner" style="background: linear-gradient(135deg, #0B1325 0%, #1A263E 100%); padding: 30px 35px; border-radius: 16px; margin-bottom: 30px; color: var(--white); display: flex; justify-content: space-between; align-items: center;">
+      <div class="catalog-hero-banner" style="background: linear-gradient(135deg, #153D30 0%, #1A263E 100%); padding: 30px 35px; border-radius: 16px; margin-bottom: 30px; color: var(--white); display: flex; justify-content: space-between; align-items: center;">
         <div>
           <h1 style="font-size: 1.5rem; margin-bottom: 8px;">Explore Our Complete Collection</h1>
           <p style="opacity: 0.85; font-size: 0.95rem; margin: 0;">Shop premium smart accessories in Pakistan.</p>
@@ -71,7 +71,7 @@
         <main class="catalog-main">
           
           @if($searchQuery)
-            <div style="margin-bottom: 20px; background: #eef9f9; padding: 12px 20px; border-radius: 8px; color: var(--primary-teal); border-left: 4px solid var(--primary-teal);">
+            <div style="margin-bottom: 20px; background: #EAF5F1; padding: 12px 20px; border-radius: 8px; color: var(--primary-teal); border-left: 4px solid var(--primary-teal);">
               Showing search results for "<strong>{{ $searchQuery }}</strong>"
             </div>
           @endif
@@ -174,7 +174,7 @@
 
           <!-- Pagination Container -->
           <div style="margin-top: 40px;">
-            {{ $products->links('bawanytraders.components.pagination') }}
+            {{ $products->links('newgeneration.components.pagination') }}
           </div>
 
         </main>

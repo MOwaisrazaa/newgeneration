@@ -1,1 +1,1 @@
-@include('bawanytraders.invoice-print')
+@include('newgeneration.invoice-print')

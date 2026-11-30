@@ -18,14 +18,14 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ route('dashboard') }}">
-    <meta property="og:title" content="Dashboard - Bawany Traders Official">
+    <meta property="og:title" content="Dashboard - New Generation">
     <meta property="og:description" content="Your personalized dashboard for tracking orders and items.">
     <meta property="og:image" content="{{ asset('bawanytraders/assets/baby_products.png') }}">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ route('dashboard') }}">
-    <meta property="twitter:title" content="Dashboard - Bawany Traders Official">
+    <meta property="twitter:title" content="Dashboard - New Generation">
     <meta property="twitter:description" content="Your personalized dashboard for tracking orders and items.">
     <meta property="twitter:image" content="{{ asset('assets/img/hero-dashboard-1.png') }}">
 @endpush
@@ -327,7 +327,7 @@
               "@graph": [
                 {
                   "@type": "WebSite",
-                  "name": "Bawany Traders Official",
+                  "name": "New Generation",
                   "url": "{{ config('app.url') }}",
                   "potentialAction": {
                     "@type": "SearchAction",
@@ -337,7 +337,7 @@
                 },
                 {
                   "@type": "Organization",
-                  "name": "Bawany Traders Official",
+                  "name": "New Generation",
                   "url": "{{ config('app.url') }}",
                   "logo": "{{ asset('bawanytraders/assets/favicon.png') }}",
                   "sameAs": [
@@ -363,7 +363,7 @@
                         </div>
                     @else
                         <div>
-                            <h1 class="font-weight-bold mb-0">Welcome to Bawany Traders Official</h1>
+                            <h1 class="font-weight-bold mb-0">Welcome to New Generation</h1>
                             <p class="text-muted mb-0">Little Essentials, Big Joy for your loved ones.</p>
                         </div>
                     @endauth
@@ -451,7 +451,7 @@
                                     
                                     <div class="course-instructor">
                                         <i class="fas fa-store"></i>
-                                        <span>{{ $product->instructor ?? 'Bawany Traders Official' }}</span>
+                                        <span>{{ $product->instructor ?? 'New Generation' }}</span>
                                     </div>
 
                                     <div class="course-rating">

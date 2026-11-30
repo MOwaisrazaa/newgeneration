@@ -10,7 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
-class BawanyAdminOrdersTest extends TestCase
+class NewGenerationAdminOrdersTest extends TestCase
 {
     use RefreshDatabase;
 

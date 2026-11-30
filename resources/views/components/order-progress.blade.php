@@ -80,39 +80,39 @@
 @endphp
 
 <style>
-    .bwt-progress-vertical {
+    .ng-progress-vertical {
         display: none;
     }
     @media (max-width: 768px) {
-        .bwt-progress-horizontal {
+        .ng-progress-horizontal {
             display: none !important;
         }
-        .bwt-progress-vertical {
+        .ng-progress-vertical {
             display: block !important;
         }
-        .bwt-order-progress-card {
+        .ng-order-progress-card {
             padding: 16px 16px !important;
         }
-        .bwt-v-stepper {
+        .ng-v-stepper {
             display: flex;
             flex-direction: column;
             gap: 0;
             padding-left: 4px;
             margin-top: 8px;
         }
-        .bwt-v-step {
+        .ng-v-step {
             display: flex;
             align-items: flex-start;
             gap: 14px;
         }
-        .bwt-v-node-col {
+        .ng-v-node-col {
             display: flex;
             flex-direction: column;
             align-items: center;
             width: 36px;
             flex-shrink: 0;
         }
-        .bwt-v-icon {
+        .ng-v-icon {
             width: 36px;
             height: 36px;
             border-radius: 50%;
@@ -124,59 +124,59 @@
             justify-content: center;
             z-index: 2;
         }
-        .bwt-v-icon.completed {
+        .ng-v-icon.completed {
             background: #0d9488;
             border-color: #0d9488;
             color: #ffffff;
         }
-        .bwt-v-icon.cancelled {
+        .ng-v-icon.cancelled {
             background: #ef4444;
             border-color: #ef4444;
             color: #ffffff;
         }
-        .bwt-v-icon i, .bwt-v-icon svg {
+        .ng-v-icon i, .ng-v-icon svg {
             font-size: 0.95rem !important;
             width: 16px !important;
             height: 16px !important;
         }
-        .bwt-v-line {
+        .ng-v-line {
             width: 2px;
             height: 32px;
             background: #e2e8f0;
             margin: 2px 0;
         }
-        .bwt-v-line.active {
+        .ng-v-line.active {
             background: #0d9488;
         }
-        .bwt-v-text-col {
+        .ng-v-text-col {
             display: flex;
             flex-direction: column;
             padding-top: 6px;
             padding-bottom: 14px;
         }
-        .bwt-v-title {
+        .ng-v-title {
             font-size: 0.88rem;
             font-weight: 700;
             color: #64748b;
         }
-        .bwt-v-title.active {
+        .ng-v-title.active {
             color: #0f172a;
         }
-        .bwt-v-title.text-danger {
+        .ng-v-title.text-danger {
             color: #ef4444;
         }
-        .bwt-v-subtext {
+        .ng-v-subtext {
             font-size: 0.76rem;
             color: #64748b;
             margin-top: 2px;
         }
-        .bwt-v-subtext.text-danger {
+        .ng-v-subtext.text-danger {
             color: #ef4444;
         }
     }
 </style>
 
-<div class="bwt-confirm-card bwt-order-progress-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
+<div class="ng-confirm-card ng-order-progress-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 28px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);">
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
         <div style="display: flex; align-items: center; gap: 10px;">
             <i class="fas fa-clock" data-lucide="clock" style="font-size: 1.25rem; width: 22px; height: 22px; color: #0d9488; display: flex; align-items: center; justify-content: center;"></i>
@@ -190,15 +190,15 @@
 
     @if($isCancelled)
         <!-- Terminal Cancelled Progress Stepper (Desktop Horizontal) -->
-        <div class="bwt-progress-stepper-wrapper bwt-progress-horizontal" style="position: relative; padding: 0 10px;">
-            <div class="bwt-stepper-line" style="position: absolute; top: 22px; left: 40px; right: 40px; height: 3px; background: #fee2e2; z-index: 1;">
-                <div class="bwt-stepper-line-active" style="height: 100%; background: #ef4444; width: 100%;"></div>
+        <div class="ng-progress-stepper-wrapper ng-progress-horizontal" style="position: relative; padding: 0 10px;">
+            <div class="ng-stepper-line" style="position: absolute; top: 22px; left: 40px; right: 40px; height: 3px; background: #fee2e2; z-index: 1;">
+                <div class="ng-stepper-line-active" style="height: 100%; background: #ef4444; width: 100%;"></div>
             </div>
 
-            <div class="bwt-stepper-nodes" style="display: flex; justify-content: space-between; position: relative; z-index: 2;">
+            <div class="ng-stepper-nodes" style="display: flex; justify-content: space-between; position: relative; z-index: 2;">
                 <!-- Step 1: Order Confirmed -->
-                <div class="bwt-step-node" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-                    <div class="bwt-step-icon completed" style="width: 44px; height: 44px; border-radius: 50%; background: #0d9488; border: 2px solid #0d9488; color: #ffffff; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                <div class="ng-step-node" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                    <div class="ng-step-icon completed" style="width: 44px; height: 44px; border-radius: 50%; background: #0d9488; border: 2px solid #0d9488; color: #ffffff; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
                         <i class="fas fa-circle-check" data-lucide="check-circle-2" style="font-size: 1.15rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;"></i>
                     </div>
                     <span style="font-size: 0.85rem; font-weight: 700; color: #0f172a;">Order Confirmed</span>
@@ -206,8 +206,8 @@
                 </div>
 
                 <!-- Step 2: Cancelled -->
-                <div class="bwt-step-node" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-                    <div class="bwt-step-icon cancelled" style="width: 44px; height: 44px; border-radius: 50%; background: #ef4444; border: 2px solid #ef4444; color: #ffffff; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                <div class="ng-step-node" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                    <div class="ng-step-icon cancelled" style="width: 44px; height: 44px; border-radius: 50%; background: #ef4444; border: 2px solid #ef4444; color: #ffffff; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
                         <i class="fas fa-circle-xmark" data-lucide="x-circle" style="font-size: 1.15rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;"></i>
                     </div>
                     <span style="font-size: 0.85rem; font-weight: 700; color: #ef4444;">Cancelled</span>
@@ -217,48 +217,48 @@
         </div>
 
         <!-- Terminal Cancelled Progress Stepper (Mobile Vertical) -->
-        <div class="bwt-progress-vertical">
-            <div class="bwt-v-stepper">
-                <div class="bwt-v-step">
-                    <div class="bwt-v-node-col">
-                        <div class="bwt-v-icon completed">
+        <div class="ng-progress-vertical">
+            <div class="ng-v-stepper">
+                <div class="ng-v-step">
+                    <div class="ng-v-node-col">
+                        <div class="ng-v-icon completed">
                             <i class="fas fa-circle-check" data-lucide="check-circle-2"></i>
                         </div>
-                        <div class="bwt-v-line active"></div>
+                        <div class="ng-v-line active"></div>
                     </div>
-                    <div class="bwt-v-text-col">
-                        <span class="bwt-v-title active">Order Confirmed</span>
-                        <span class="bwt-v-subtext">{{ $formattedCreatedAt }}</span>
+                    <div class="ng-v-text-col">
+                        <span class="ng-v-title active">Order Confirmed</span>
+                        <span class="ng-v-subtext">{{ $formattedCreatedAt }}</span>
                     </div>
                 </div>
-                <div class="bwt-v-step">
-                    <div class="bwt-v-node-col">
-                        <div class="bwt-v-icon cancelled">
+                <div class="ng-v-step">
+                    <div class="ng-v-node-col">
+                        <div class="ng-v-icon cancelled">
                             <i class="fas fa-circle-xmark" data-lucide="x-circle"></i>
                         </div>
                     </div>
-                    <div class="bwt-v-text-col">
-                        <span class="bwt-v-title text-danger">Cancelled</span>
-                        <span class="bwt-v-subtext text-danger">{{ $formattedUpdatedAt ?? 'Order Cancelled' }}</span>
+                    <div class="ng-v-text-col">
+                        <span class="ng-v-title text-danger">Cancelled</span>
+                        <span class="ng-v-subtext text-danger">{{ $formattedUpdatedAt ?? 'Order Cancelled' }}</span>
                     </div>
                 </div>
             </div>
         </div>
     @else
         <!-- Canonical 4-Step Progress Stepper (Desktop Horizontal) -->
-        <div class="bwt-progress-stepper-wrapper bwt-progress-horizontal" style="position: relative; padding: 0 10px;">
-            <div class="bwt-stepper-line" style="position: absolute; top: 22px; left: 40px; right: 40px; height: 3px; background: #e2e8f0; z-index: 1;">
-                <div class="bwt-stepper-line-active" style="height: 100%; background: #0d9488; width: {{ max(0, min(100, ($stepStatus - 1) * 33.333)) }}%;"></div>
+        <div class="ng-progress-stepper-wrapper ng-progress-horizontal" style="position: relative; padding: 0 10px;">
+            <div class="ng-stepper-line" style="position: absolute; top: 22px; left: 40px; right: 40px; height: 3px; background: #e2e8f0; z-index: 1;">
+                <div class="ng-stepper-line-active" style="height: 100%; background: #0d9488; width: {{ max(0, min(100, ($stepStatus - 1) * 33.333)) }}%;"></div>
             </div>
 
-            <div class="bwt-stepper-nodes" style="display: flex; justify-content: space-between; position: relative; z-index: 2;">
+            <div class="ng-stepper-nodes" style="display: flex; justify-content: space-between; position: relative; z-index: 2;">
                 @foreach([1, 2, 3, 4] as $stIndex)
                     @php
                         $stData = $steps[$stIndex];
                         $isComp = $stepStatus >= $stIndex;
                     @endphp
-                    <div class="bwt-step-node" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-                        <div class="bwt-step-icon {{ $isComp ? 'completed' : '' }}" style="width: 44px; height: 44px; border-radius: 50%; background: {{ $isComp ? '#0d9488' : '#ffffff' }}; border: 2px solid {{ $isComp ? '#0d9488' : '#cbd5e1' }}; color: {{ $isComp ? '#ffffff' : '#94a3b8' }}; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                    <div class="ng-step-node" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <div class="ng-step-icon {{ $isComp ? 'completed' : '' }}" style="width: 44px; height: 44px; border-radius: 50%; background: {{ $isComp ? '#0d9488' : '#ffffff' }}; border: 2px solid {{ $isComp ? '#0d9488' : '#cbd5e1' }}; color: {{ $isComp ? '#ffffff' : '#94a3b8' }}; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
                             <i class="fas {{ $stData['fa'] ?? 'fa-circle' }}" data-lucide="{{ $stData['icon'] }}" style="font-size: 1.15rem; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;"></i>
                         </div>
                         <span style="font-size: 0.85rem; font-weight: 700; color: #0f172a;">{{ $stData['label'] }}</span>
@@ -279,26 +279,26 @@
         </div>
 
         <!-- Canonical 4-Step Progress Stepper (Mobile Vertical) -->
-        <div class="bwt-progress-vertical">
-            <div class="bwt-v-stepper">
+        <div class="ng-progress-vertical">
+            <div class="ng-v-stepper">
                 @foreach([1, 2, 3, 4] as $stIndex)
                     @php
                         $stData = $steps[$stIndex];
                         $isComp = $stepStatus >= $stIndex;
                         $isLast = ($stIndex === 4);
                     @endphp
-                    <div class="bwt-v-step">
-                        <div class="bwt-v-node-col">
-                            <div class="bwt-v-icon {{ $isComp ? 'completed' : '' }}">
+                    <div class="ng-v-step">
+                        <div class="ng-v-node-col">
+                            <div class="ng-v-icon {{ $isComp ? 'completed' : '' }}">
                                 <i class="fas {{ $stData['fa'] ?? 'fa-circle' }}" data-lucide="{{ $stData['icon'] }}"></i>
                             </div>
                             @if(!$isLast)
-                                <div class="bwt-v-line {{ $stepStatus > $stIndex ? 'active' : '' }}"></div>
+                                <div class="ng-v-line {{ $stepStatus > $stIndex ? 'active' : '' }}"></div>
                             @endif
                         </div>
-                        <div class="bwt-v-text-col">
-                            <span class="bwt-v-title {{ $isComp ? 'active' : '' }}">{{ $stData['label'] }}</span>
-                            <span class="bwt-v-subtext">
+                        <div class="ng-v-text-col">
+                            <span class="ng-v-title {{ $isComp ? 'active' : '' }}">{{ $stData['label'] }}</span>
+                            <span class="ng-v-subtext">
                                 @if($stIndex === 1)
                                     {{ $formattedCreatedAt }}
                                 @elseif($stIndex === $stepStatus)

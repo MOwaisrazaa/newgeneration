@@ -1,6 +1,6 @@
-# Bawany Traders Official
+# New Generation
 
-Bawany Traders Official is a modern Laravel-powered e-commerce storefront & admin management platform specializing in Smart Watches, Home & Kitchen Accessories, Kids Accessories.
+New Generation is a modern Laravel-powered e-commerce storefront & admin management platform specializing in Smart Watches, Home & Kitchen Accessories, Kids Accessories.
 
 ## Product Categories
 - **Smart Watches:** Smartwatches, fitness bands, and wearable smart accessories.

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Slip #BT-{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }} with Images - Bawany Traders</title>
+    <title>Order Slip #BT-{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }} with Images - New Generation</title>
     <style>
         * {
             box-sizing: border-box;
@@ -210,7 +210,7 @@
         
         <!-- Header Section -->
         <div class="thermal-block" style="text-align: center; border-bottom: 1px dashed #000000; padding-bottom: 6px; margin-bottom: 6px;">
-            <h1 style="margin: 0; font-size: 16px; font-weight: 800; color: #000000; letter-spacing: 0.5px; text-transform: uppercase;">BAWANY TRADERS</h1>
+            <h1 style="margin: 0; font-size: 16px; font-weight: 800; color: #000000; letter-spacing: 0.5px; text-transform: uppercase;">NEW GENERATION</h1>
             <div style="font-size: 11px; font-weight: 700; margin-top: 2px; color: #000000; text-transform: uppercase;">ORDER SLIP (WITH IMAGES)</div>
             <div style="font-size: 9.5px; font-weight: 700; margin-top: 4px; color: #000000;">#BT-{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</div>
             <div style="font-size: 8.5px; color: #111111; margin-top: 1px;">Date: {{ optional($order->created_at)->format('d M, Y h:i A') ?? 'N/A' }}</div>
@@ -331,7 +331,7 @@
         <!-- Footer / Support Section -->
         <div class="thermal-block" style="text-align: center; font-size: 8px; color: #000000; padding-top: 2px;">
             <div style="font-weight: 600;">Thank you for shopping with</div>
-            <div style="font-weight: 800; font-size: 9.5px; margin-top: 1px;">Bawany Traders</div>
+            <div style="font-weight: 800; font-size: 9.5px; margin-top: 1px;">New Generation</div>
             <div style="margin-top: 3px; font-size: 7.5px; color: #222222;">
                 Support: {{ store_setting('primary_phone', store_setting('store_phone', '0314-0270274')) }}
             </div>

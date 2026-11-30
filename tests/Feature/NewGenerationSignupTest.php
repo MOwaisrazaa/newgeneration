@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class BawanySignupTest extends TestCase
+class NewGenerationSignupTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -42,7 +42,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // View composer to supply wishlistCount and headerCategories to header on all pages
-        view()->composer(['bawanytraders.partials.header', 'bawanytraders.home', 'bawanytraders.shop'], function ($view) {
+        view()->composer(['newgeneration.partials.header', 'newgeneration.home', 'newgeneration.shop'], function ($view) {
             $view->with('wishlistCount', \App\Services\WishlistService::getWishlistCount());
             $view->with('headerCategories', \App\Models\Category::orderBy('name', 'asc')->get());
         });

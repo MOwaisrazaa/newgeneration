@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Track Your Order | Bawany Traders Official')
+@section('title', 'Track Your Order | New Generation')
 
 @section('content')
 
@@ -9,10 +9,10 @@
        ========================================== -->
   <div class="breadcrumb-container" style="padding: 15px 0; background-color: #f8fafc;">
     <div class="container">
-      <div class="about-breadcrumb" style="font-size: 0.85rem; color: #00969A; font-weight: 500;">
-        <a href="{{ route('home') }}" style="color: #00969A; text-decoration: none;">Home</a> 
-        <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin: 0 8px; color: #00969A;"></i> 
-        <span style="color: #00969A;">Track Order</span>
+      <div class="about-breadcrumb" style="font-size: 0.85rem; color: #176B4D; font-weight: 500;">
+        <a href="{{ route('home') }}" style="color: #176B4D; text-decoration: none;">Home</a> 
+        <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin: 0 8px; color: #176B4D;"></i> 
+        <span style="color: #176B4D;">Track Order</span>
       </div>
     </div>
   </div>
@@ -97,7 +97,7 @@
           <div class="info-block address-block">
             <span class="info-label">Delivery Address</span>
             <div class="address-wrapper">
-              <span class="address-name"><i class="fas fa-map-marker-alt" style="color: #00969A; margin-right: 6px;"></i> {{ $order['email'] ?? 'Customer' }}</span>
+              <span class="address-name"><i class="fas fa-map-marker-alt" style="color: #176B4D; margin-right: 6px;"></i> {{ $order['email'] ?? 'Customer' }}</span>
               <span class="address-line">{{ $order['address'] ?: 'Delivery address registered with order' }}</span>
             </div>
           </div>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bawany Traders Official - Master Products Database
+   New Generation - Master Products Database
    ========================================================================== */
 
 const PRODUCTS_DATABASE = {

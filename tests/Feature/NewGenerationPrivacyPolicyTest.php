@@ -6,7 +6,7 @@ use App\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class BawanyPrivacyPolicyTest extends TestCase
+class NewGenerationPrivacyPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

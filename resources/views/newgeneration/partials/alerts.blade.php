@@ -30,7 +30,7 @@
 @if (session('success'))
     <div class="section-container bwt-alert-section" style="padding-top: 20px; padding-bottom: 10px;">
         <div class="bwt-alert-box" style="background-color: #EDFDFD; border: 1px solid #C2F3F3; color: #036B6B; padding: 14px 18px; border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; align-items: center; gap: 10px; font-size: 0.95rem;">
-            <i data-lucide="check-circle" style="width: 20px; height: 20px; flex-shrink: 0; color: #0D9488;"></i>
+            <i data-lucide="check-circle" style="width: 20px; height: 20px; flex-shrink: 0; color: #176B4D;"></i>
             <span>{{ session('success') }}</span>
         </div>
     </div>

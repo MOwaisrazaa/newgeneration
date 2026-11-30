@@ -13,7 +13,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 class InvoiceController extends Controller
 {
     /**
-     * Display the bawany Traders invoice preview page.
+     * Display the New Generation invoice preview page.
      */
     public function show(Order $order)
     {
@@ -21,11 +21,11 @@ class InvoiceController extends Controller
 
         $data = $this->buildInvoiceData($order);
 
-        return view('bawanytraders.invoice', $data);
+        return view('newgeneration.invoice', $data);
     }
 
     /**
-     * Display the bawany Traders invoice print view (A4 sheet only).
+     * Display the New Generation invoice print view (A4 sheet only).
      */
     public function print(Order $order, Request $request)
     {
@@ -35,11 +35,11 @@ class InvoiceController extends Controller
 
         $data = $this->buildInvoiceData($order);
 
-        return view('bawanytraders.invoice-print', $data);
+        return view('newgeneration.invoice-print', $data);
     }
 
     /**
-     * Download the bawany Traders invoice as a PDF file using headless Chrome.
+     * Download the New Generation invoice as a PDF file using headless Chrome.
      */
     public function pdf(Order $order, Request $request)
     {
@@ -47,7 +47,7 @@ class InvoiceController extends Controller
 
         $data = $this->buildInvoiceData($order, true);
         $invoiceNumber = $data['invoiceNumber'];
-        $filename = 'Bawany_Traders_Invoice_' . str_replace(['#', '/'], '', $invoiceNumber) . '.pdf';
+        $filename = 'New_Generation_Invoice_' . str_replace(['#', '/'], '', $invoiceNumber) . '.pdf';
 
         $tmpDirectory = storage_path('app/tmp');
         if (!file_exists($tmpDirectory)) {
@@ -65,7 +65,7 @@ class InvoiceController extends Controller
         $scriptPath = base_path('scripts/generate-invoice-pdf.mjs');
 
         // Render HTML file directly to avoid single-threaded PHP web server loopback deadlock
-        file_put_contents($htmlPath, view('bawanytraders.invoice-print', $data)->render());
+        file_put_contents($htmlPath, view('newgeneration.invoice-print', $data)->render());
 
         $command = sprintf('node %s %s %s 2>&1', escapeshellarg($scriptPath), escapeshellarg($htmlPath), escapeshellarg($pdfPath));
         exec($command, $output, $returnCode);
@@ -77,7 +77,7 @@ class InvoiceController extends Controller
         }
 
         // Fallback to DomPDF if headless Chrome fails
-        $pdf = Pdf::loadView('bawanytraders.invoice-print', $data)
+        $pdf = Pdf::loadView('newgeneration.invoice-print', $data)
             ->setPaper('a4', 'portrait')
             ->setOption([
                 'isRemoteEnabled' => true,
@@ -145,8 +145,8 @@ class InvoiceController extends Controller
         $orderDateTime = optional($order->created_at)->format('M j, Y g:i A') ?? now()->format('M j, Y g:i A');
 
         // Store Settings
-        $rawStoreName = StoreSettingsService::get('public_store_name', StoreSettingsService::get('legal_business_name', 'Bawany Traders Official'));
-        $storeName = 'Bawany Traders Official';
+        $rawStoreName = StoreSettingsService::get('public_store_name', StoreSettingsService::get('legal_business_name', 'NEW GENERATION'));
+        $storeName = $rawStoreName ?: 'NEW GENERATION';
         $storeTagline = StoreSettingsService::get('store_tagline', 'Quality You Can Trust');
         $storeAddress = StoreSettingsService::getFormattedAddress();
         $storePhone = StoreSettingsService::get('primary_phone', '0314-0270274');
@@ -199,7 +199,7 @@ class InvoiceController extends Controller
         if (is_array($cartItems)) {
             foreach ($cartItems as $item) {
                 $product = isset($item['course_id']) ? Product::find($item['course_id']) : null;
-                $name = !empty($item['name']) ? $item['name'] : ($product ? $product->name : 'Bawany Product');
+                $name = !empty($item['name']) ? $item['name'] : ($product ? $product->name : 'New Generation Product');
                 $price = (float) ($item['price'] ?? ($product ? $product->weekly_price : 0));
                 $quantity = (int) ($item['quantity'] ?? 1);
                 $lineTotal = $price * $quantity;

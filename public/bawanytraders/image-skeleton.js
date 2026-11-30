@@ -1,5 +1,5 @@
 /**
- * Bawany Traders - Image Skeleton Loading Engine
+ * New Generation - Image Skeleton Loading Engine
  * Lightweight, high-performance vanilla JS image loading coordinator.
  * Handles instant cached image reveal, smooth fade-in, and error fallback.
  */
@@ -13,7 +13,7 @@
         '.main-image-container',
         '.thumb-item:not(.video-thumb-item)',
         '.hero-slider .slide',
-        '.bawany-banner',
+        '.ng-banner',
         '.category-img-wrapper',
         '.wishlist-card-img'
     ].join(', ');
@@ -69,7 +69,7 @@
             img = container.querySelector('img.skeleton-img') ||
                   container.querySelector('img.product-img-main') ||
                   container.querySelector('img.slide-img') ||
-                  container.querySelector('img.bawany-banner__img') ||
+                  container.querySelector('img.ng-banner__img') ||
                   container.querySelector('img');
         }
 
@@ -121,7 +121,7 @@
     }
 
     // Public API
-    window.BawanySkeleton = {
+    window.NewGenerationSkeleton = {
         scan: scanContainers,
         setup: setupSkeleton,
         markLoaded: markLoaded,

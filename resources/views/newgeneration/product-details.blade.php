@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', $product['name'] . ' | Bawany Traders Official')
+@section('title', $product['name'] . ' | New Generation')
 
 @section('content')
 
@@ -78,7 +78,7 @@
             @if(!empty($embedUrl))
               <div class="thumb-item video-thumb-item" id="videoThumbItem" onclick="window.selectDetailVideo(this)">
                 <div class="video-thumb-content" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 8px; box-sizing: border-box; gap: 3px; position: relative; overflow: hidden;">
-                  <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 150, 154, 0.25); border: 1.5px solid var(--primary-teal, #00969a); display: flex; align-items: center; justify-content: center;">
+                  <div style="width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 150, 154, 0.25); border: 1.5px solid var(--primary-teal, #176B4D); display: flex; align-items: center; justify-content: center;">
                     <i class="fas fa-play" style="font-size: 0.6rem; color: #ffffff; margin-left: 1px;"></i>
                   </div>
                   <span style="font-size: 0.55rem; font-weight: 800; color: #cbd5e1; letter-spacing: 0.5px; text-transform: uppercase;">VIDEO</span>
@@ -154,10 +154,10 @@
             var mainImg = document.getElementById('mainDetailImage');
             if (mainImg) {
               mainImg.src = detailGalleryImages[currentGalleryIndex];
-              if (window.BawanySkeleton && mainImg.closest('.main-image-container')) {
+              if (window.NewGenerationSkeleton && mainImg.closest('.main-image-container')) {
                 var mainCont = mainImg.closest('.main-image-container');
                 delete mainCont.dataset.skeletonBound;
-                window.BawanySkeleton.setup(mainCont, mainImg);
+                window.NewGenerationSkeleton.setup(mainCont, mainImg);
               }
             }
             
@@ -362,7 +362,7 @@
 
           <!-- Segmented Tabs -->
           <div class="delivery-tabs-segmented" style="display: flex; background: #f1f5f9; padding: 4px; border-radius: 10px; gap: 4px; margin-bottom: 20px;">
-            <button type="button" class="del-tab-btn active" id="delTabKarachi" onclick="switchDeliveryTab('karachi')" style="flex: 1; padding: 8px 12px; border: none; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; background: #ffffff; color: #0d9488; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid rgba(13,148,136,0.3); display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            <button type="button" class="del-tab-btn active" id="delTabKarachi" onclick="switchDeliveryTab('karachi')" style="flex: 1; padding: 8px 12px; border: none; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; background: #ffffff; color: #176B4D; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid rgba(13,148,136,0.3); display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
               <i class="fas fa-location-dot" style="font-size: 0.85rem;"></i>
               <span>Within Karachi</span>
             </button>
@@ -378,7 +378,7 @@
               
               <!-- Step 1: Purchased -->
               <div class="timeline-step" style="flex: 1; text-align: center; position: relative; z-index: 2;">
-                <div class="timeline-icon-circle" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #0d9488; background: #ffffff; color: #0d9488; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 2px 8px rgba(13,148,136,0.15);">
+                <div class="timeline-icon-circle" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #176B4D; background: #ffffff; color: #176B4D; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 2px 8px rgba(13,148,136,0.15);">
                   <i class="fas fa-shopping-bag" style="font-size: 1.1rem;"></i>
                 </div>
                 <div style="font-size: 0.84rem; font-weight: 700; color: #0f172a; margin-top: 8px; margin-bottom: 2px;">Purchased</div>
@@ -386,11 +386,11 @@
               </div>
 
               <!-- Connector Line 1 -->
-              <div class="timeline-line" style="flex: 1; height: 2px; background: #0d9488; margin-top: 21px; margin-left: -15px; margin-right: -15px; z-index: 1;"></div>
+              <div class="timeline-line" style="flex: 1; height: 2px; background: #176B4D; margin-top: 21px; margin-left: -15px; margin-right: -15px; z-index: 1;"></div>
 
               <!-- Step 2: Dispatch -->
               <div class="timeline-step" style="flex: 1; text-align: center; position: relative; z-index: 2;">
-                <div class="timeline-icon-circle" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #0d9488; background: #ffffff; color: #0d9488; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 2px 8px rgba(13,148,136,0.15);">
+                <div class="timeline-icon-circle" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #176B4D; background: #ffffff; color: #176B4D; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 2px 8px rgba(13,148,136,0.15);">
                   <i class="fas fa-truck-fast" style="font-size: 1.1rem;"></i>
                 </div>
                 <div style="font-size: 0.84rem; font-weight: 700; color: #0f172a; margin-top: 8px; margin-bottom: 2px;">Dispatch</div>
@@ -398,11 +398,11 @@
               </div>
 
               <!-- Connector Line 2 -->
-              <div class="timeline-line" style="flex: 1; height: 2px; background: #0d9488; margin-top: 21px; margin-left: -15px; margin-right: -15px; z-index: 1;"></div>
+              <div class="timeline-line" style="flex: 1; height: 2px; background: #176B4D; margin-top: 21px; margin-left: -15px; margin-right: -15px; z-index: 1;"></div>
 
               <!-- Step 3: Delivered -->
               <div class="timeline-step" style="flex: 1; text-align: center; position: relative; z-index: 2;">
-                <div class="timeline-icon-circle" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #0d9488; background: #ffffff; color: #0d9488; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 2px 8px rgba(13,148,136,0.15);">
+                <div class="timeline-icon-circle" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #176B4D; background: #ffffff; color: #176B4D; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 2px 8px rgba(13,148,136,0.15);">
                   <i class="fas fa-box-open" style="font-size: 1.1rem;"></i>
                 </div>
                 <div style="font-size: 0.84rem; font-weight: 700; color: #0f172a; margin-top: 8px; margin-bottom: 2px;">Delivered</div>
@@ -477,7 +477,7 @@
         <div>
           <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 10px;">
             <span>Customer Reviews</span>
-            <span style="font-size: 0.85rem; font-weight: 700; background: rgba(13, 148, 136, 0.1); color: #0d9488; padding: 3px 10px; border-radius: 20px;">{{ $ratingCount }} {{ Str::plural('review', $ratingCount) }}</span>
+            <span style="font-size: 0.85rem; font-weight: 700; background: rgba(13, 148, 136, 0.1); color: #176B4D; padding: 3px 10px; border-radius: 20px;">{{ $ratingCount }} {{ Str::plural('review', $ratingCount) }}</span>
           </h2>
           <p style="font-size: 0.85rem; color: #64748b; margin: 4px 0 0 0;">Read authentic feedback from verified buyers</p>
         </div>
@@ -655,7 +655,7 @@
           <div style="display: flex; justify-content: flex-end;">
             <button type="submit" 
                     class="review-submit-btn" 
-                    style="background: #0d9488; color: #ffffff; border: none; padding: 0 28px; height: 46px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);">
+                    style="background: #176B4D; color: #ffffff; border: none; padding: 0 28px; height: 46px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);">
               <i class="fas fa-paper-plane" style="font-size: 0.85rem;"></i>
               <span>Submit Review</span>
             </button>
@@ -693,7 +693,7 @@
                   }
               }
 
-              // Fallback Initials (e.g. Bawany Admin -> BA)
+              // Fallback Initials (e.g. New Generation Admin -> BA)
               $words = array_filter(explode(' ', trim($reviewerName)));
               $initials = '';
               if (count($words) >= 2) {
@@ -712,10 +712,10 @@
                   <img src="{{ $profileImage }}" 
                        alt="{{ $reviewerName }}" 
                        class="reviewer-avatar"
-                       style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #0d9488; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.15); flex-shrink: 0;">
+                       style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #176B4D; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.15); flex-shrink: 0;">
                 @else
                   <div class="reviewer-avatar" 
-                       style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; letter-spacing: 0.5px; border: 2px solid #ffffff; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.2); flex-shrink: 0;">
+                       style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #176B4D 0%, #153D30 100%); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; letter-spacing: 0.5px; border: 2px solid #ffffff; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.2); flex-shrink: 0;">
                     {{ $initials }}
                   </div>
                 @endif
@@ -777,7 +777,7 @@
             </div>
           @empty
             <div style="padding: 40px 24px; text-align: center; background: #ffffff; border-radius: 16px; border: 1.5px dashed #cbd5e1; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);">
-              <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(13, 148, 136, 0.08); color: #0d9488; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 12px;">
+              <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(13, 148, 136, 0.08); color: #176B4D; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 12px;">
                 <i class="far fa-comment-alt"></i>
               </div>
               <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">No Reviews Yet</h4>
@@ -799,12 +799,12 @@
     @if(isset($relatedProducts) && count($relatedProducts) > 0)
       <div class="related-products-section" style="margin-top: 40px;">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px;">
-          <span style="display: inline-block; width: 4px; height: 24px; background-color: #0d9488; border-radius: 2px;"></span>
+          <span style="display: inline-block; width: 4px; height: 24px; background-color: #176B4D; border-radius: 2px;"></span>
           <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 800; color: #0f172a; margin: 0;">Related Products</h2>
         </div>
         <div class="products-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
           @foreach($relatedProducts as $rel)
-            @include('bawanytraders.components.product-card', ['product' => $rel])
+            @include('newgeneration.components.product-card', ['product' => $rel])
           @endforeach
         </div>
       </div>
@@ -815,11 +815,11 @@
 
 <style>
   .write-review-container textarea:focus {
-    border-color: #0d9488 !important;
+    border-color: #176B4D !important;
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12) !important;
   }
   .review-submit-btn:hover {
-    background-color: #0f766e !important;
+    background-color: #153D30 !important;
     transform: translateY(-1px);
     box-shadow: 0 6px 16px rgba(13, 148, 136, 0.3) !important;
   }
@@ -898,7 +898,7 @@
         if (delVal) delVal.textContent = karachiDate;
         if (btnKarachi) {
           btnKarachi.style.background = '#ffffff';
-          btnKarachi.style.color = '#0d9488';
+          btnKarachi.style.color = '#176B4D';
           btnKarachi.style.borderColor = 'rgba(13,148,136,0.3)';
           btnKarachi.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
           btnKarachi.style.fontWeight = '700';
@@ -914,7 +914,7 @@
         if (delVal) delVal.textContent = outDate;
         if (btnOut) {
           btnOut.style.background = '#ffffff';
-          btnOut.style.color = '#0d9488';
+          btnOut.style.color = '#176B4D';
           btnOut.style.borderColor = 'rgba(13,148,136,0.3)';
           btnOut.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
           btnOut.style.fontWeight = '700';
@@ -963,8 +963,8 @@
         const panel = document.getElementById(t);
         if (btn && panel) {
           if (t === tabId) {
-            btn.style.color = '#0d9488';
-            btn.style.borderBottomColor = '#0d9488';
+            btn.style.color = '#176B4D';
+            btn.style.borderBottomColor = '#176B4D';
             panel.style.display = 'block';
           } else {
             btn.style.color = '#64748b';
@@ -1174,8 +1174,8 @@
   }
 
   .lightbox-close-btn:hover {
-    background: #0d9488;
-    border-color: #0d9488;
+    background: #176B4D;
+    border-color: #176B4D;
     transform: scale(1.08);
   }
 
@@ -1207,8 +1207,8 @@
   }
 
   .lightbox-nav-btn:hover {
-    background: #0d9488;
-    border-color: #0d9488;
+    background: #176B4D;
+    border-color: #176B4D;
     transform: translateY(-50%) scale(1.1);
   }
 

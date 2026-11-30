@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Dashboard') - Bawany Admin | Bawany Traders Official</title>
+    <title>@yield('title', 'Admin Dashboard') - New Generation Admin | New Generation</title>
 
     <!-- Bootstrap - Load asynchronously to avoid render blocking (Est. savings: 160ms LCP) -->
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -260,7 +260,7 @@
             }
         }
 
-        .bawany-admin-body {
+        .ng-admin-body {
             margin: 0;
             min-height: 100vh;
             background:
@@ -270,7 +270,7 @@
             font-family: 'Montserrat', sans-serif;
         }
 
-        .bawany-admin-shell {
+        .ng-admin-shell {
             min-height: 100vh;
         }
 
@@ -338,7 +338,7 @@
             flex-wrap: wrap;
         }
 
-        .bawany-admin-topbar {
+        .ng-admin-topbar {
             position: sticky;
             top: 0;
             z-index: 1050;
@@ -354,7 +354,7 @@
             box-sizing: border-box;
         }
 
-        .bawany-admin-brand {
+        .ng-admin-brand {
             text-decoration: none;
             color: #00969a;
             display: flex;
@@ -362,27 +362,27 @@
             line-height: 1;
         }
 
-        .bawany-admin-brand__word {
+        .ng-admin-brand__word {
             font-family: 'Playfair Display', serif;
             font-size: 1.7rem;
             letter-spacing: 0.18em;
         }
 
-        .bawany-admin-brand__sub {
+        .ng-admin-brand__sub {
             font-size: 0.72rem;
             letter-spacing: 0.45em;
             margin-top: 4px;
             color: #f4d7ab;
         }
 
-        .bawany-admin-topbar__center {
+        .ng-admin-topbar__center {
             text-align: center;
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
 
-        .bawany-admin-badge {
+        .ng-admin-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -397,19 +397,19 @@
             text-transform: uppercase;
         }
 
-        .bawany-admin-topbar__text {
+        .ng-admin-topbar__text {
             color: rgba(248, 231, 208, 0.8);
             font-size: 0.92rem;
         }
 
-        .bawany-admin-topbar__actions {
+        .ng-admin-topbar__actions {
             display: flex;
             align-items: center;
             gap: 14px;
         }
 
-        .bawany-admin-link,
-        .bawany-admin-logout {
+        .ng-admin-link,
+        .ng-admin-logout {
             border: 1px solid rgba(212, 166, 88, 0.3);
             background: rgba(255, 255, 255, 0.03);
             color: #f8e7d0;
@@ -420,31 +420,31 @@
             transition: all 0.2s ease;
         }
 
-        .bawany-admin-link:hover,
-        .bawany-admin-logout:hover {
+        .ng-admin-link:hover,
+        .ng-admin-logout:hover {
             background: rgba(212, 166, 88, 0.12);
             color: #fff;
             border-color: rgba(212, 166, 88, 0.55);
         }
 
-        .bawany-admin-logout {
+        .ng-admin-logout {
             cursor: pointer;
         }
 
-        .bawany-admin-layout {
+        .ng-admin-layout {
             display: grid;
             grid-template-columns: 280px minmax(0, 1fr);
             gap: 0;
             min-height: calc(100vh - 84px);
         }
 
-        .bawany-admin-sidebar {
+        .ng-admin-sidebar {
             padding: 24px 16px;
             background: linear-gradient(180deg, #0b0b0b 0%, #141414 100%);
             border-right: 1px solid rgba(212, 166, 88, 0.14);
         }
 
-        .bawany-admin-sidebar__panel {
+        .ng-admin-sidebar__panel {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(212, 166, 88, 0.14);
             border-radius: 22px;
@@ -452,11 +452,11 @@
             margin-bottom: 18px;
         }
 
-        .bawany-admin-sidebar__panel--light {
+        .ng-admin-sidebar__panel--light {
             background: rgba(212, 166, 88, 0.06);
         }
 
-        .bawany-admin-sidebar__title {
+        .ng-admin-sidebar__title {
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.18em;
@@ -465,7 +465,7 @@
             margin-bottom: 14px;
         }
 
-        .bawany-admin-nav {
+        .ng-admin-nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -480,24 +480,24 @@
             transition: all 0.2s ease;
         }
 
-        .bawany-admin-nav:hover,
-        .bawany-admin-nav.active {
+        .ng-admin-nav:hover,
+        .ng-admin-nav.active {
             background: linear-gradient(135deg, rgba(212, 166, 88, 0.22), rgba(255, 255, 255, 0.04));
             border-color: rgba(212, 166, 88, 0.35);
             color: #fff;
         }
 
-        .bawany-admin-sidebar__info {
+        .ng-admin-sidebar__info {
             color: rgba(248, 231, 208, 0.82);
             font-size: 0.92rem;
             margin-bottom: 6px;
         }
 
-        .bawany-admin-main {
+        .ng-admin-main {
             padding: 30px;
         }
 
-        .bawany-admin-pagehead {
+        .ng-admin-pagehead {
             display: flex;
             align-items: end;
             justify-content: space-between;
@@ -505,19 +505,19 @@
             margin-bottom: 22px;
         }
 
-        .bawany-admin-title {
+        .ng-admin-title {
             font-family: 'Playfair Display', serif;
             font-size: 2.4rem;
             color: #f8e7d0;
             margin: 0;
         }
 
-        .bawany-admin-subtitle {
+        .ng-admin-subtitle {
             margin-top: 10px;
             color: rgba(248, 231, 208, 0.78);
         }
 
-        .bawany-admin-alert {
+        .ng-admin-alert {
             background: rgba(255, 255, 255, 0.06);
             color: #fff;
             border-radius: 18px;
@@ -525,7 +525,7 @@
             border: 1px solid rgba(212, 166, 88, 0.16) !important;
         }
 
-        .bawany-admin-card {
+        .ng-admin-card {
             background: rgba(10, 10, 10, 0.82);
             border: 1px solid rgba(212, 166, 88, 0.16);
             border-radius: 30px;
@@ -533,13 +533,13 @@
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
         }
 
-        .bawany-dashboard {
+        .ng-dashboard {
             display: flex;
             flex-direction: column;
             gap: 26px;
         }
 
-        .bawany-dashboard__hero {
+        .ng-dashboard__hero {
             display: flex;
             align-items: end;
             justify-content: space-between;
@@ -547,7 +547,7 @@
             padding: 8px 0 4px;
         }
 
-        .bawany-dashboard__eyebrow {
+        .ng-dashboard__eyebrow {
             color: #d4a658;
             font-size: 0.78rem;
             letter-spacing: 0.28em;
@@ -555,20 +555,20 @@
             margin-bottom: 10px;
         }
 
-        .bawany-dashboard__headline {
+        .ng-dashboard__headline {
             font-family: 'Playfair Display', serif;
             font-size: clamp(2rem, 4vw, 3.25rem);
             color: #f8e7d0;
             margin: 0;
         }
 
-        .bawany-dashboard__copy {
+        .ng-dashboard__copy {
             max-width: 760px;
             color: rgba(248, 231, 208, 0.78);
             margin: 14px 0 0;
         }
 
-        .bawany-dashboard__pill {
+        .ng-dashboard__pill {
             padding: 18px 20px;
             border-radius: 22px;
             border: 1px solid rgba(212, 166, 88, 0.18);
@@ -577,7 +577,7 @@
             min-width: 240px;
         }
 
-        .bawany-dashboard__pill span {
+        .ng-dashboard__pill span {
             display: block;
             font-size: 0.72rem;
             text-transform: uppercase;
@@ -586,13 +586,13 @@
             color: #d4a658;
         }
 
-        .bawany-stats-grid {
+        .ng-stats-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
         }
 
-        .bawany-stat-card {
+        .ng-stat-card {
             border-radius: 24px;
             padding: 22px;
             min-height: 170px;
@@ -603,7 +603,7 @@
             box-shadow: 0 16px 45px rgba(0, 0, 0, 0.18);
         }
 
-        .bawany-stat-card__label {
+        .ng-stat-card__label {
             color: rgba(255, 255, 255, 0.82);
             text-transform: uppercase;
             letter-spacing: 0.18em;
@@ -611,7 +611,7 @@
             font-weight: 700;
         }
 
-        .bawany-stat-card__value {
+        .ng-stat-card__value {
             font-family: 'Playfair Display', serif;
             color: #fff;
             font-size: 2.3rem;
@@ -619,13 +619,13 @@
             margin-top: 10px;
         }
 
-        .bawany-stat-card__meta {
+        .ng-stat-card__meta {
             color: rgba(255, 255, 255, 0.84);
             font-size: 0.92rem;
             margin-top: 8px;
         }
 
-        .bawany-stat-card__link {
+        .ng-stat-card__link {
             color: #fff;
             text-decoration: none;
             font-weight: 600;
@@ -635,32 +635,32 @@
             gap: 8px;
         }
 
-        .bawany-stat-card--gold { background: linear-gradient(145deg, #2b1c07, #7d5417 60%, #c89a52); }
-        .bawany-stat-card--emerald { background: linear-gradient(145deg, #101a12, #295b35 60%, #4f8f50); }
-        .bawany-stat-card--blue { background: linear-gradient(145deg, #0e1623, #2f67a1 60%, #5da2f0); }
-        .bawany-stat-card--violet { background: linear-gradient(145deg, #17112a, #5b46a9 60%, #8a6fe3); }
-        .bawany-stat-card--amber { background: linear-gradient(145deg, #231509, #a66414 60%, #f2b556); }
-        .bawany-stat-card--rose { background: linear-gradient(145deg, #251216, #92334e 60%, #db6b8f); }
-        .bawany-stat-card--midnight { background: linear-gradient(145deg, #0c1020, #1f2840 60%, #424f7f); }
+        .ng-stat-card--gold { background: linear-gradient(145deg, #2b1c07, #7d5417 60%, #c89a52); }
+        .ng-stat-card--emerald { background: linear-gradient(145deg, #101a12, #295b35 60%, #4f8f50); }
+        .ng-stat-card--blue { background: linear-gradient(145deg, #0e1623, #2f67a1 60%, #5da2f0); }
+        .ng-stat-card--violet { background: linear-gradient(145deg, #17112a, #5b46a9 60%, #8a6fe3); }
+        .ng-stat-card--amber { background: linear-gradient(145deg, #231509, #a66414 60%, #f2b556); }
+        .ng-stat-card--rose { background: linear-gradient(145deg, #251216, #92334e 60%, #db6b8f); }
+        .ng-stat-card--midnight { background: linear-gradient(145deg, #0c1020, #1f2840 60%, #424f7f); }
 
-        .bawany-quick-actions {
+        .ng-quick-actions {
             margin-top: 8px;
         }
 
-        .bawany-section-title {
+        .ng-section-title {
             font-family: 'Playfair Display', serif;
             font-size: 1.6rem;
             color: #f8e7d0;
             margin-bottom: 16px;
         }
 
-        .bawany-actions-grid {
+        .ng-actions-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 16px;
         }
 
-        .bawany-action-card {
+        .ng-action-card {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -675,25 +675,25 @@
             transition: all 0.2s ease;
         }
 
-        .bawany-action-card:hover {
+        .ng-action-card:hover {
             transform: translateY(-4px);
             border-color: rgba(212, 166, 88, 0.35);
             background: rgba(212, 166, 88, 0.08);
             color: #fff;
         }
 
-        .bawany-action-card span {
+        .ng-action-card span {
             font-weight: 700;
             font-size: 1.05rem;
         }
 
-        .bawany-action-card small {
+        .ng-action-card small {
             color: rgba(248, 231, 208, 0.76);
             font-size: 0.9rem;
         }
 
         /* Sidebar Toggle Button Styles */
-        .bawany-admin-toggle-sidebar-btn {
+        .ng-admin-toggle-sidebar-btn {
             display: none;
             align-items: center;
             justify-content: center;
@@ -709,14 +709,14 @@
             margin-right: 12px;
         }
 
-        .bawany-admin-toggle-sidebar-btn:hover {
+        .ng-admin-toggle-sidebar-btn:hover {
             background: rgba(212, 166, 88, 0.15);
             border-color: #d4a658;
             color: #fff;
         }
 
         /* Backdrop Styles */
-        .bawany-admin-sidebar-backdrop {
+        .ng-admin-sidebar-backdrop {
             position: fixed;
             top: 0;
             left: 0;
@@ -730,36 +730,36 @@
             transition: opacity 0.3s ease;
         }
 
-        .bawany-admin-sidebar-backdrop.show {
+        .ng-admin-sidebar-backdrop.show {
             display: block;
             opacity: 1;
         }
 
-        .bawany-admin-sidebar__header {
+        .ng-admin-sidebar__header {
             display: none;
         }
 
         /* Responsive adjustments */
         @media (max-width: 1100px) {
-            .bawany-stats-grid {
+            .ng-stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             }
-            .bawany-actions-grid {
+            .ng-actions-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             }
         }
 
         @media (max-width: 991.98px) {
-            .bawany-admin-toggle-sidebar-btn {
+            .ng-admin-toggle-sidebar-btn {
                 display: flex;
             }
 
-            .bawany-admin-layout {
+            .ng-admin-layout {
                 grid-template-columns: 1fr !important;
                 min-height: calc(100vh - 75px);
             }
 
-            .bawany-admin-sidebar {
+            .ng-admin-sidebar {
                 position: fixed !important;
                 top: 0;
                 left: -295px;
@@ -774,22 +774,22 @@
                 padding: 24px 20px !important;
             }
 
-            .bawany-admin-sidebar.open {
+            .ng-admin-sidebar.open {
                 left: 0 !important;
             }
 
-            .bawany-admin-sidebar__header {
+            .ng-admin-sidebar__header {
                 display: flex !important;
             }
 
-            .bawany-admin-main {
+            .ng-admin-main {
                 padding: 20px !important;
                 width: 100% !important;
             }
         }
 
         @media (max-width: 767.98px) {
-            .bawany-admin-topbar {
+            .ng-admin-topbar {
                 padding: 12px 16px !important;
                 gap: 12px !important;
                 flex-direction: row !important;
@@ -797,70 +797,70 @@
                 justify-content: space-between !important;
             }
 
-            .bawany-admin-topbar__center {
+            .ng-admin-topbar__center {
                 display: none !important;
             }
 
-            .bawany-admin-brand__word {
+            .ng-admin-brand__word {
                 font-size: 1.3rem !important;
                 letter-spacing: 0.12em !important;
             }
 
-            .bawany-admin-brand__sub {
+            .ng-admin-brand__sub {
                 font-size: 0.6rem !important;
                 letter-spacing: 0.3em !important;
                 margin-top: 1px !important;
             }
 
-            .bawany-admin-topbar__actions {
+            .ng-admin-topbar__actions {
                 gap: 6px !important;
             }
 
-            .bawany-admin-link,
-            .bawany-admin-logout {
+            .ng-admin-link,
+            .ng-admin-logout {
                 padding: 8px 12px !important;
                 font-size: 0.8rem !important;
                 border-radius: 12px !important;
             }
 
-            .bawany-admin-pagehead {
+            .ng-admin-pagehead {
                 flex-direction: column !important;
                 align-items: flex-start !important;
                 gap: 12px !important;
             }
 
-            .bawany-admin-title {
+            .ng-admin-title {
                 font-size: 1.8rem !important;
             }
 
-            .bawany-admin-actions {
+            .ng-admin-actions {
                 width: 100% !important;
                 display: flex !important;
                 flex-wrap: wrap !important;
                 gap: 8px !important;
             }
 
-            .bawany-admin-actions > * {
+            .ng-admin-actions > * {
                 flex: 1 1 auto !important;
                 text-align: center !important;
             }
 
-            .bawany-stats-grid {
+            .ng-stats-grid {
                 grid-template-columns: 1fr !important;
             }
 
-            .bawany-actions-grid {
+            .ng-actions-grid {
                 grid-template-columns: 1fr !important;
             }
 
-            .bawany-dashboard__hero {
+            .ng-dashboard__hero {
                 flex-direction: column !important;
                 align-items: flex-start !important;
                 padding: 20px !important;
                 gap: 16px !important;
             }
             
-            .bawany-dashboard__pill {
+            .ng-dashboard__pill {
                 margin-top: 8px !important;
             }
         }
@@ -1089,88 +1089,88 @@
         .pf-file-input:hover { border-color: #d4a658; }
     </style>
 </head>
-<body class="bawany-admin-body">
-    <div class="bawany-admin-shell">
-        <header class="bawany-admin-topbar">
+<body class="ng-admin-body">
+    <div class="ng-admin-shell">
+        <header class="ng-admin-topbar">
             <div style="display: flex; align-items: center;">
-                <button type="button" class="bawany-admin-toggle-sidebar-btn" id="bawanyAdminToggleSidebar" aria-label="Toggle Sidebar">
+                <button type="button" class="ng-admin-toggle-sidebar-btn" id="ngAdminToggleSidebar" aria-label="Toggle Sidebar">
                     <i class="fas fa-bars"></i>
                 </button>
-                <a class="bawany-admin-brand" href="{{ route('admin.dashboard') }}" style="display: flex; align-items: center; gap: 10px; flex-direction: row; text-decoration: none;">
+                <a class="ng-admin-brand" href="{{ route('admin.dashboard') }}" style="display: flex; align-items: center; gap: 10px; flex-direction: row; text-decoration: none;">
                     <div style="display: flex; flex-direction: column; line-height: 1;">
-                        <span class="bawany-admin-brand__word" style="font-size: 1.4rem;">BAWANY</span>
-                        <span class="bawany-admin-brand__sub" style="margin-top: 2px;">TRADERS</span>
+                        <span class="ng-admin-brand__word" style="font-size: 1.4rem;">NEW GENERATION</span>
+                        <span class="ng-admin-brand__sub" style="margin-top: 2px;">TRADERS</span>
                     </div>
                 </a>
             </div>
 
-            <div class="bawany-admin-topbar__center">
-                <span class="bawany-admin-badge">Admin Panel</span>
-                <span class="bawany-admin-topbar__text">Luxury storefront management</span>
+            <div class="ng-admin-topbar__center">
+                <span class="ng-admin-badge">Admin Panel</span>
+                <span class="ng-admin-topbar__text">Luxury storefront management</span>
             </div>
 
-            <div class="bawany-admin-topbar__actions">
-                <a class="bawany-admin-link" href="{{ route('home') }}" target="_blank" rel="noopener">View Store</a>
+            <div class="ng-admin-topbar__actions">
+                <a class="ng-admin-link" href="{{ route('home') }}" target="_blank" rel="noopener">View Store</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="bawany-admin-logout">Logout</button>
+                    <button type="submit" class="ng-admin-logout">Logout</button>
                 </form>
             </div>
         </header>
 
-        <div class="bawany-admin-layout">
-            <div class="bawany-admin-sidebar-backdrop" id="bawanyAdminSidebarBackdrop"></div>
-            <aside class="bawany-admin-sidebar">
-                <div class="bawany-admin-sidebar__header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(212,166,88,0.14); padding-bottom: 12px;">
+        <div class="ng-admin-layout">
+            <div class="ng-admin-sidebar-backdrop" id="ngAdminSidebarBackdrop"></div>
+            <aside class="ng-admin-sidebar">
+                <div class="ng-admin-sidebar__header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(212,166,88,0.14); padding-bottom: 12px;">
                     <span style="color: #d4a658; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;">Navigation</span>
-                    <button type="button" class="bawany-admin-close-sidebar-btn" id="bawanyAdminCloseSidebar" style="background: transparent; border: none; color: #f8e7d0; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(212,166,88,0.25);">
+                    <button type="button" class="ng-admin-close-sidebar-btn" id="bawanyAdminCloseSidebar" style="background: transparent; border: none; color: #f8e7d0; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(212,166,88,0.25);">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
-                <div class="bawany-admin-sidebar__panel">
-                    <div class="bawany-admin-sidebar__title">Management</div>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Overview</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.products*') ? 'active' : '' }}" href="{{ route('admin.products') }}">Products</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">Categories</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.orders') ? 'active' : '' }}" href="{{ route('admin.orders') }}">Orders</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.users') ? 'active' : '' }}" href="{{ route('admin.users') }}">Users</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}" href="{{ route('admin.coupons.index') }}">Coupons</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.banners.*') || request()->routeIs('admin.carousel.*') ? 'active' : '' }}" href="{{ route('admin.banners.index') }}">Banner Management</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.sections.*') ? 'active' : '' }}" href="{{ route('admin.sections.index') }}">Homepage Sections</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.payment-methods.*') ? 'active' : '' }}" href="{{ route('admin.payment-methods.index') }}">Payment Methods</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}" href="{{ route('admin.pages.index') }}">Page Settings</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.footer.*') ? 'active' : '' }}" href="{{ route('admin.footer.index') }}">Footer Settings</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}" href="{{ route('admin.blogs.index') }}">Blog Management</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}" href="{{ route('admin.reviews.index') }}">Reviews</a>
-                    <a class="bawany-admin-nav {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}" href="{{ route('admin.faqs.index') }}">FAQ Management</a>
+                <div class="ng-admin-sidebar__panel">
+                    <div class="ng-admin-sidebar__title">Management</div>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Overview</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.products*') ? 'active' : '' }}" href="{{ route('admin.products') }}">Products</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">Categories</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.orders') ? 'active' : '' }}" href="{{ route('admin.orders') }}">Orders</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.users') ? 'active' : '' }}" href="{{ route('admin.users') }}">Users</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}" href="{{ route('admin.coupons.index') }}">Coupons</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.banners.*') || request()->routeIs('admin.carousel.*') ? 'active' : '' }}" href="{{ route('admin.banners.index') }}">Banner Management</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.sections.*') ? 'active' : '' }}" href="{{ route('admin.sections.index') }}">Homepage Sections</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.payment-methods.*') ? 'active' : '' }}" href="{{ route('admin.payment-methods.index') }}">Payment Methods</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}" href="{{ route('admin.pages.index') }}">Page Settings</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.footer.*') ? 'active' : '' }}" href="{{ route('admin.footer.index') }}">Footer Settings</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}" href="{{ route('admin.blogs.index') }}">Blog Management</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}" href="{{ route('admin.reviews.index') }}">Reviews</a>
+                    <a class="ng-admin-nav {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}" href="{{ route('admin.faqs.index') }}">FAQ Management</a>
                 </div>
 
-                <div class="bawany-admin-sidebar__panel bawany-admin-sidebar__panel--light">
-                    <div class="bawany-admin-sidebar__title">Account</div>
-                    <div class="bawany-admin-sidebar__info">{{ Auth::user()->name }}</div>
-                    <div class="bawany-admin-sidebar__info">{{ Auth::user()->email }}</div>
-                    <div class="bawany-admin-sidebar__info">{{ Auth::user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</div>
+                <div class="ng-admin-sidebar__panel ng-admin-sidebar__panel--light">
+                    <div class="ng-admin-sidebar__title">Account</div>
+                    <div class="ng-admin-sidebar__info">{{ Auth::user()->name }}</div>
+                    <div class="ng-admin-sidebar__info">{{ Auth::user()->email }}</div>
+                    <div class="ng-admin-sidebar__info">{{ Auth::user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</div>
                 </div>
             </aside>
 
-            <main class="bawany-admin-main">
+            <main class="ng-admin-main">
                 <x-admin-page-header title="{{ $__env->yieldContent('header', 'Dashboard') }}">
                     @yield('actions')
                 </x-admin-page-header>
 
                 @if(session('success'))
-                    <div class="alert alert-success border-0 shadow-sm bawany-admin-alert" role="alert">
+                    <div class="alert alert-success border-0 shadow-sm ng-admin-alert" role="alert">
                         {{ session('success') }}
                     </div>
                 @endif
 
                 @if(session('error'))
-                    <div class="alert alert-danger border-0 shadow-sm bawany-admin-alert" role="alert">
+                    <div class="alert alert-danger border-0 shadow-sm ng-admin-alert" role="alert">
                         {{ session('error') }}
                     </div>
                 @endif
 
-                <div class="bawany-admin-card">
+                <div class="ng-admin-card">
                     @yield('content')
                 </div>
             </main>
@@ -1190,10 +1190,10 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const toggleBtn = document.getElementById('bawanyAdminToggleSidebar');
+            const toggleBtn = document.getElementById('ngAdminToggleSidebar');
             const closeBtn = document.getElementById('bawanyAdminCloseSidebar');
-            const sidebar = document.querySelector('.bawany-admin-sidebar');
-            const backdrop = document.getElementById('bawanyAdminSidebarBackdrop');
+            const sidebar = document.querySelector('.ng-admin-sidebar');
+            const backdrop = document.getElementById('ngAdminSidebarBackdrop');
 
             function openSidebar() {
                 if (sidebar) sidebar.classList.add('open');
@@ -1227,7 +1227,7 @@
             }
 
             // Close sidebar when clicking links inside it on mobile
-            const navLinks = document.querySelectorAll('.bawany-admin-nav');
+            const navLinks = document.querySelectorAll('.ng-admin-nav');
             navLinks.forEach(link => {
                 link.addEventListener('click', function() {
                     if (window.innerWidth < 992) {

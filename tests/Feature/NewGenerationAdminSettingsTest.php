@@ -9,7 +9,7 @@ use App\Models\FooterSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class BawanyAdminSettingsTest extends TestCase
+class NewGenerationAdminSettingsTest extends TestCase
 {
     use RefreshDatabase;
 

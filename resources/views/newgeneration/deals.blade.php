@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Hot Deals | Bawany Traders')
+@section('title', 'Hot Deals | New Generation')
 
 @section('content')
 
@@ -191,7 +191,7 @@
                 @if(!empty($prod['is_free']))
                   <span class="price-current" style="color: #2563eb; font-weight: 600;">FREE</span>
                 @elseif($hasSale)
-                  <span class="price-current" style="color: #0d9488; font-weight: 700;">Rs. {{ number_format($prod['sale_price']) }}</span>
+                  <span class="price-current" style="color: #176B4D; font-weight: 700;">Rs. {{ number_format($prod['sale_price']) }}</span>
                   <span class="price-old" style="color: #6b7280; text-decoration: line-through; margin-left: 6px; font-size: 0.85em;">Rs. {{ number_format($prod['price']) }}</span>
                 @else
                   <span class="price-current">Rs. {{ number_format($prod['price']) }}</span>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - Bawany Admin | Bawany Traders Official</title>
+    <title>@yield('title', 'Dashboard') - New Generation Admin | New Generation</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('bawanytraders/assets/favicon-32x32.png') }}?v=7" />
@@ -59,7 +59,7 @@
             }
         }
 
-        /* Bawany Admin Custom Scrollbar */
+        /* New Generation Admin Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -1691,9 +1691,9 @@
             <!-- Sidebar Header -->
             <div class="sidebar-header">
                 <a href="{{ route('admin.dashboard') }}" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
-                    <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="Bawany Traders Official Logo" style="max-height: 42px; object-fit: contain;">
+                    <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="New Generation Logo" style="max-height: 42px; object-fit: contain;">
                     <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.1;">
-                        <span style="font-size: 1.05rem; font-weight: 800; color: #ffffff; letter-spacing: 0.5px;">BAWANY</span>
+                        <span style="font-size: 1.05rem; font-weight: 800; color: #ffffff; letter-spacing: 0.5px;">NEW GENERATION</span>
                         <span style="font-size: 0.65rem; font-weight: 700; color: #00969a; letter-spacing: 1.5px;">ADMIN PANEL</span>
                     </div>
                 </a>
@@ -1827,10 +1827,10 @@
             <div class="sidebar-profile-footer" id="profileFooterBtn">
                 <div class="sidebar-profile-info">
                     <div class="admin-avatar">
-                        {{ Auth::user()->initials ?? 'BT' }}
+                        {{ Auth::user()->initials ?? 'NG' }}
                     </div>
                     <div class="admin-profile-meta">
-                        <strong>{{ Auth::user()->name ?? 'Bawany Traders Admin' }}</strong>
+                        <strong>{{ Auth::user()->name ?? 'New Generation Admin' }}</strong>
                         <span>{{ Auth::user() && Auth::user()->isSuperAdmin() ? 'Super Administrator' : 'Administrator' }}</span>
                     </div>
                 </div>
@@ -1910,10 +1910,10 @@
                     <div class="topbar-divider"></div>
                     <div class="admin-user-header" id="headerProfileBtn" style="position: relative;">
                         <div class="avatar-initials">
-                            {{ Auth::user()->initials ?? 'BT' }}
+                            {{ Auth::user()->initials ?? 'NG' }}
                         </div>
                         <div class="topbar-user-info" style="display: flex; flex-direction: column; text-align: left; margin-left: 2px;">
-                            <strong style="font-size: 0.84rem; font-weight: 700; color: #fffaf3; line-height: 1.1;">{{ Auth::user()->name ?? 'Bawany Traders Admin' }}</strong>
+                            <strong style="font-size: 0.84rem; font-weight: 700; color: #fffaf3; line-height: 1.1;">{{ Auth::user()->name ?? 'New Generation Admin' }}</strong>
                             <span style="font-size: 0.7rem; color: #fce4be; opacity: 0.9;">{{ Auth::user() && Auth::user()->isSuperAdmin() ? 'Super Admin' : 'Admin' }}</span>
                         </div>
                         <i data-lucide="chevron-down" class="header-dropdown-arrow"></i>
@@ -1921,7 +1921,7 @@
                         <!-- Topbar Profile Dropdown Popover -->
                         <div class="topbar-profile-dropdown" id="topbarProfileDropdown">
                             <div class="profile-dropdown-user-meta">
-                                <strong style="font-size: 0.85rem; color: var(--gt-text);">{{ Auth::user()->name ?? 'Bawany Traders Admin' }}</strong>
+                                <strong style="font-size: 0.85rem; color: var(--gt-text);">{{ Auth::user()->name ?? 'New Generation Admin' }}</strong>
                                 <span style="font-size: 0.72rem; color: var(--gt-text-muted);">{{ Auth::user() && Auth::user()->isSuperAdmin() ? 'Super Administrator' : 'Administrator' }}</span>
                             </div>
                             <a href="{{ route('admin.settings.index') }}" class="profile-popover-item"><i data-lucide="settings" style="width:14px; height:14px;"></i> Settings</a>
@@ -2016,7 +2016,7 @@
             <!-- 9. Footer -->
             <footer class="admin-footer">
                 <div class="admin-footer-left">
-                    &copy; {{ date('Y') }} Bawany Traders Official. All rights reserved.
+                    &copy; {{ date('Y') }} New Generation. All rights reserved.
                 </div>
                 <div class="admin-footer-right">
                     <i data-lucide="shield"></i>

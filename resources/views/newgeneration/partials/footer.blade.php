@@ -1,5 +1,5 @@
 <!-- ==========================================
-     FOOTER SECTION (BAWANY TRADERS OFFICIAL)
+     FOOTER SECTION (NEW GENERATION)
      ========================================== -->
 <footer>
   <div class="container">
@@ -8,10 +8,10 @@
       <!-- Column 1: Brand details -->
       <div class="footer-column footer-brand reveal-on-scroll">
         <a href="{{ route('home') }}" class="logo">
-          <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="Bawany Traders" class="logo-img">
+          <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="New Generation" class="logo-img">
           <div class="logo-text-wrapper">
-            <span class="logo-title" style="color: var(--white);">BAWANY</span>
-            <span class="logo-subtitle">TRADERS OFFICIAL</span>
+            <span class="logo-title" style="color: var(--white);">NEW</span>
+            <span class="logo-subtitle">GENERATION</span>
           </div>
         </a>
         @php
@@ -81,7 +81,7 @@
     <div class="footer-bottom">
       <div class="container">
         @php
-          $copyName = store_setting('copyright_name', store_setting('public_store_name', 'BAWANY TRADERS OFFICIAL'));
+          $copyName = store_setting('copyright_name', store_setting('public_store_name', 'NEW GENERATION'));
           $copyText = store_setting('copyright_text', 'All Rights Reserved.');
         @endphp
         <p>&copy; {{ date('Y') }} <a href="{{ route('home') }}" class="footer-brand-link">{{ $copyName }}</a>. {{ $copyText }}</p>

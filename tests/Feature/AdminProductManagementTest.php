@@ -25,7 +25,7 @@ class AdminProductManagementTest extends TestCase
     }
 
     /** @test */
-    public function dashboard_and_products_page_add_product_buttons_link_to_same_bawany_create_page()
+    public function dashboard_and_products_page_add_product_buttons_link_to_same_new_generation_create_page()
     {
         $dashboardResponse = $this->actingAs($this->adminUser)->get('/admin');
         $dashboardResponse->assertStatus(200);
@@ -37,13 +37,13 @@ class AdminProductManagementTest extends TestCase
     }
 
     /** @test */
-    public function product_creation_page_uses_bawany_traders_admin_layout()
+    public function product_creation_page_uses_new_generation_admin_layout()
     {
         $response = $this->actingAs($this->adminUser)->get('/admin/products/create');
         $response->assertStatus(200);
         $response->assertSee('Add New Product');
         $response->assertSee('Back to Products');
-        $response->assertSee('Bawany Traders Official');
+        $response->assertSee('New Generation');
     }
 
     /** @test */

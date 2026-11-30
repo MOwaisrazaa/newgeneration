@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Sign In | Bawany Traders Official')
+@section('title', 'Sign In | New Generation')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('bawanytraders/assets/css/signin.css') }}">
@@ -13,7 +13,7 @@
             <div class="signin-card">
                 <!-- Left Side - Visual Welcome Panel -->
                 <div class="signin-visual-panel">
-                    <img class="signin-hero-bg" src="{{ asset('bawanytraders/images/signin-hero.jpg') }}" alt="Welcome Back - Bawany Traders Official" onerror="this.src='{{ asset('bawanytraders/images/logo.png') }}'">
+                    <img class="signin-hero-bg" src="{{ asset('bawanytraders/images/signin-hero.jpg') }}" alt="Welcome Back - New Generation" onerror="this.src='{{ asset('bawanytraders/images/logo.png') }}'">
                     <div class="signin-visual-overlay"></div>
                     
                     <div class="signin-visual-content">
@@ -22,7 +22,7 @@
                         </div>
                         
                         <h2 class="welcome-heading">Welcome Back</h2>
-                        <p class="welcome-subtext">Sign in to continue shopping for your favorite gadgets at Bawany Traders Official.</p>
+                        <p class="welcome-subtext">Sign in to continue shopping for your favorite gadgets at New Generation.</p>
                         
                         <!-- Benefits list -->
                         <div class="benefits-list">
@@ -65,7 +65,7 @@
 
                         <!-- Status & Warning alerts -->
                         @if (session('status'))
-                            <div style="color: #00969A; margin-bottom: 15px; font-size: 0.9rem; font-weight: 500;">
+                            <div style="color: #176B4D; margin-bottom: 15px; font-size: 0.9rem; font-weight: 500;">
                                 {{ session('status') }}
                             </div>
                         @endif

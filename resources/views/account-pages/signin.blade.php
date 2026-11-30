@@ -17,7 +17,7 @@
                                 <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-primary mb-3">
                                     <i class="fas fa-home me-1"></i> Back to Home
                                 </a>
-                                <h3 class="font-weight-bold text-dark display-6">Welcome to Bawany Traders Official</h3>
+                                <h3 class="font-weight-bold text-dark display-6">Welcome to New Generation</h3>
                                 <p class="mb-0">Discover baby care essentials & battery-operated ride-on toys!</p>
                                 <p class="mb-0">Create an account to start shopping today.</p>
 
@@ -171,8 +171,8 @@
                                 <div class="oblique-image position-absolute fixed-top ms-auto h-100 z-index-0 bg-cover ms-n8 auth-bg-image">
                                     <div
                                         class="blur mt-12 p-4 text-center border border-white border-radius-md position-absolute fixed-bottom m-4">
-                                        <h2 class="mt-3 text-dark font-weight-bold">Join thousands of happy customers shopping at Bawany Traders Official.</h2>
-                                        <h6 class="text-dark text-sm mt-5">Copyright © {{ date('Y') }} Bawany Traders Official. All rights reserved.</h6>
+                                        <h2 class="mt-3 text-dark font-weight-bold">Join thousands of happy customers shopping at New Generation.</h2>
+                                        <h6 class="text-dark text-sm mt-5">Copyright © {{ date('Y') }} New Generation. All rights reserved.</h6>
                                     </div>
                                 </div>
                             </div>

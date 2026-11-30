@@ -138,7 +138,7 @@ class DibaEmailService
      */
     public function sendPasswordResetEmail(string $toEmail, string $userName, string $resetLink): array
     {
-        $subject = 'Reset Your Password - Bawany Traders Official';
+        $subject = 'Reset Your Password - New Generation';
         $body = $this->getPasswordResetEmailTemplate($userName, $resetLink);
         
         return $this->sendEmail($toEmail, $subject, $body);
@@ -170,7 +170,7 @@ class DibaEmailService
                     <p>If you did not request a password reset, no further action is required. Your account will remain secure.</p>
                     
                     <div style="background-color: #d4edda; border: 1px solid #28a745; color: #155724; padding: 10px; border-radius: 5px; margin: 15px 0;">
-                        <strong>🔒 Security Notice:</strong> Never share this link with anyone. Bawany Traders Official staff will never ask for your password.
+                        <strong>🔒 Security Notice:</strong> Never share this link with anyone. New Generation staff will never ask for your password.
                     </div>
                     
                     <p>If the button above doesn\'t work, copy and paste this link into your browser:</p>
@@ -178,10 +178,10 @@ class DibaEmailService
                         ' . htmlspecialchars($resetLink) . '
                     </p>
                     
-                    <p>Best regards,<br><strong>Bawany Traders Official Team</strong></p>
+                    <p>Best regards,<br><strong>New Generation Team</strong></p>
                 </div>
                 <div style="background-color: #ecf0f1; padding: 15px; text-align: center; font-size: 12px; color: #7f8c8d; border-radius: 0 0 5px 5px;">
-                    <p style="margin: 0;">© ' . date('Y') . ' Bawany Traders Official. All Rights Reserved.</p>
+                    <p style="margin: 0;">© ' . date('Y') . ' New Generation. All Rights Reserved.</p>
                     <p style="margin: 5px 0 0 0;">This is an automated email. Please do not reply to this message.</p>
                 </div>
             </div>

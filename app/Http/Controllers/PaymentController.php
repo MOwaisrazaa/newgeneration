@@ -71,7 +71,7 @@ class PaymentController extends Controller
 
         $context = $this->buildOrderStatusContext($order);
 
-        return view('bawanytraders.order-status', [
+        return view('newgeneration.order-status', [
             'order' => $order,
             'message' => 'Your order has been placed successfully. A confirmation email has been sent to your inbox.',
             'paymentMethod' => PaymentMethod::where('key', $order->payment_method)->first(),
@@ -138,7 +138,7 @@ class PaymentController extends Controller
         }
         $context = $this->buildOrderStatusContext($order);
 
-        return view('bawanytraders.order-status', [
+        return view('newgeneration.order-status', [
             'order' => $order,
             'message' => $instructions,
             'paymentMethod' => $paymentMethod,
@@ -285,7 +285,7 @@ class PaymentController extends Controller
             'pickupLocation' => $storePickupAddress,
             'shippingAddressStr' => $shippingAddressStr,
             'billingAddress' => [
-                'name' => $fullName ?: 'Bawany Customer',
+                'name' => $fullName ?: 'New Generation Customer',
                 'email' => $rawEmail ?: null,
                 'phone' => $rawPhone ?: null,
                 'address' => $rawAddress,

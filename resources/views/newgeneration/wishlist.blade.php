@@ -1,7 +1,7 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'My Wishlist | Bawany Traders Official')
-@section('meta_description', 'Manage your saved favorite items, view ratings and stock status, and add them to your cart at Bawany Traders Official.')
+@section('title', 'My Wishlist | New Generation')
+@section('meta_description', 'Manage your saved favorite items, view ratings and stock status, and add them to your cart at New Generation.')
 
 @section('content')
 

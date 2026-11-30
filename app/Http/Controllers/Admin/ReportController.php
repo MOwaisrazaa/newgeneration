@@ -412,7 +412,7 @@ class ReportController extends Controller
         $currentStats = $this->computePeriodStats($startDate, $endDate, $channel, $paymentMethod);
 
         if ($format === 'csv' || $format === 'excel') {
-            $fileName = 'Bawany_Traders_Report_' . $startDate->format('Ymd') . '_to_' . $endDate->format('Ymd') . '.csv';
+            $fileName = 'New_Generation_Report_' . $startDate->format('Ymd') . '_to_' . $endDate->format('Ymd') . '.csv';
             
             $headers = [
                 "Content-type" => "text/csv; charset=UTF-8",
@@ -427,7 +427,7 @@ class ReportController extends Controller
                 // UTF-8 BOM
                 fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
 
-                fputcsv($file, ['Bawany Traders Store Performance Report']);
+                fputcsv($file, ['New Generation Store Performance Report']);
                 fputcsv($file, ['Period:', $startDate->format('M d, Y') . ' - ' . $endDate->format('M d, Y')]);
                 fputcsv($file, ['Channel Filter:', ucfirst($channel)]);
                 fputcsv($file, ['Payment Method Filter:', ucfirst($paymentMethod)]);

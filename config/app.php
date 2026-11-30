@@ -19,7 +19,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'BAWANY TRADERS OFFICIAL'),
+    'name' => env('APP_NAME', 'NEW GENERATION'),
 
     /*
     |--------------------------------------------------------------------------

@@ -14,8 +14,8 @@
         <i class="fas fa-times p-3 cursor-pointer text-white opacity-5 position-absolute end-0 top-0 d-none d-xl-none"
             aria-hidden="true" id="iconSidenav"></i>
         <a class="navbar-brand m-0 d-flex text-wrap align-items-center" href="{{ route('dashboard') }}">
-            <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="navbar-brand-img h-100" alt="Bawany Traders Official Logo">
-            <span class="ms-3 font-weight-bold text-white sidebar-brand-text">Bawany Traders Official</span>
+            <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="navbar-brand-img h-100" alt="New Generation Logo">
+            <span class="ms-3 font-weight-bold text-white sidebar-brand-text">New Generation</span>
         </a>
     </div>
 

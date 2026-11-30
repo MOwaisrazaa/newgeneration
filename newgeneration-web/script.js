@@ -1,5 +1,5 @@
 /* ==========================================
-   Bawany Traders - Premium JavaScript Logic
+   New Generation - Premium JavaScript Logic
    ========================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { limit: 30, text: 'Connecting to Server...' },
       { limit: 65, text: 'Loading Premium Catalog...' },
       { limit: 90, text: 'Polishing Interface...' },
-      { limit: 100, text: 'Welcome to Bawany Traders' }
+      { limit: 100, text: 'Welcome to New Generation' }
     ];
 
     const timer = setInterval(() => {
@@ -1072,7 +1072,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const product = productsDatabase[productKey] || productsDatabase['galaxywatch'];
 
     // 2. Populate DOM elements
-    document.title = `${product.name} | Bawany Traders`;
+    document.title = `${product.name} | New Generation`;
     document.getElementById('breadcrumbCategory').textContent = product.category;
     document.getElementById('breadcrumbTitle').textContent = product.name;
     detailTitle.textContent = product.name;

@@ -4,8 +4,8 @@
             aria-hidden="true" id="iconSidenav"></i>
         <a class="navbar-brand d-flex align-items-center m-0"
             href="{{ route('dashboard') }}">
-            <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="navbar-brand-img" style="height: 30px;" alt="Bawany Traders Official Logo">
-            <span class="font-weight-bold text-lg ms-2">Bawany Traders Official</span>
+            <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="navbar-brand-img" style="height: 30px;" alt="New Generation Logo">
+            <span class="font-weight-bold text-lg ms-2">New Generation</span>
         </a>
     </div>
     <div class="collapse navbar-collapse px-4  w-auto " id="sidenav-collapse-main">

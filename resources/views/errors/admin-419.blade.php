@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Session Expired — Bawany Traders Official Admin</title>
+    <title>Session Expired — New Generation Admin</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('bawanytraders/assets/favicon-32x32.png') }}?v=7" />
@@ -22,17 +22,17 @@
 
     <style>
         :root {
-            --bawany-bg: #F8FAFC;
-            --bawany-card-bg: #FFFFFF;
-            --bawany-navy-dark: #0B1325;
-            --bawany-heading: #0F172A;
-            --bawany-text-muted: #64748B;
-            --bawany-teal: #00969A;
-            --bawany-teal-hover: #007A7E;
-            --bawany-teal-light: #E6F4F4;
-            --bawany-teal-border: rgba(0, 150, 154, 0.25);
-            --bawany-border: #E2E8F0;
-            --bawany-shadow: 0 16px 40px rgba(11, 19, 37, 0.06), 0 4px 12px rgba(11, 19, 37, 0.03);
+            --ng-bg: #F8FAFC;
+            --ng-card-bg: #FFFFFF;
+            --ng-navy-dark: #0B1325;
+            --ng-heading: #0F172A;
+            --ng-text-muted: #64748B;
+            --ng-teal: #00969A;
+            --ng-teal-hover: #007A7E;
+            --ng-teal-light: #E6F4F4;
+            --ng-teal-border: rgba(0, 150, 154, 0.25);
+            --ng-border: #E2E8F0;
+            --ng-shadow: 0 16px 40px rgba(11, 19, 37, 0.06), 0 4px 12px rgba(11, 19, 37, 0.03);
         }
         
         * {
@@ -43,8 +43,8 @@
 
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bawany-bg);
-            color: var(--bawany-heading);
+            background-color: var(--ng-bg);
+            color: var(--ng-heading);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -54,11 +54,11 @@
         }
 
         .admin-expired-card {
-            background: var(--bawany-card-bg);
-            border: 1px solid var(--bawany-border);
-            border-top: 4px solid var(--bawany-teal);
+            background: var(--ng-card-bg);
+            border: 1px solid var(--ng-border);
+            border-top: 4px solid var(--ng-teal);
             border-radius: 20px;
-            box-shadow: var(--bawany-shadow);
+            box-shadow: var(--ng-shadow);
             width: calc(100% - 24px);
             max-width: 480px;
             padding: 40px 36px;
@@ -102,14 +102,14 @@
             font-size: 1.4rem;
             letter-spacing: -0.5px;
             text-transform: uppercase;
-            color: var(--bawany-navy-dark);
+            color: var(--ng-navy-dark);
         }
 
         .brand-logo-subtitle {
             font-size: 0.52rem;
             font-weight: 700;
             text-transform: uppercase;
-            color: var(--bawany-teal);
+            color: var(--ng-teal);
             letter-spacing: 1.5px;
             margin-top: 2px;
         }
@@ -119,37 +119,37 @@
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            background: var(--bawany-teal-light);
-            color: var(--bawany-teal);
+            background: var(--ng-teal-light);
+            color: var(--ng-teal);
             padding: 4px 10px;
             border-radius: 20px;
-            border: 1px solid var(--bawany-teal-border);
+            border: 1px solid var(--ng-teal-border);
         }
 
         .icon-circle {
             width: 68px;
             height: 68px;
-            background: var(--bawany-teal-light);
-            border: 1px solid var(--bawany-teal-border);
+            background: var(--ng-teal-light);
+            border: 1px solid var(--ng-teal-border);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 24px;
-            color: var(--bawany-teal);
+            color: var(--ng-teal);
         }
 
         .card-heading {
             font-size: 1.45rem;
             font-weight: 700;
-            color: var(--bawany-heading);
+            color: var(--ng-heading);
             margin-bottom: 10px;
             letter-spacing: -0.01em;
         }
 
         .card-subtext {
             font-size: 0.92rem;
-            color: var(--bawany-text-muted);
+            color: var(--ng-text-muted);
             line-height: 1.6;
             margin-bottom: 30px;
         }
@@ -161,7 +161,7 @@
             gap: 10px;
             width: 100%;
             padding: 14px 24px;
-            background-color: var(--bawany-teal);
+            background-color: var(--ng-teal);
             color: #ffffff;
             font-size: 0.95rem;
             font-weight: 700;
@@ -174,7 +174,7 @@
         }
 
         .btn-signin-admin:hover {
-            background-color: var(--bawany-teal-hover);
+            background-color: var(--ng-teal-hover);
             transform: translateY(-2px);
             box-shadow: 0 6px 18px rgba(0, 150, 154, 0.35);
             color: #ffffff;
@@ -217,9 +217,9 @@
     <div class="admin-expired-card">
         <div class="brand-logo-container">
             <div class="brand-logo-wrapper">
-                <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="Bawany Traders" class="brand-logo-img">
+                <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="New Generation" class="brand-logo-img">
                 <div class="brand-logo-text">
-                    <span class="brand-logo-title">BAWANY</span>
+                    <span class="brand-logo-title">NEW GENERATION</span>
                     <span class="brand-logo-subtitle">TRADERS OFFICIAL</span>
                 </div>
             </div>

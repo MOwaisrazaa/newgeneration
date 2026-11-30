@@ -23,23 +23,23 @@
     <meta name="dashboard-route" content="{{ route('dashboard') }}">
 
     <!-- Primary SEO Tags -->
-    <title>@yield('title', 'Bawany Traders Official | Little Essentials, Big Joy')</title>
-    <meta name="description" content="@yield('meta_description', 'Bawany Traders Official - Quality Baby Care, Ride-on Bikes & B/O Cars.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'Bawany Traders Official, Baby Care, Ride-on Bikes, B/O Cars')">
+    <title>@yield('title', 'New Generation | Little Essentials, Big Joy')</title>
+    <meta name="description" content="@yield('meta_description', 'New Generation - Quality Baby Care, Ride-on Bikes & B/O Cars.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'New Generation, Baby Care, Ride-on Bikes, B/O Cars')">
     <link rel="canonical" href="{{ url()->current() }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'Bawany Traders Official')">
-    <meta property="og:description" content="@yield('meta_description', 'Bawany Traders Official - Quality Baby Care, Ride-on Bikes & B/O Cars.')">
+    <meta property="og:title" content="@yield('title', 'New Generation')">
+    <meta property="og:description" content="@yield('meta_description', 'New Generation - Quality Baby Care, Ride-on Bikes & B/O Cars.')">
     <meta property="og:image" content="@yield('meta_image', asset('bawanytraders/assets/homepage_hero_wide_bg.png'))">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="@yield('title', 'Bawany Traders Official')">
-    <meta property="twitter:description" content="@yield('meta_description', 'Bawany Traders Official - Quality Baby Care, Ride-on Bikes & B/O Cars.')">
+    <meta property="twitter:title" content="@yield('title', 'New Generation')">
+    <meta property="twitter:description" content="@yield('meta_description', 'New Generation - Quality Baby Care, Ride-on Bikes & B/O Cars.')">
     <meta property="twitter:image" content="@yield('meta_image', asset('bawanytraders/assets/homepage_hero_wide_bg.png'))">
 
     <!-- Preconnect to external domains for faster loading -->

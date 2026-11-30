@@ -21,14 +21,14 @@ class ImportStaticCatalog extends Command
      *
      * @var string
      */
-    protected $description = 'Safely import static Bawany Traders catalog into dynamic Category & Product database tables';
+    protected $description = 'Safely import static New Generation catalog into dynamic Category & Product database tables';
 
     /**
      * Execute the console command.
      */
     public function handle()
     {
-        $this->info('Starting Bawany Traders static catalog import...');
+        $this->info('Starting New Generation static catalog import...');
 
         // 1. Categories Data
         $categoriesData = [

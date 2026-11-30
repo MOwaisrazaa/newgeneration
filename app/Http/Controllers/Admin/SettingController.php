@@ -300,7 +300,7 @@ class SettingController extends Controller
 
             try {
                 $testEmail = $request->test_email;
-                Mail::raw('This is a test email from Bawany Traders Official settings SMTP test configuration.', function($message) use ($testEmail) {
+                Mail::raw('This is a test email from New Generation settings SMTP test configuration.', function($message) use ($testEmail) {
                     $message->to($testEmail)->subject('SMTP Mail Test');
                 });
                 return back()->with('success', 'Test email sent successfully to ' . $testEmail);

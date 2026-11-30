@@ -1,5 +1,5 @@
 /* ==========================================
-   Bawany Traders - Premium JavaScript Logic
+   New Generation - Premium JavaScript Logic
    ========================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { limit: 30, text: 'Connecting to Server...' },
       { limit: 65, text: 'Loading Premium Catalog...' },
       { limit: 90, text: 'Polishing Interface...' },
-      { limit: 100, text: 'Welcome to Bawany Traders' }
+      { limit: 100, text: 'Welcome to New Generation' }
     ];
 
     const timer = setInterval(() => {
@@ -72,63 +72,128 @@ document.addEventListener('DOMContentLoaded', () => {
   let cartCount = 0;
 
   // ==========================================
-  // 1. Sticky Header & Top-Only Navbar Visibility
+  // 1. Sticky Header & Desktop Search Toggle
   // ==========================================
-  const topThreshold = 10; // Header visible only at top of page
-
   window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-
-    // Sticky shadow/background state
-    if (currentScrollY > 40) {
+    if (!header) return;
+    if (window.scrollY > 44) {
       header.classList.add('header-fixed');
     } else {
       header.classList.remove('header-fixed');
     }
-
-    // Show header ONLY when at very top of page; hide when scrolled down
-    if (currentScrollY <= topThreshold) {
-      header.classList.remove('nav-hidden');
-    } else {
-      header.classList.add('nav-hidden');
-    }
+    header.classList.remove('nav-hidden');
   });
 
-  // ==========================================
-  // 2. Category Dropdown Toggle (Desktop)
-  // ==========================================
-  if (categoryBtn && categoryMenu) {
-    categoryBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      categoryMenu.classList.toggle('active');
-    });
+  const desktopSearchToggleBtn = document.getElementById('desktopSearchToggleBtn');
+  const desktopExpandableSearch = document.getElementById('desktopExpandableSearch');
+  const desktopSearchCloseBtn = document.getElementById('desktopSearchCloseBtn');
+  const desktopSearchInput = document.getElementById('searchInput');
 
-    // Close category menu when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!categoryBtn.contains(e.target) && !categoryMenu.contains(e.target)) {
-        categoryMenu.classList.remove('active');
+  if (desktopSearchToggleBtn && desktopExpandableSearch) {
+    desktopSearchToggleBtn.addEventListener('click', () => {
+      const isOpen = desktopExpandableSearch.classList.toggle('active');
+      desktopSearchToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen && desktopSearchInput) {
+        setTimeout(() => desktopSearchInput.focus(), 80);
       }
+    });
+  }
+  if (desktopSearchCloseBtn && desktopExpandableSearch) {
+    desktopSearchCloseBtn.addEventListener('click', () => {
+      desktopExpandableSearch.classList.remove('active');
+      if (desktopSearchToggleBtn) desktopSearchToggleBtn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // Featured Collection Tabs
+  const tabPills = document.querySelectorAll('.ng-tab-pill');
+  const tabPanels = document.querySelectorAll('.ng-tab-panel');
+  if (tabPills.length > 0 && tabPanels.length > 0) {
+    tabPills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabPills.forEach(p => {
+          p.classList.remove('active');
+          p.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === target);
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      });
     });
   }
 
   // ==========================================
-  // 3. Mobile Navigation Drawer
+  // 2 & 3. Shared Off-Canvas Sidebar (Desktop + Mobile)
   // ==========================================
-  const openDrawer = () => {
+  let lastDrawerTrigger = null;
+
+  const openDrawer = (triggerEl = null, defaultTab = null) => {
+    if (!mobileDrawer || !drawerOverlay) return;
+    lastDrawerTrigger = triggerEl || document.activeElement;
+    if (defaultTab && typeof window.switchSidebarTab === 'function') {
+      window.switchSidebarTab(defaultTab);
+    }
     mobileDrawer.classList.add('open');
     drawerOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (categoryBtn) categoryBtn.setAttribute('aria-expanded', 'true');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
+    if (categoryMenu) categoryMenu.classList.remove('active');
+    if (drawerClose) setTimeout(() => drawerClose.focus(), 60);
   };
 
   const closeDrawer = () => {
+    if (!mobileDrawer || !drawerOverlay) return;
     mobileDrawer.classList.remove('open');
     drawerOverlay.classList.remove('active');
+    document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
+    if (categoryBtn) categoryBtn.setAttribute('aria-expanded', 'false');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+    if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+      lastDrawerTrigger.focus();
+      lastDrawerTrigger = null;
+    }
   };
 
-  if (mobileToggle) mobileToggle.addEventListener('click', openDrawer);
+  if (categoryBtn) {
+    categoryBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+        closeDrawer();
+      } else {
+        openDrawer(categoryBtn, 'categories');
+      }
+    });
+  }
+
+  if (mobileToggle) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      openDrawer(mobileToggle);
+    });
+  }
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
   if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
+
+  if (mobileDrawer) {
+    mobileDrawer.querySelectorAll('a[href]').forEach((link) => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
+  }
 
   // ==========================================
   // 4. Hero Slider / Carousel Logic
@@ -226,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const createParticleBurst = (e) => {
     const x = e.clientX;
     const y = e.clientY;
-    const colors = ['#00969A', '#00F2FE', '#2ECC71', '#0B1325', '#FFA500'];
+    const colors = ['#153D30', '#176B4D', '#397B59', '#80C99B', '#009C85'];
 
     for (let i = 0; i < 15; i++) {
       const particle = document.createElement('span');
@@ -271,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let cartPopupTimer = null;
 
   window.closeCartSuccessPopup = function () {
-    const popup = document.getElementById('bawany-cart-popup');
+    const popup = document.getElementById('ng-cart-popup');
     if (popup) {
       if (cartPopupTimer) clearTimeout(cartPopupTimer);
       popup.classList.remove('active');
@@ -279,12 +344,12 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.showCartSuccessPopup = function (product) {
-    let popup = document.getElementById('bawany-cart-popup');
+    let popup = document.getElementById('ng-cart-popup');
 
     if (!popup) {
       popup = document.createElement('div');
-      popup.id = 'bawany-cart-popup';
-      popup.className = 'bawany-cart-popup-toast';
+      popup.id = 'ng-cart-popup';
+      popup.className = 'ng-cart-popup-toast';
       popup.setAttribute('role', 'status');
       popup.setAttribute('aria-live', 'polite');
       document.body.appendChild(popup);
@@ -1278,7 +1343,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const product = productsDatabase[productKey] || productsDatabase['galaxywatch'];
 
     // 2. Populate DOM elements
-    document.title = `${product.name} | Bawany Traders`;
+    document.title = `${product.name} | New Generation`;
     document.getElementById('breadcrumbCategory').textContent = product.category;
     document.getElementById('breadcrumbTitle').textContent = product.name;
     detailTitle.textContent = product.name;

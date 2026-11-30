@@ -16,11 +16,11 @@
                             <div class="position-absolute w-40 top-0 start-0 h-100 d-md-block d-none">
                                 <div class="oblique-image position-absolute d-flex fixed-top ms-auto h-100 z-index-0 bg-cover me-n8 signup-bg-image">
                                     <div class="my-auto text-start max-width-350 ms-7">
-                                        <h1 class="mt-3 text-white font-weight-bolder">Welcome to <br> Bawany Traders Official.</h1>
+                                        <h1 class="mt-3 text-white font-weight-bolder">Welcome to <br> New Generation.</h1>
                                         <p class="text-white text-lg mt-4 mb-4">Explore our premium collection of gadgets, audio, smart watches, and accessories.</p>
                                     </div>
                                     <div class="text-start position-absolute fixed-bottom ms-7">
-                                        <h6 class="text-white text-sm mb-5">Copyright © {{ now()->year }} Bawany Traders Official. All Rights Reserved.</h6>
+                                        <h6 class="text-white text-sm mb-5">Copyright © {{ now()->year }} New Generation. All Rights Reserved.</h6>
                                     </div>
                                 </div>
                             </div>
@@ -38,7 +38,7 @@
                                     </div>
                                 @endif
                                 <h3 class="font-weight-black text-dark mb-2">Create Your Account</h3>
-                                <p class="text-muted mb-3">Welcome! Please provide your details to begin shopping with Bawany Traders Official.</p>
+                                <p class="text-muted mb-3">Welcome! Please provide your details to begin shopping with New Generation.</p>
 
                                 {{-- Compact Device Security Badge --}}
                                 <div class="d-flex justify-content-center mb-3">
@@ -330,7 +330,7 @@
                     <div>
                         <h6>English</h6>
                         <p>
-                            By creating an account, you agree to our terms and conditions. All catalog content and media is the intellectual property of Bawany Traders Official.
+                            By creating an account, you agree to our terms and conditions. All catalog content and media is the intellectual property of New Generation.
                         </p>
                     </div>
                     <hr>

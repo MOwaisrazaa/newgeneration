@@ -1,7 +1,7 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'About Us | Bawany Traders Official')
-@section('meta_description', 'Learn more about Bawany Traders Official, your trusted online store in Pakistan for smart gadgets, home essentials, kitchen accessories, kids products, storage solutions and everyday lifestyle items.')
+@section('title', 'About Us | New Generation')
+@section('meta_description', 'Learn more about New Generation, your trusted online store in Pakistan for smart gadgets, home essentials, kitchen accessories, kids products, storage solutions and everyday lifestyle items.')
 @section('content')
 
   <!-- ==========================================
@@ -12,7 +12,7 @@
       <div class="about-breadcrumb">
         <a href="{{ route('home') }}">Home</a> <i class="fas fa-chevron-right" style="font-size: 0.75rem; margin: 0 5px;"></i> <span>About Us</span>
       </div>
-      <h1 class="about-title-large">About<br><span class="text-teal">Bawany Traders</span></h1>
+      <h1 class="about-title-large">About<br><span class="text-teal">New Generation</span></h1>
       <div class="about-sep-line"></div>
       <p class="about-hero-text">Your trusted destination for premium gadgets, electronics and smart accessories. We bring the latest technology to make your everyday life smarter and easier.</p>
     </div>
@@ -27,14 +27,14 @@
         
         <!-- Showcase Image -->
         <div class="about-img-container reveal-on-scroll reveal-left">
-          <img src="{{ asset('bawanytraders/images/about-showcase.png') }}" alt="Bawany Traders Flagship Store Showcase">
+          <img src="{{ asset('bawanytraders/images/about-showcase.png') }}" alt="New Generation Flagship Store Showcase">
         </div>
 
         <!-- Story Text -->
         <div class="about-text reveal-on-scroll reveal-right">
           <span class="section-badge">OUR STORY</span>
           <h2 class="about-section-heading">Built on Trust. Driven by Passion.</h2>
-          <p class="about-text-p">Bawany Traders was founded with a simple mission - to deliver 100% authentic technology products with a focus on quality, affordability and excellent customer service.</p>
+          <p class="about-text-p">New Generation was founded with a simple mission - to deliver 100% authentic technology products with a focus on quality, affordability and excellent customer service.</p>
           <p class="about-text-p">From the latest smartwatches to must-have accessories, we carefully curate every product to ensure you get the best value and latest innovation under one roof.</p>
           
           <!-- Features list -->
@@ -153,14 +153,14 @@
         <!-- Team Text Info -->
         <div class="about-team-info">
           <span class="section-badge">OUR TEAM</span>
-          <h2 class="about-section-heading">The People Behind Bawany Traders</h2>
+          <h2 class="about-section-heading">The People Behind New Generation</h2>
           <p class="about-text-p">A dedicated team of tech enthusiasts working tirelessly to bring you the best gadgets and an unbeatable shopping experience.</p>
           <a href="{{ route('bawany.contact') }}" class="btn btn-teal" style="display: inline-block; padding: 12px 30px; font-size: 1rem; text-decoration: none; border-radius: 8px;">Get in Touch <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
         </div>
 
         <!-- Team Photo Image -->
         <div class="team-img-container">
-          <img src="{{ asset('bawanytraders/images/about-team.png') }}" alt="Bawany Traders Official Operations Team">
+          <img src="{{ asset('bawanytraders/images/about-team.png') }}" alt="New Generation Operations Team">
         </div>
 
       </div>

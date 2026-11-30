@@ -1,14 +1,14 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'My Profile | Bawany Traders Official')
+@section('title', 'My Profile | New Generation')
 
 @section('content')
 
   <!-- BREADCRUMB SECTION -->
   <div class="breadcrumb-container" style="padding: 14px 0; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
     <div class="container">
-      <div class="about-breadcrumb" style="font-size: 0.85rem; color: #00969A; font-weight: 600;">
-        <a href="{{ route('home') }}" style="color: #00969A; text-decoration: none;">Home</a> 
+      <div class="about-breadcrumb" style="font-size: 0.85rem; color: #176B4D; font-weight: 600;">
+        <a href="{{ route('home') }}" style="color: #176B4D; text-decoration: none;">Home</a> 
         <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin: 0 8px; color: #94a3b8;"></i> 
         <span style="color: #0f172a;">My Profile</span>
       </div>
@@ -26,12 +26,12 @@
           <p style="font-size: 0.9rem; color: #64748b; margin: 0;">Manage your account details and track your personal order history.</p>
         </div>
         <div style="display: flex; align-items: center; gap: 12px; background: #f0fdfa; border: 1px solid #b2ebec; padding: 10px 16px; border-radius: 10px;">
-          <div style="width: 38px; height: 38px; border-radius: 50%; background: #0d9488; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: #176B4D; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;">
             {{ strtoupper(substr($user->name, 0, 1)) }}
           </div>
           <div>
             <div style="font-weight: 800; color: #0f172a; font-size: 0.95rem;">{{ $user->name }}</div>
-            <div style="font-size: 0.8rem; color: #0d9488; font-weight: 600;">{{ $user->email }}</div>
+            <div style="font-size: 0.8rem; color: #176B4D; font-weight: 600;">{{ $user->email }}</div>
           </div>
         </div>
       </div>
@@ -59,7 +59,7 @@
         <!-- LEFT COLUMN: Personal Information Card -->
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
           <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
-            <i class="fas fa-user-gear" style="color: #0d9488; font-size: 1.2rem;"></i>
+            <i class="fas fa-user-gear" style="color: #176B4D; font-size: 1.2rem;"></i>
             <h2 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0;">Personal Information</h2>
           </div>
 
@@ -88,7 +88,7 @@
               <input type="text" name="location" value="{{ old('location', $user->location) }}" placeholder="e.g. Lahore, Punjab" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; color: #0f172a; outline: none; box-sizing: border-box;">
             </div>
 
-            <button type="submit" style="width: 100%; background: #0d9488; color: #ffffff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;">
+            <button type="submit" style="width: 100%; background: #176B4D; color: #ffffff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;">
               <i class="fas fa-save" style="margin-right: 6px;"></i> Save Changes
             </button>
           </form>
@@ -98,10 +98,10 @@
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <i class="fas fa-box" style="color: #0d9488; font-size: 1.2rem;"></i>
+              <i class="fas fa-box" style="color: #176B4D; font-size: 1.2rem;"></i>
               <h2 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0;">Order History</h2>
             </div>
-            <span style="background: #f0fdfa; color: #0d9488; font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; border: 1px solid #b2ebec;">
+            <span style="background: #f0fdfa; color: #176B4D; font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; border: 1px solid #b2ebec;">
               {{ $orders->count() }} {{ Str::plural('Order', $orders->count()) }}
             </span>
           </div>
@@ -110,7 +110,7 @@
             @php
               $cartItems = json_decode($order->cart_items ?? '[]', true) ?: [];
               $itemCount = count($cartItems);
-              $firstItemName = !empty($cartItems[0]['name']) ? $cartItems[0]['name'] : 'Bawany Product';
+              $firstItemName = !empty($cartItems[0]['name']) ? $cartItems[0]['name'] : 'New Generation Product';
               $year = optional($order->created_at)->format('Y') ?? now()->format('Y');
               $orderDisplayId = sprintf('BWT-%s-%05d', $year, $order->id);
 
@@ -125,7 +125,7 @@
               $badgeColor = match($status) {
                 'pending' => '#d97706',
                 'paid', 'processing' => '#0284c7',
-                'shipped' => '#0d9488',
+                'shipped' => '#176B4D',
                 'completed', 'delivered' => '#15803d',
                 default => '#b91c1c',
               };
@@ -166,14 +166,14 @@
                 <div style="text-align: right; display: flex; align-items: center; gap: 14px;">
                   <div>
                     <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Total</div>
-                    <div style="font-size: 1rem; font-weight: 900; color: #0d9488;">PKR {{ number_format($order->final_total ?: $order->total) }}</div>
+                    <div style="font-size: 1rem; font-weight: 900; color: #176B4D;">PKR {{ number_format($order->final_total ?: $order->total) }}</div>
                   </div>
 
                   <div style="display: flex; gap: 8px;">
                     <a href="{{ route('orders.invoice', $order->id) }}" target="_blank" style="display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; background: #f1f5f9; color: #334155; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; border: 1px solid #cbd5e1;">
                       <i class="fas fa-file-invoice"></i> Invoice
                     </a>
-                    <a href="{{ route('bawany.track-order', ['order_number' => $orderDisplayId, 'email' => $user->email]) }}" style="display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; background: #0d9488; color: #ffffff; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none;">
+                    <a href="{{ route('bawany.track-order', ['order_number' => $orderDisplayId, 'email' => $user->email]) }}" style="display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; background: #176B4D; color: #ffffff; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none;">
                       <i class="fas fa-truck"></i> Track
                     </a>
                   </div>
@@ -185,7 +185,7 @@
               <i class="fas fa-shopping-bag" style="font-size: 2.4rem; color: #cbd5e1; margin-bottom: 12px; display: block;"></i>
               <h3 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 6px 0;">No orders placed yet</h3>
               <p style="font-size: 0.85rem; color: #64748b; margin: 0 0 16px 0;">Explore our collection of premium smartwatches & accessories and place your first order.</p>
-              <a href="{{ route('bawany.collection') }}" style="display: inline-block; background: #0d9488; color: #ffffff; padding: 10px 22px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; text-decoration: none;">
+              <a href="{{ route('bawany.collection') }}" style="display: inline-block; background: #176B4D; color: #ffffff; padding: 10px 22px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; text-decoration: none;">
                 <i class="fas fa-cart-shopping" style="margin-right: 6px;"></i> Shop Collection
               </a>
             </div>

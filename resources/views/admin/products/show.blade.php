@@ -1,4 +1,4 @@
-@extends('admin.bawany-layout')
+@extends('admin.newgeneration-layout')
 
 @section('title', 'Admin Dashboard - View Product')
 
@@ -118,7 +118,7 @@
         display: inline-block;
     }
 
-    /* Bawany Traders Official Admin Button Styles */
+    /* New Generation Admin Button Styles */
     .gt-btn-primary {
         background: var(--gt-primary, #00969a) !important;
         color: #FFFFFF !important;

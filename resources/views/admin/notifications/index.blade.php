@@ -1,10 +1,10 @@
-@extends('admin.bawany-layout')
+@extends('admin.newgeneration-layout')
 
-@section('title', 'Notifications - Bawany Traders Official Admin')
+@section('title', 'Notifications - New Generation Admin')
 
 @section('content')
 <style>
-    /* Notifications Page Bawany Theme Overrides */
+    /* Notifications Page New Generation Theme Overrides */
     .notifications-page-container {
         width: 100%;
         box-sizing: border-box;

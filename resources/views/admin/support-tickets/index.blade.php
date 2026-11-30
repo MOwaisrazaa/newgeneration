@@ -1,10 +1,10 @@
-@extends('admin.bawany-layout')
+@extends('admin.newgeneration-layout')
 
 @section('title', 'Support & Tickets')
 
 @push('head')
 <style>
-    /* Theme Tokens for Support & Tickets Page (Bawany Admin Theme) */
+    /* Theme Tokens for Support & Tickets Page (New Generation Admin Theme) */
     :root {
         --st-teal-primary: #00969A;
         --st-teal-hover: #007C80;

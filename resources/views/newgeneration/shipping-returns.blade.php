@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Shipping & Returns Policy | Bawany Traders Official')
+@section('title', 'Shipping & Returns Policy | New Generation')
 
 @section('content')
 
@@ -19,7 +19,7 @@
       <div style="background: var(--white); padding: 40px; border-radius: 16px; border: 1px solid var(--border-color); line-height: 1.7; color: var(--text-dark);">
         <h1 style="font-size: 1.8rem; margin-bottom: 20px; border-bottom: 2px solid var(--primary-teal); padding-bottom: 10px;">Shipping & Delivery Policy</h1>
         
-        <p>At <strong>BAWANY TRADERS OFFICIAL</strong>, we strive to dispatch your orders as quickly as possible. All orders are carefully packed and dispatched through premier courier services across Pakistan.</p>
+        <p>At <strong>NEW GENERATION</strong>, we strive to dispatch your orders as quickly as possible. All orders are carefully packed and dispatched through premier courier services across Pakistan.</p>
 
         <h3 style="font-size: 1.2rem; margin-top: 25px; margin-bottom: 10px;"><i class="fas fa-truck" style="color: var(--primary-teal); margin-right: 8px;"></i>Delivery Timelines</h3>
         <p>Orders in major cities (Karachi, Lahore, Islamabad, Rawalpindi) typically arrive in 2 to 3 business days. Other regions are delivered within 3 to 5 business days.</p>

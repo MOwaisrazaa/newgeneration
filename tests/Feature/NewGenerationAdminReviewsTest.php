@@ -9,7 +9,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class BawanyAdminReviewsTest extends TestCase
+class NewGenerationAdminReviewsTest extends TestCase
 {
     use RefreshDatabase;
 

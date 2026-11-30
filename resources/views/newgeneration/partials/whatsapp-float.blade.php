@@ -18,29 +18,31 @@
   $waUrl = "https://wa.me/{$waFormattedNumber}?text={$waMessage}";
 @endphp
 
-<!-- FLOATING WHATSAPP BUTTON -->
+<!-- FLOATING WHATSAPP / SUPPORT BUTTON -->
 <a href="{{ $waUrl }}" 
    target="_blank" 
    rel="noopener noreferrer" 
    class="wa-float-btn" 
    aria-label="Chat with us on WhatsApp"
    title="Chat with us on WhatsApp">
-  <i class="fab fa-whatsapp"></i>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+  </svg>
 </a>
 
 <style>
   .wa-float-btn {
     position: fixed;
-    bottom: 22px;
-    right: 22px;
-    width: 56px;
-    height: 56px;
-    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    bottom: 20px;
+    left: 18px;
+    right: auto;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #009C85 0%, #176B4D 100%);
     color: #ffffff !important;
     border-radius: 50%;
     text-align: center;
-    font-size: 32px;
-    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 156, 133, 0.35);
     z-index: 99999;
     display: flex;
     align-items: center;
@@ -51,9 +53,9 @@
   }
 
   .wa-float-btn:hover {
-    transform: scale(1.12);
+    transform: scale(1.08);
     color: #ffffff !important;
-    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.65);
+    box-shadow: 0 8px 24px rgba(0, 156, 133, 0.5);
   }
 
   /* Gentle Pulse Ring Animation */
@@ -65,7 +67,7 @@
     right: -4px;
     bottom: -4px;
     border-radius: 50%;
-    border: 2px solid #25D366;
+    border: 2px solid rgba(0, 156, 133, 0.55);
     opacity: 0;
     animation: waPulseRing 3s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
     pointer-events: none;
@@ -74,25 +76,25 @@
   @keyframes waPulseRing {
     0% {
       transform: scale(0.95);
-      opacity: 0.8;
+      opacity: 0.7;
     }
     50% {
-      transform: scale(1.35);
+      transform: scale(1.3);
       opacity: 0;
     }
     100% {
-      transform: scale(1.35);
+      transform: scale(1.3);
       opacity: 0;
     }
   }
 
   @media (max-width: 576px) {
     .wa-float-btn {
-      bottom: 18px;
-      right: 16px;
-      width: 52px;
-      height: 52px;
-      font-size: 28px;
+      bottom: 16px;
+      left: 14px;
+      right: auto;
+      width: 48px;
+      height: 48px;
     }
   }
 </style>

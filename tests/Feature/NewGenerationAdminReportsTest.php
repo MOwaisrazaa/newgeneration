@@ -10,7 +10,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class BawanyAdminReportsTest extends TestCase
+class NewGenerationAdminReportsTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -143,7 +143,7 @@ class BawanyAdminReportsTest extends TestCase
         $response->sendContent();
         $output = ob_get_clean();
 
-        $this->assertStringContainsString('Bawany Traders Official Store Performance Report', $output);
+        $this->assertStringContainsString('New Generation Store Performance Report', $output);
         $this->assertStringContainsString('Total Revenue (PKR)', $output);
     }
 
@@ -151,7 +151,7 @@ class BawanyAdminReportsTest extends TestCase
     {
         $response = $this->actingAs($this->adminUser)->get('/admin/reports/export?export_format=pdf');
         $response->assertStatus(200);
-        $response->assertSee('Bawany Traders Official Store Performance Report');
+        $response->assertSee('New Generation Store Performance Report');
         $response->assertSee('Executive Summary');
     }
 }

@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', $blog->title . ' | Bawany Traders Official')
+@section('title', $blog->title . ' | New Generation')
 
 @section('content')
 

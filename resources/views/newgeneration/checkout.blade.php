@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Checkout | Bawany Traders Official')
+@section('title', 'Checkout | New Generation')
 
 @section('content')
 

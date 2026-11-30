@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
 
-class BawanyCartTest extends TestCase
+class NewGenerationCartTest extends TestCase
 {
     use RefreshDatabase;
 

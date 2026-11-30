@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
-class BawanyController extends Controller
+class NewGenerationController extends Controller
 {
     private function resolveImagePath(?string $imagePath): string
     {
@@ -184,7 +184,7 @@ class BawanyController extends Controller
             $userReview = $productModel->ratings()->where('user_id', $user->id)->first();
         }
 
-        return view('bawanytraders.product-details', [
+        return view('newgeneration.product-details', [
             'product' => $this->productViewModel($productModel),
             'relatedProducts' => $relatedProducts->map(fn($p) => $this->productViewModel($p)),
             'cartCount' => $this->cartCount(),
@@ -240,7 +240,7 @@ class BawanyController extends Controller
             ->map(fn (Product $product) => $this->productViewModel($product))
             ->values();
 
-        return view('bawanytraders.category', [
+        return view('newgeneration.category', [
             'pageTitle' => $title,
             'pageDescription' => $description,
             'heroImage' => $heroImage,
@@ -316,7 +316,7 @@ class BawanyController extends Controller
             ? \App\Models\CarouselSlide::where('is_active', true)->orderBy('order')->orderBy('id')->get()
             : collect();
 
-        return view('bawanytraders.home', [
+        return view('newgeneration.home', [
             'products' => $products->map(fn (Product $product) => $this->productViewModel($product)),
             'smartWatchesProducts' => $smartWatchesProducts,
             'audioProducts' => $audioProducts,
@@ -374,7 +374,7 @@ class BawanyController extends Controller
 
         $categories = \App\Models\Category::orderBy('name', 'asc')->get();
 
-        return view('bawanytraders.shop', [
+        return view('newgeneration.shop', [
             'products' => $products,
             'categories' => $categories,
             'selectedCategory' => $categorySlug,
@@ -396,7 +396,7 @@ class BawanyController extends Controller
             ->map(fn (\App\Models\Product $product) => $this->productViewModel($product))
             ->values();
 
-        return view('bawanytraders.page', [
+        return view('newgeneration.page', [
             'page' => $page,
             'products' => $products,
             'cartCount' => $this->cartCount(),
@@ -407,7 +407,7 @@ class BawanyController extends Controller
     {
         return $this->categoryPage(
             'Smart Watches',
-            'Smart Watches — Bawany Traders Official',
+            'Smart Watches — New Generation',
             'Shop high quality smartwatches with AMOLED displays, heart rate monitoring and sport tracking.',
             'bawanytraders/images/cat-watches.png',
             'center',
@@ -419,7 +419,7 @@ class BawanyController extends Controller
     {
         return $this->categoryPage(
             'Audio / Earbuds',
-            'Audio & Wireless Earbuds — Bawany Traders Official',
+            'Audio & Wireless Earbuds — New Generation',
             'Experience immersive sound with ANC wireless earbuds and portable Bluetooth speakers.',
             'bawanytraders/images/cat-audio.png',
             'center',
@@ -431,7 +431,7 @@ class BawanyController extends Controller
     {
         return $this->categoryPage(
             'Charging & Cables',
-            'Charging & Fast Cables — Bawany Traders Official',
+            'Charging & Fast Cables — New Generation',
             'High capacity power banks, GaN fast chargers, and durable USB-C braided cables.',
             'bawanytraders/images/cat-charging.png',
             'center',
@@ -443,7 +443,7 @@ class BawanyController extends Controller
     {
         return $this->categoryPage(
             'Smart Home',
-            'Smart Home Devices — Bawany Traders Official',
+            'Smart Home Devices — New Generation',
             'Security cameras, phone stands, and smart living tech accessories.',
             'bawanytraders/images/cat-smarthome.png',
             'center',
@@ -455,7 +455,7 @@ class BawanyController extends Controller
     {
         return $this->categoryPage(
             'Car Accessories',
-            'Car Accessories — Bawany Traders Official',
+            'Car Accessories — New Generation',
             'Fast car chargers, magnetic mounts, and essential automotive tech gadgets.',
             'bawanytraders/images/cat-car.png',
             'center',
@@ -467,7 +467,7 @@ class BawanyController extends Controller
     {
         return $this->categoryPage(
             'Electronics',
-            'Electronics — Bawany Traders Official',
+            'Electronics — New Generation',
             'Computer accessories, mechanical gaming keyboards, and quiet wireless mice.',
             'bawanytraders/images/cat-smarthome.png',
             'center',
@@ -514,7 +514,7 @@ class BawanyController extends Controller
                 ->get();
         }
 
-        return view('bawanytraders.deals', [
+        return view('newgeneration.deals', [
             'products' => $dealProducts->map(fn (Product $product) => $this->productViewModel($product)),
             'cartCount' => $this->cartCount(),
         ]);
@@ -529,7 +529,7 @@ class BawanyController extends Controller
             $products = \App\Models\Product::storefront()->whereIn('slug', $slugs)->get();
         }
 
-        return view('bawanytraders.wishlist', [
+        return view('newgeneration.wishlist', [
             'products' => $products->map(fn($p) => $this->productViewModel($p)),
             'cartCount' => $this->cartCount(),
             'wishlistCount' => count($products),
@@ -677,7 +677,7 @@ class BawanyController extends Controller
             $error = $error ?: 'No order was found for the details you entered.';
         }
 
-        return view('bawanytraders.track-order', [
+        return view('newgeneration.track-order', [
             'cartCount' => $this->cartCount(),
             'order' => $order ? $this->buildTrackOrderContext($order) : null,
             'orders' => $userOrders,
@@ -695,7 +695,7 @@ class BawanyController extends Controller
     {
         $blogs = Blog::latest('id')->paginate(12);
 
-        return view('bawanytraders.blogs', [
+        return view('newgeneration.blogs', [
             'blogs' => $blogs,
             'cartCount' => $this->cartCount(),
         ]);
@@ -705,7 +705,7 @@ class BawanyController extends Controller
     {
         $blog = Blog::where('slug', $slug)->firstOrFail();
 
-        return view('bawanytraders.blog-detail', [
+        return view('newgeneration.blog-detail', [
             'blog' => $blog,
             'cartCount' => $this->cartCount(),
         ]);
@@ -734,7 +734,7 @@ class BawanyController extends Controller
 
         $deliveredOrdersCount = Order::whereIn('status', ['delivered', 'completed'])->count();
 
-        return view('bawanytraders.about', [
+        return view('newgeneration.about', [
             'cartCount' => $this->cartCount(),
             'productCount' => $productCount,
             'customerCount' => $customerCount,
@@ -745,7 +745,7 @@ class BawanyController extends Controller
 
     public function contact()
     {
-        return view('bawanytraders.contact', [
+        return view('newgeneration.contact', [
             'cartCount' => $this->cartCount(),
         ]);
     }
@@ -797,7 +797,7 @@ class BawanyController extends Controller
 
             \Illuminate\Support\Facades\DB::commit();
 
-            return back()->with('success', 'Message Sent Successfully. Thank you! Bawany Traders support team will get back to you soon.');
+            return back()->with('success', 'Message Sent Successfully. Thank you! New Generation support team will get back to you soon.');
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\DB::rollBack();
             \Illuminate\Support\Facades\Log::error('Contact Form Store Error: ' . $e->getMessage());
@@ -807,7 +807,7 @@ class BawanyController extends Controller
 
     public function shippingReturns()
     {
-        return view('bawanytraders.shipping-returns', [
+        return view('newgeneration.shipping-returns', [
             'cartCount' => $this->cartCount(),
             'footer' => \App\Models\FooterSetting::getSettings(),
         ]);
@@ -829,7 +829,7 @@ class BawanyController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('bawanytraders.faq', [
+        return view('newgeneration.faq', [
             'cartCount' => $this->cartCount(),
             'publishedFaqs' => $publishedFaqs,
         ]);
@@ -855,28 +855,28 @@ class BawanyController extends Controller
 
     public function termsConditions()
     {
-        return view('bawanytraders.terms', [
+        return view('newgeneration.terms', [
             'cartCount' => $this->cartCount(),
         ]);
     }
 
     public function privacyPolicy()
     {
-        return view('bawanytraders.privacy', [
+        return view('newgeneration.privacy', [
             'cartCount' => $this->cartCount(),
         ]);
     }
 
     public function cart()
     {
-        return view('bawanytraders.cart', [
+        return view('newgeneration.cart', [
             'cartCount' => $this->cartCount(),
         ]);
     }
 
     public function checkout()
     {
-        return view('bawanytraders.checkout', [
+        return view('newgeneration.checkout', [
             'cartCount' => $this->cartCount(),
         ]);
     }

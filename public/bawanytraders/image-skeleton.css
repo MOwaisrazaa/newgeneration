@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BAWANY TRADERS - PROFESSIONAL IMAGE SKELETON LOADING SYSTEM
+   NEW GENERATION - PROFESSIONAL IMAGE SKELETON LOADING SYSTEM
    Lightweight, pure CSS shimmer, zero layout shift, accessibility-friendly
    ========================================================================== */
 
@@ -68,7 +68,7 @@
 .skeleton-active.is-loaded img,
 .skeleton-active.is-loaded .product-img-main,
 .skeleton-active.is-loaded .slide-img,
-.skeleton-active.is-loaded .bawany-banner__img,
+.skeleton-active.is-loaded .ng-banner__img,
 .is-loaded > .skeleton-img,
 .is-loaded a > .skeleton-img,
 .is-loaded picture > .skeleton-img,

@@ -11,13 +11,13 @@ class StoreSettingsService
     protected static ?array $cachedSettings = null;
 
     /**
-     * Central default values for all Bawany Traders store settings.
+     * Central default values for all New Generation store settings.
      */
     public static function defaults(): array
     {
         return [
             // General
-            'store_name' => 'BAWANY TRADERS OFFICIAL',
+            'store_name' => 'NEW GENERATION',
             'store_email' => 'info@bawanytradersofficial.com',
             'store_phone' => '0314-0270274',
             'store_currency' => 'PKR',
@@ -27,15 +27,15 @@ class StoreSettingsService
             'items_per_page' => '20',
 
             // Store Information - Business Details
-            'public_store_name' => 'BAWANY TRADERS OFFICIAL',
+            'public_store_name' => 'NEW GENERATION',
             'legal_business_name' => 'Bawany Traders Official',
-            'short_store_description' => 'Your trusted destination for premium baby care products, battery-operated ride-on bikes & electric cars.',
-            'detailed_business_description' => 'Bawany Traders Official provides high-quality baby care items, ride-on bikes, electric cars, and smart accessories across Pakistan.',
-            'support_email' => 'info@bawanytradersofficial.com',
-            'sales_email' => 'info@bawanytradersofficial.com',
-            'primary_phone' => '0314-0270274',
-            'secondary_phone' => '0314-0270274',
-            'whatsapp_number' => '0314-0270274',
+            'short_store_description' => 'Your trusted destination for electric and smart accessories in Pakistan.',
+            'detailed_business_description' => 'New Generation provides high-quality and smart accessories across Pakistan.',
+            'support_email' => 'info@newgeneration.pk',
+            'sales_email' => 'info@newgeneration.pk',
+            'primary_phone' => '0312-3456789',
+            'secondary_phone' => '0312-3456789',
+            'whatsapp_number' => '0312-3456789',
 
             // Address
             'address_line_1' => 'Main Market',
@@ -84,7 +84,7 @@ class StoreSettingsService
             'footer_address' => '',
             'footer_business_hours' => '',
             'copyright_text' => 'All Rights Reserved.',
-            'copyright_name' => 'BAWANY TRADERS OFFICIAL',
+            'copyright_name' => 'NEW GENERATION',
             'newsletter_heading' => 'Subscribe to Newsletter',
             'newsletter_description' => 'Subscribe to get updates on new arrivals, exclusive deals & offers.',
             'newsletter_button_label' => 'Subscribe',
@@ -366,7 +366,7 @@ class StoreSettingsService
             $addr = self::get('footer_address') ?: implode(', ', $addrParts);
 
             $footer->update([
-                'brand_name' => self::get('public_store_name', self::get('store_name', 'BAWANY TRADERS OFFICIAL')),
+                'brand_name' => self::get('public_store_name', self::get('store_name', 'NEW GENERATION')),
                 'brand_tagline' => self::get('store_tagline', 'Premium & Smart Accessories'),
                 'brand_description' => self::get('footer_description', self::get('short_store_description')),
                 'facebook_url' => (self::get('facebook_enabled') == '1' && self::get('facebook_url')) ? self::get('facebook_url') : null,
@@ -377,7 +377,7 @@ class StoreSettingsService
                 'address' => $addr,
                 'email' => $email,
                 'phone' => $phone,
-                'copyright_name' => self::get('copyright_name', 'BAWANY TRADERS OFFICIAL'),
+                'copyright_name' => self::get('copyright_name', 'NEW GENERATION'),
                 'footer_text' => self::get('copyright_text', 'All Rights Reserved.'),
             ]);
         } catch (\Exception $e) {

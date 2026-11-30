@@ -1,102 +1,134 @@
 <!-- ==========================================
-     HEADER SECTION (BAWANY TRADERS OFFICIAL)
+     HEADER SECTION (NEW GENERATION)
      ========================================== -->
 <header>
-  <!-- Top Bar Ticker -->
+  <!-- Top Bar Ticker (Scrolling Announcement Strip) -->
   @if(store_setting('show_top_info_bar', '1') == '1')
-    <div class="top-bar-ticker">
-      <div class="container">
-        @php
-          $topEmail = store_setting('store_email', 'info@bawanytraders.pk');
-          $announcement = store_setting('topbar_announcement_text') ?: store_setting('topbar_free_shipping_text', 'JOIN OUR COMMUNITY GROUP TODAY - SEND YOUR NAME, CITY & AREA TO 0314-0270274');
-          $showSocial = store_setting('show_header_social_icons', '1') == '1';
-          $facebookUrl = store_setting('facebook_url');
-          $instagramUrl = store_setting('instagram_url');
-          $tiktokUrl = store_setting('tiktok_url');
-        @endphp
-
-        <div class="ticker-left">
-          @if(!empty($topEmail))
-            <a href="mailto:{{ $topEmail }}"><i class="far fa-envelope"></i> {{ $topEmail }}</a>
-          @endif
+    @php
+      $topEmail = store_setting('store_email', 'info@bawanytraders.pk');
+      $supportPhone = store_setting('header_support_phone', store_setting('primary_phone', '0314-0270274'));
+      $phoneDigits = preg_replace('/[^0-9+]/', '', $supportPhone);
+      $announcementText = 'Join Our Community Group Today Send Your Name, City & Area to';
+      $showSocial = store_setting('show_header_social_icons', '1') == '1';
+      $facebookUrl = store_setting('facebook_url');
+      $instagramUrl = store_setting('instagram_url');
+      $tiktokUrl = store_setting('tiktok_url');
+    @endphp
+    <div class="top-bar-ticker ng-announcement-bar">
+      <div class="ng-marquee-viewport" aria-label="Store announcement">
+        <div class="ng-marquee-track">
+          @for($m = 0; $m < 6; $m++)
+            <span class="ng-marquee-item">
+              {{ $announcementText }} <strong class="ng-marquee-highlight">{{ $supportPhone }}</strong>
+            </span>
+            <span class="ng-marquee-sep" aria-hidden="true">|</span>
+          @endfor
         </div>
-
-        <div class="ticker-center">
-          @if(!empty($announcement))
-            <div class="ticker-wrapper">
-              <div class="ticker-text">{{ $announcement }}</div>
-            </div>
-          @endif
-        </div>
-
-        <div class="ticker-right">
-          @if($showSocial)
-            @if(!empty($facebookUrl) && $facebookUrl !== '#')
-              <a href="{{ $facebookUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            @endif
-            @if(!empty($instagramUrl) && $instagramUrl !== '#')
-              <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            @endif
-            @if(!empty($tiktokUrl) && $tiktokUrl !== '#')
-              <a href="{{ $tiktokUrl }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-            @endif
-          @endif
-        </div>
+      </div>
+      {{-- Preserved email/social metadata (visually hidden in Phase 5 announcement strip) --}}
+      <div class="ng-sr-hidden-meta" hidden>
+        @if(!empty($topEmail))<a href="mailto:{{ $topEmail }}">{{ $topEmail }}</a>@endif
+        @if($showSocial)
+          @if(!empty($facebookUrl) && $facebookUrl !== '#')<a href="{{ $facebookUrl }}">Facebook</a>@endif
+          @if(!empty($instagramUrl) && $instagramUrl !== '#')<a href="{{ $instagramUrl }}">Instagram</a>@endif
+          @if(!empty($tiktokUrl) && $tiktokUrl !== '#')<a href="{{ $tiktokUrl }}">TikTok</a>@endif
+        @endif
       </div>
     </div>
   @endif
 
-  <!-- Main Navigation Bar -->
+  <!-- Main Navigation Bar (Compact Single-Row) -->
   <div class="main-nav">
     <div class="container">
-      <!-- Hamburger Menu for Mobile -->
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu">
-        <i class="fas fa-bars"></i>
-      </button>
+      <div class="ng-nav-left">
+        <!-- Hamburger Menu for Mobile -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i class="fas fa-bars"></i>
+        </button>
 
-      <!-- Brand Logo -->
-      <a href="{{ route('home') }}" class="logo" id="brandLogo">
-        <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="Bawany Traders" class="logo-img">
-        <div class="logo-text-wrapper">
-          <span class="logo-title">BAWANY</span>
-          <span class="logo-subtitle">TRADERS OFFICIAL</span>
+        <!-- Category Dropdown Button (Desktop 4-square white outline icon -> opens off-canvas sidebar) -->
+        <div class="category-dropdown ng-desktop-only-cat">
+          <button type="button" class="ng-cat-trigger-btn" id="categoryBtn" aria-label="Open categories &amp; navigation menu" title="Categories &amp; Menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </button>
+          <!-- Category Menu -->
+          <div class="category-menu" id="categoryMenu">
+            @php
+              $iconMap = [
+                'electronics' => 'fas fa-laptop',
+                'smart-watches' => 'fas fa-clock',
+                'audio-earbuds' => 'fas fa-headphones',
+                'charging-cables' => 'fas fa-bolt',
+                'smart-home' => 'fas fa-home',
+                'car-accessories' => 'fas fa-car',
+              ];
+            @endphp
+            @foreach($headerCategories ?? [] as $cat)
+              @php
+                $icon = $iconMap[$cat->slug] ?? 'fas fa-tag';
+              @endphp
+              <a href="{{ route('bawany.collection', ['category' => $cat->slug]) }}"><i class="{{ $icon }}" style="margin-right: 10px; width: 15px;"></i> {{ $cat->name }}</a>
+            @endforeach
+          </div>
         </div>
-      </a>
 
-      <!-- Search Container -->
-      <form action="{{ route('bawany.collection') }}" method="GET" class="search-container">
-        <select class="search-category" name="category" id="searchCategory" aria-label="Select category filter">
-          <option value="all">All Categories</option>
-          @foreach($headerCategories ?? [] as $cat)
-            <option value="{{ $cat->slug }}" {{ request('category') == $cat->slug ? 'selected' : '' }}>{{ $cat->name }}</option>
-          @endforeach
-        </select>
-        <input type="text" class="search-input" name="q" value="{{ request('q') }}" id="searchInput" placeholder="{{ store_setting('header_search_placeholder', 'Search for products, brands and more...') }}" aria-label="Search inputs">
-        <button type="submit" class="search-btn" id="searchBtn" aria-label="Execute search">
-          <i class="fas fa-search"></i>
-        </button>
-      </form>
-
-      <!-- Action Items (Wishlist, Cart, Account) -->
-      <div class="nav-actions">
-        <button type="button" class="mobile-search-toggle-btn" id="mobileSearchToggleBtn" aria-label="Toggle mobile search">
-          <i class="fas fa-search"></i>
-        </button>
-        <a href="{{ route('bawany.wishlist') }}" class="nav-action-item" id="wishlistAction">
-          <i class="far fa-heart"></i>
-          <span>Wishlist</span>
-          <span class="badge" id="wishlistBadge">{{ \App\Services\WishlistService::getWishlistCount() }}</span>
+        <!-- Brand Logo -->
+        <a href="{{ route('home') }}" class="logo" id="brandLogo">
+          <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="New Generation" class="logo-img">
+          <div class="logo-text-wrapper">
+            <span class="logo-title">NEW</span>
+            <span class="logo-subtitle">GENERATION</span>
+          </div>
         </a>
-        <a href="{{ route('shopping-cart') }}" class="nav-action-item" id="cartAction">
-          <i class="fas fa-shopping-cart"></i>
-          <span>Cart</span>
-          <span class="badge" id="cartBadge">{{ $cartCount ?? 0 }}</span>
+      </div>
+
+      <!-- Inline Navigation Links (Desktop) -->
+      <nav class="ng-inline-nav-links" aria-label="Main navigation">
+        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
+        <a href="{{ route('bawany.collection') }}" class="{{ request()->routeIs('bawany.collection') ? 'active' : '' }}">All Products</a>
+        <a href="{{ route('bawany.deals') }}" class="{{ request()->routeIs('bawany.deals') ? 'active' : '' }}">Deals</a>
+        <a href="{{ route('bawany.about') }}" class="{{ request()->routeIs('bawany.about') ? 'active' : '' }}">About Us</a>
+        <a href="{{ route('bawany.contact') }}" class="{{ request()->routeIs('bawany.contact') ? 'active' : '' }}">Contact Us</a>
+        <a href="{{ route('bawany.track-order') }}" class="{{ request()->routeIs('bawany.track-order') ? 'active' : '' }}">{{ store_setting('track_order_btn_label', 'Track Order') }}</a>
+      </nav>
+
+      <!-- Action Items (Search, Phone, Wishlist, Account, Cart — Clean White Outline Icons) -->
+      <div class="nav-actions">
+        <button type="button" class="ng-icon-action-btn ng-desktop-only-cat" id="desktopSearchToggleBtn" aria-label="Search products" title="Search" aria-expanded="false" aria-controls="desktopExpandableSearch">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="mobile-search-toggle-btn" id="mobileSearchToggleBtn" aria-label="Toggle mobile search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a href="tel:{{ $phoneDigits ?? '03140270274' }}" class="nav-action-item ng-desktop-only-cat" aria-label="Call {{ $supportPhone ?? '0314-0270274' }}" title="Call {{ $supportPhone ?? '0314-0270274' }}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </a>
+        <a href="{{ route('bawany.wishlist') }}" class="nav-action-item" id="wishlistAction" aria-label="Wishlist" title="Wishlist">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge" id="wishlistBadge">{{ \App\Services\WishlistService::getWishlistCount() }}</span>
         </a>
         @auth
           <div class="nav-action-item account-dropdown-container" id="accountDropdownContainer">
-            <button type="button" class="account-dropdown-toggle" id="accountDropdownToggle" aria-haspopup="true" aria-expanded="false" aria-label="User Account Menu">
-              <i class="fas fa-user-circle"></i>
-              <span>{{ Str::limit(auth()->user()->name, 8) }}</span>
+            <button type="button" class="account-dropdown-toggle" id="accountDropdownToggle" aria-haspopup="true" aria-expanded="false" aria-label="User Account Menu" title="{{ auth()->user()->name }}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
             </button>
             <div class="account-dropdown-menu" id="accountDropdownMenu">
               <div class="account-dropdown-header">
@@ -117,12 +149,43 @@
             </div>
           </div>
         @else
-          <a href="{{ route('sign-in') }}" class="nav-action-item" id="accountAction">
-            <i class="far fa-user"></i>
-            <span>Account</span>
+          <a href="{{ route('sign-in') }}" class="nav-action-item" id="accountAction" aria-label="Account" title="Account">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
           </a>
         @endauth
+        <a href="{{ route('shopping-cart') }}" class="nav-action-item" id="cartAction" aria-label="Shopping Cart" title="Shopping Cart">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge" id="cartBadge">{{ $cartCount ?? 0 }}</span>
+        </a>
       </div>
+    </div>
+  </div>
+
+  <!-- Expandable Desktop Pill Search Bar -->
+  <div class="ng-desktop-search-drawer" id="desktopExpandableSearch">
+    <div class="container">
+      <form action="{{ route('bawany.collection') }}" method="GET" class="ng-desktop-search-pill">
+        <select name="category" id="searchCategory" aria-label="Select category filter">
+          <option value="all">All Categories</option>
+          @foreach($headerCategories ?? [] as $cat)
+            <option value="{{ $cat->slug }}" {{ request('category') == $cat->slug ? 'selected' : '' }}>{{ $cat->name }}</option>
+          @endforeach
+        </select>
+        <input type="text" name="q" value="{{ request('q') }}" id="searchInput" placeholder="{{ store_setting('header_search_placeholder', 'Search for products, brands and more...') }}" aria-label="Search inputs" autocomplete="off">
+        <button type="submit" class="ng-desktop-search-submit" id="searchBtn" aria-label="Execute search">
+          <i class="fas fa-search"></i>
+        </button>
+        <button type="button" class="ng-desktop-search-close" id="desktopSearchCloseBtn" aria-label="Close search">
+          <i class="fas fa-times"></i>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -137,61 +200,18 @@
       </form>
     </div>
   </div>
-
-  <!-- Sub Navigation Bar -->
-  <nav class="sub-nav">
-    <div class="container">
-      <!-- Category Dropdown Button -->
-      <div class="category-dropdown">
-        <button class="category-btn" id="categoryBtn">
-          <i class="fas fa-bars"></i>
-          <span>Shop by Categories</span>
-          <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i>
-        </button>
-        <!-- Category Menu -->
-        <div class="category-menu" id="categoryMenu">
-          @php
-            $iconMap = [
-              'electronics' => 'fas fa-laptop',
-              'smart-watches' => 'fas fa-clock',
-              'audio-earbuds' => 'fas fa-headphones',
-              'charging-cables' => 'fas fa-bolt',
-              'smart-home' => 'fas fa-home',
-              'car-accessories' => 'fas fa-car',
-            ];
-          @endphp
-          @foreach($headerCategories ?? [] as $cat)
-            @php
-              $icon = $iconMap[$cat->slug] ?? 'fas fa-tag';
-            @endphp
-            <a href="{{ route('bawany.collection', ['category' => $cat->slug]) }}"><i class="{{ $icon }}" style="margin-right: 10px; width: 15px;"></i> {{ $cat->name }}</a>
-          @endforeach
-        </div>
-      </div>
-
-      <!-- Navigation Links -->
-      <div class="nav-links">
-        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
-        <a href="{{ route('bawany.collection') }}" class="{{ request()->routeIs('bawany.collection') ? 'active' : '' }}">All Products</a>
-        <a href="{{ route('bawany.deals') }}" class="{{ request()->routeIs('bawany.deals') ? 'active' : '' }}">Deals</a>
-        <a href="{{ route('bawany.about') }}" class="{{ request()->routeIs('bawany.about') ? 'active' : '' }}">About Us</a>
-        <a href="{{ route('bawany.contact') }}" class="{{ request()->routeIs('bawany.contact') ? 'active' : '' }}">Contact Us</a>
-        <a href="{{ route('bawany.track-order') }}" class="{{ request()->routeIs('bawany.track-order') ? 'active' : '' }}">{{ store_setting('track_order_btn_label', 'Track Order') }}</a>
-      </div>
-    </div>
-  </nav>
 </header>
 
-<!-- Mobile Sidebar / Drawer -->
+<!-- Shared Off-Canvas Sidebar / Drawer (Desktop + Mobile) -->
 <div class="drawer-overlay" id="drawerOverlay"></div>
-<div class="mobile-nav-drawer" id="mobileDrawer">
+<div class="mobile-nav-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Store navigation">
   <!-- 1. Drawer Header -->
   <div class="drawer-header">
     <a href="{{ route('home') }}" class="logo">
-      <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="Bawany Traders" class="logo-img">
+      <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="New Generation" class="logo-img">
       <div class="logo-text-wrapper">
-        <span class="logo-title">BAWANY</span>
-        <span class="logo-subtitle">TRADERS OFFICIAL</span>
+        <span class="logo-title">NEW</span>
+        <span class="logo-subtitle">GENERATION</span>
       </div>
     </a>
     <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
@@ -358,7 +378,7 @@
 .account-dropdown-toggle:hover i,
 .account-dropdown-container.active .account-dropdown-toggle,
 .account-dropdown-container.active .account-dropdown-toggle i {
-  color: var(--primary-teal, #00969a) !important;
+  color: var(--primary-teal, #176B4D) !important;
 }
 
 .account-dropdown-menu {
@@ -438,7 +458,7 @@
 
 .account-dropdown-item i {
   font-size: 0.9rem !important;
-  color: #0d9488 !important;
+  color: #176B4D !important;
   width: 18px !important;
   text-align: center !important;
   margin-bottom: 0 !important;
@@ -446,7 +466,7 @@
 
 .account-dropdown-item:hover {
   background-color: #e6f4f4 !important;
-  color: #0d9488 !important;
+  color: #176B4D !important;
 }
 
 .account-dropdown-form {
@@ -524,14 +544,14 @@
 
   .mobile-search-toggle-btn.active,
   .mobile-search-toggle-btn:hover {
-    background-color: var(--primary-teal, #00969a) !important;
-    border-color: var(--primary-teal, #00969a) !important;
+    background-color: var(--primary-teal, #176B4D) !important;
+    border-color: var(--primary-teal, #176B4D) !important;
     color: #ffffff !important;
   }
 
   .mobile-expandable-search {
     width: 100% !important;
-    background: #0b1325 !important;
+    background: #153D30 !important;
     padding: 10px 0 !important;
     box-sizing: border-box !important;
     border-top: 1px solid rgba(0, 150, 154, 0.2) !important;
@@ -561,7 +581,7 @@
     width: 100% !important;
     height: 42px !important;
     background: #ffffff !important;
-    border: 1.5px solid var(--primary-teal, #00969a) !important;
+    border: 1.5px solid var(--primary-teal, #176B4D) !important;
     border-radius: 25px !important;
     padding: 2px 4px 2px 14px !important;
     box-sizing: border-box !important;
@@ -589,7 +609,7 @@
     width: 34px !important;
     height: 34px !important;
     border-radius: 50% !important;
-    background: var(--primary-teal, #00969a) !important;
+    background: var(--primary-teal, #176B4D) !important;
     color: #ffffff !important;
     border: none !important;
     display: flex !important;
@@ -602,7 +622,7 @@
   }
 
   .mobile-search-submit-btn:hover {
-    background: #007d80 !important;
+    background: #153D30 !important;
   }
 
   .drawer-search-box {

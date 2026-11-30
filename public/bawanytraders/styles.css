@@ -1,28 +1,42 @@
 /* ==========================================
-   Bawany Traders - Premium Stylesheet
+   New Generation - Premium Stylesheet
    ========================================== */
 
 /* 1. Global Reset & Theme Variables */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Montserrat:wght@700;800;900&display=swap');
 
 :root {
-  --primary-teal: #00969A;
-  --primary-hover: #007D80;
-  --primary-light: #E0F2F1;
-  --dark-navy: #0B1325;
-  --footer-navy: #050C1A;
-  --light-gray: #F8F9FA;
-  --border-gray: #F1F5F9;
-  --text-dark: #1A202C;
-  --text-muted: #718096;
-  --white: #FFFFFF;
+  /* NEW GENERATION Green Design Tokens */
+  --ng-green-deep: #153D30;
+  --ng-green-primary: #176B4D;
+  --ng-green-secondary: #397B59;
+  --ng-green-soft: #80C99B;
+  --ng-emerald-accent: #009C85;
+  --ng-bg-mint: #EAF5F1;
+  --ng-bg-main: #FFFFFF;
+  --ng-text-main: #17251F;
+  --ng-text-secondary: #64748B;
+  --ng-bg-warm: #FAF3E5;
+  --ng-border-subtle: #DCE8E3;
+
+  /* Mapped Legacy Tokens (Preserves Existing Selectors) */
+  --primary-teal: var(--ng-green-primary);
+  --primary-hover: var(--ng-green-deep);
+  --primary-light: var(--ng-bg-mint);
+  --dark-navy: var(--ng-green-deep);
+  --footer-navy: var(--ng-green-deep);
+  --light-gray: #F4F8F6;
+  --border-gray: var(--ng-border-subtle);
+  --text-dark: var(--ng-text-main);
+  --text-muted: var(--ng-text-secondary);
+  --white: var(--ng-bg-main);
   --transition-speed: 0.3s;
   --font-family: 'Poppins', 'Inter', sans-serif;
   --max-width: 1240px;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.06);
-  --border-radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(21, 61, 48, 0.05);
+  --shadow-md: 0 4px 16px rgba(21, 61, 48, 0.07);
+  --shadow-lg: 0 10px 26px rgba(21, 61, 48, 0.12);
+  --border-radius: 12px;
 }
 
 * {
@@ -311,7 +325,7 @@ header.nav-hidden {
   height: 60px;
   width: auto;
   object-fit: contain;
-  margin-right: -18px;
+  margin-right: 8px;
   flex-shrink: 0;
   transition: transform var(--transition-speed) ease;
 }
@@ -1501,7 +1515,7 @@ footer {
   height: 32px !important;
   width: auto;
   object-fit: contain;
-  margin-right: -4px !important;
+  margin-right: 4px !important;
 }
 
 .drawer-header .logo-title {
@@ -2019,7 +2033,7 @@ footer {
 
   .logo-img {
     height: 36px !important;
-    margin-right: -6px !important;
+    margin-right: 4px !important;
     flex-shrink: 0;
   }
 
@@ -2433,7 +2447,7 @@ footer {
   .footer-brand .logo-img {
     height: 38px !important;
     width: auto !important;
-    margin-right: -4px !important;
+    margin-right: 6px !important;
   }
 
   .footer-brand .logo-title {
@@ -10648,5 +10662,1248 @@ body.preloader-active {
 
   .add-to-cart-form {
     width: 100%;
+  }
+}
+
+
+/* ==========================================
+   NEW GENERATION — GREEN STOREFRONT THEME OVERRIDES
+   ========================================== */
+
+/* Focus Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ng-emerald-accent);
+  outline-offset: 2px;
+}
+
+/* Preloader Green Theme */
+#preloader {
+  background: radial-gradient(circle at center, #1b4d3c 0%, #153D30 65%, #0e2a21 100%) !important;
+}
+.preloader-card {
+  background: rgba(21, 61, 48, 0.9) !important;
+  border-color: rgba(128, 201, 155, 0.25) !important;
+}
+.preloader-subtitle {
+  color: var(--ng-green-soft) !important;
+}
+.spinner-ring.outer-ring {
+  border-top-color: var(--ng-emerald-accent) !important;
+}
+.spinner-ring.inner-ring {
+  border-bottom-color: var(--ng-green-soft) !important;
+}
+
+/* Announcement Bar */
+.top-bar-ticker {
+  background: var(--ng-bg-mint) !important;
+  color: var(--ng-green-deep) !important;
+  border-bottom: 1px solid var(--ng-border-subtle) !important;
+  padding: 7px 0 !important;
+  font-size: 0.78rem !important;
+}
+.top-bar-ticker a,
+.top-bar-ticker .ticker-text {
+  color: var(--ng-green-deep) !important;
+}
+.top-bar-ticker .ticker-right a:hover {
+  color: var(--ng-emerald-accent) !important;
+}
+
+/* Compact Single-Row Desktop Navbar & Sticky Pill State */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: all 0.28s ease;
+}
+header.nav-hidden {
+  transform: none !important;
+}
+.main-nav {
+  background: linear-gradient(135deg, #153D30 0%, #176B4D 100%) !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid rgba(128, 201, 155, 0.18);
+  transition: all 0.28s ease;
+}
+.main-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.main-nav .logo-subtitle,
+footer .logo-subtitle {
+  color: var(--ng-green-soft) !important;
+}
+.ng-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.ng-cat-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(128, 201, 155, 0.28);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ng-cat-trigger-btn:hover {
+  background: var(--ng-emerald-accent);
+  border-color: var(--ng-emerald-accent);
+}
+.ng-inline-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ng-inline-nav-links a {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 6px 2px;
+  position: relative;
+  white-space: nowrap;
+}
+.ng-inline-nav-links a:hover,
+.ng-inline-nav-links a.active {
+  color: #FFFFFF;
+}
+.ng-inline-nav-links a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--ng-green-soft);
+}
+.ng-icon-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ng-icon-action-btn:hover {
+  background: var(--ng-emerald-accent);
+  border-color: var(--ng-emerald-accent);
+  transform: translateY(-1px);
+}
+.nav-action-item .badge,
+#cartBadge,
+#wishlistBadge {
+  background: var(--ng-emerald-accent) !important;
+  color: #FFFFFF !important;
+}
+
+/* Floating Pill Sticky Header on Scroll */
+header.header-fixed {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 8px 16px 0 16px;
+}
+header.header-fixed .top-bar-ticker {
+  display: none;
+}
+header.header-fixed .main-nav {
+  max-width: 1240px;
+  margin: 0 auto;
+  border-radius: 9999px;
+  padding: 8px 22px !important;
+  background: rgba(21, 61, 48, 0.96) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(21, 61, 48, 0.24);
+  border: 1px solid rgba(128, 201, 155, 0.25);
+}
+
+/* Expandable Desktop Search Bar */
+.ng-desktop-search-drawer {
+  display: none;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--ng-border-subtle);
+  padding: 12px 0;
+  box-shadow: 0 8px 24px rgba(21, 61, 48, 0.1);
+}
+.ng-desktop-search-drawer.active {
+  display: block;
+}
+.ng-desktop-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--ng-bg-mint);
+  border: 1.5px solid var(--ng-green-soft);
+  border-radius: 9999px;
+  padding: 5px 8px 5px 16px;
+}
+.ng-desktop-search-pill select {
+  border: none;
+  background: transparent;
+  color: var(--ng-green-deep);
+  font-weight: 600;
+  font-size: 0.85rem;
+  outline: none;
+  padding-right: 8px;
+  border-right: 1px solid var(--ng-border-subtle);
+}
+.ng-desktop-search-pill input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ng-text-main);
+  font-size: 0.92rem;
+  padding: 7px 10px;
+  outline: none;
+}
+.ng-desktop-search-submit {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ng-green-primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ng-desktop-search-submit:hover {
+  background: var(--ng-green-deep);
+}
+.ng-desktop-search-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ng-text-secondary);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Mobile Header & Drawer */
+@media (max-width: 992px) {
+  .ng-inline-nav-links,
+  .ng-desktop-only-cat,
+  #desktopSearchToggleBtn {
+    display: none !important;
+  }
+  .mobile-search-toggle-btn {
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  header.header-fixed {
+    padding: 6px 10px 0 10px;
+  }
+  header.header-fixed .main-nav {
+    border-radius: 16px;
+    padding: 8px 14px !important;
+  }
+}
+.drawer-header {
+  background: linear-gradient(135deg, #153D30 0%, #176B4D 100%) !important;
+  color: #FFFFFF !important;
+}
+.drawer-header .logo-title {
+  color: #FFFFFF !important;
+}
+.drawer-header .drawer-close {
+  color: #FFFFFF !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+.drawer-header .drawer-close:hover {
+  background-color: rgba(255, 255, 255, 0.28) !important;
+}
+.drawer-header .logo-subtitle {
+  color: var(--ng-green-soft) !important;
+}
+.sidebar-tab-btn.active {
+  background: var(--ng-green-primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* Hero Section Refinements */
+.hero-section {
+  padding: 18px 0 10px 0;
+  background: var(--ng-bg-main);
+}
+.hero-slider {
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: var(--ng-shadow-md);
+}
+.carousel-dots .dot.active {
+  background: var(--ng-emerald-accent) !important;
+  width: 24px;
+  border-radius: 9999px;
+}
+.slider-arrow {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--ng-green-deep) !important;
+  box-shadow: 0 4px 12px rgba(21, 61, 48, 0.16) !important;
+}
+.slider-arrow:hover {
+  background: var(--ng-green-primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* Shop by Categories — Circular Mint-Framed Thumbnails */
+.category-section {
+  padding: 36px 0 28px 0 !important;
+  background: var(--ng-bg-main);
+}
+.category-section .section-title {
+  color: var(--ng-text-main) !important;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.category-img-wrapper {
+  border-radius: 50% !important;
+  border: 2.5px solid var(--ng-bg-mint) !important;
+  background: var(--ng-bg-mint) !important;
+  box-shadow: 0 4px 14px rgba(21, 61, 48, 0.08) !important;
+  transition: transform 0.25s ease, border-color 0.25s ease !important;
+}
+.category-card:hover .category-img-wrapper {
+  border-color: var(--ng-green-soft) !important;
+  transform: translateY(-4px) scale(1.03);
+}
+.category-title {
+  color: var(--ng-text-main) !important;
+  font-weight: 600 !important;
+}
+
+/* Service Benefits — Soft Mint Cards */
+.trust-bar {
+  background: var(--ng-bg-main) !important;
+  padding: 16px 0 36px 0 !important;
+  border: none !important;
+}
+.trust-item {
+  background: var(--ng-bg-mint) !important;
+  border: 1px solid var(--ng-border-subtle) !important;
+  border-radius: 16px !important;
+  padding: 20px 22px !important;
+  box-shadow: var(--ng-shadow-sm);
+}
+.trust-icon-wrapper {
+  background: #FFFFFF !important;
+  color: var(--ng-green-primary) !important;
+  border: 1.5px solid var(--ng-green-soft) !important;
+  border-radius: 50% !important;
+}
+.trust-text h4 {
+  color: var(--ng-green-deep) !important;
+  font-weight: 700;
+}
+.trust-text p {
+  color: var(--ng-text-secondary) !important;
+}
+@media (max-width: 768px) {
+  .trust-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+  .trust-item {
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 14px 8px !important;
+    gap: 8px !important;
+  }
+  .trust-text h4 {
+    font-size: 0.78rem !important;
+    line-height: 1.25;
+  }
+  .trust-text p {
+    display: none;
+  }
+}
+
+/* Featured Collections Tabs */
+.ng-featured-section {
+  padding: 44px 0;
+  background: var(--ng-bg-main);
+}
+.ng-section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.ng-section-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ng-green-primary);
+  background: var(--ng-bg-mint);
+  border: 1px solid var(--ng-green-soft);
+  padding: 5px 16px;
+  border-radius: 9999px;
+  margin-bottom: 10px;
+}
+.ng-section-title {
+  font-family: 'Space Grotesk', 'Poppins', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--ng-text-main);
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+.ng-section-rule {
+  width: 56px;
+  height: 3.5px;
+  background: linear-gradient(135deg, var(--ng-green-primary) 0%, var(--ng-emerald-accent) 100%);
+  border-radius: 9999px;
+  margin: 10px auto 0 auto;
+}
+.ng-tabs-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.ng-tab-pill {
+  padding: 10px 22px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--ng-green-primary);
+  background: #FFFFFF;
+  color: var(--ng-green-primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+.ng-tab-pill:hover {
+  background: var(--ng-bg-mint);
+}
+.ng-tab-pill.active {
+  background: var(--ng-green-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(23, 107, 77, 0.25);
+}
+.ng-tab-panel {
+  display: none;
+}
+.ng-tab-panel.active {
+  display: block;
+}
+.ng-outline-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 30px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--ng-green-primary);
+  background: #FFFFFF;
+  color: var(--ng-green-primary);
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: all 0.22s ease;
+}
+.ng-outline-pill-btn:hover {
+  background: var(--ng-green-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+.ng-solid-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--ng-green-primary) 0%, var(--ng-green-deep) 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 18px rgba(21, 61, 48, 0.22);
+  transition: all 0.25s ease;
+}
+.ng-solid-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(21, 61, 48, 0.3);
+}
+
+/* New Arrivals Warm Section */
+.ng-new-arrivals-section {
+  background: var(--ng-bg-warm);
+  padding: 48px 0 54px 0;
+  border-top: 1px solid rgba(21, 61, 48, 0.06);
+  border-bottom: 1px solid rgba(21, 61, 48, 0.06);
+}
+
+/* Reusable Product Card */
+.product-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ng-border-subtle) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ng-shadow-sm) !important;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ng-shadow-hover) !important;
+}
+.product-badge {
+  background: var(--ng-emerald-accent) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+}
+.wishlist-btn-corner {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid var(--ng-border-subtle) !important;
+  color: var(--ng-green-primary) !important;
+  min-width: 36px;
+  min-height: 36px;
+}
+.wishlist-btn-corner.active,
+.wishlist-btn-corner:hover {
+  background: var(--ng-bg-mint) !important;
+  color: #e11d48 !important;
+}
+.product-img-wrapper {
+  aspect-ratio: 1 / 1;
+  background: #FFFFFF;
+}
+.product-info {
+  padding: 14px 16px 16px 16px !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 1px solid #EEF4F1;
+}
+.product-title a {
+  color: var(--ng-text-main) !important;
+  font-weight: 600 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+.product-title a:hover {
+  color: var(--ng-green-primary) !important;
+}
+.product-price .price-current {
+  color: var(--ng-text-main) !important;
+  font-weight: 800 !important;
+}
+.product-price .price-old {
+  color: var(--ng-text-secondary) !important;
+}
+.add-to-cart-btn {
+  width: 100%;
+  border-radius: 9999px !important;
+  background: var(--ng-green-primary) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  min-height: 42px;
+  margin-top: auto;
+  transition: background 0.2s ease, transform 0.2s ease !important;
+}
+.add-to-cart-btn:hover {
+  background: var(--ng-green-deep) !important;
+}
+
+/* Footer — Deep Forest Green */
+footer {
+  background: var(--ng-green-deep) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+footer .footer-column h3 {
+  color: #FFFFFF !important;
+}
+footer .footer-links-list a:hover {
+  color: var(--ng-green-soft) !important;
+}
+footer .social-link {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(128, 201, 155, 0.25) !important;
+  color: #FFFFFF !important;
+}
+footer .social-link:hover {
+  background: var(--ng-emerald-accent) !important;
+}
+footer .newsletter-form {
+  border-radius: 9999px !important;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(128, 201, 155, 0.3) !important;
+}
+footer .newsletter-btn {
+  background: var(--ng-emerald-accent) !important;
+  color: #FFFFFF !important;
+}
+.footer-bottom {
+  background: #0F2D23 !important;
+  border-top: 1px solid rgba(128, 201, 155, 0.16) !important;
+}
+.footer-brand-link {
+  color: var(--ng-green-soft) !important;
+}
+
+/* Shop Catalog & Inner Pages Green Accents */
+.catalog-hero-banner {
+  background: linear-gradient(135deg, #153D30 0%, #176B4D 100%) !important;
+}
+.sidebar-badge-box {
+  background: var(--ng-bg-mint) !important;
+  border: 1px solid var(--ng-border-subtle) !important;
+}
+.sidebar-badge-icon {
+  color: var(--ng-green-primary) !important;
+}
+.sidebar-badge-link {
+  color: var(--ng-green-primary) !important;
+}
+.ng-search-notice {
+  margin-bottom: 20px;
+  background: var(--ng-bg-mint);
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: var(--ng-green-deep);
+  border-left: 4px solid var(--ng-green-primary);
+}
+
+
+/* ==========================================
+   PHASE 5 — PIXEL-PERFECT HEADER & HERO REDESIGN
+   ========================================== */
+
+/* 1. White Scrolling Announcement Bar (~44px) */
+html, body {
+  overflow-x: clip;
+}
+.top-bar-ticker.ng-announcement-bar {
+  background: #FFFFFF !important;
+  color: #17251F !important;
+  height: 44px;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #EEF2F0 !important;
+  overflow: hidden;
+}
+.ng-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ng-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+  will-change: transform;
+  animation: ngMarqueeScroll 34s linear infinite;
+}
+.ng-marquee-viewport:hover .ng-marquee-track {
+  animation-play-state: paused;
+}
+.ng-marquee-item {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #17251F;
+  letter-spacing: 0.01em;
+}
+.ng-marquee-highlight {
+  color: #176B4D;
+  font-weight: 700;
+}
+.ng-marquee-sep {
+  color: #94A3B8;
+  font-weight: 400;
+}
+@keyframes ngMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 2. Connected Main Header Container (1302px @ 1366px, 67px height, 14px top radius, 0px bottom radius) */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #FFFFFF;
+}
+.main-nav {
+  width: min(1302px, calc(100% - 52px)) !important;
+  height: 67px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  border-radius: 14px 14px 0 0 !important;
+  background: linear-gradient(90deg, #103D2C 0%, #286747 52%, #61AE80 100%) !important;
+  border-bottom: none !important;
+  display: flex;
+  align-items: center;
+  box-shadow: none !important;
+}
+.main-nav .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Sticky Scroll State */
+header.header-fixed {
+  background: transparent !important;
+  padding: 8px 0 0 0 !important;
+}
+header.header-fixed .main-nav {
+  width: min(1302px, calc(100% - 52px)) !important;
+  height: 62px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(90deg, rgba(16, 61, 44, 0.97) 0%, rgba(40, 103, 71, 0.97) 52%, rgba(97, 174, 128, 0.97) 100%) !important;
+  box-shadow: 0 10px 30px rgba(16, 61, 44, 0.22) !important;
+}
+
+/* 3. Clean 4-Square Category Trigger & Compact Logo (~155-165px) */
+.ng-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 14px !important;
+  flex-shrink: 0;
+}
+.ng-cat-trigger-btn {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.ng-cat-trigger-btn:hover {
+  background: transparent !important;
+  opacity: 0.85;
+}
+.main-nav .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 165px;
+}
+.main-nav .logo-img {
+  height: 36px !important;
+  width: auto !important;
+  margin-right: 0 !important;
+}
+.main-nav .logo-title {
+  font-size: 1.15rem !important;
+  line-height: 1 !important;
+  letter-spacing: -0.3px !important;
+  color: #FFFFFF !important;
+}
+.main-nav .logo-subtitle {
+  font-size: 0.54rem !important;
+  letter-spacing: 1.2px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  margin-top: 2px !important;
+}
+
+/* 4. Navigation Links (14px, 600-700 weight, white, no underline) */
+.ng-inline-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px !important;
+}
+.ng-inline-nav-links a {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2;
+  color: #FFFFFF !important;
+  padding: 4px 0 !important;
+  opacity: 0.94;
+}
+.ng-inline-nav-links a:hover,
+.ng-inline-nav-links a.active {
+  opacity: 1;
+}
+.ng-inline-nav-links a.active::after {
+  display: none !important;
+}
+
+/* 5. Minimal White Outline Utility Icons (24px, transparent, no text labels) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px !important;
+  flex-shrink: 0;
+}
+.ng-icon-action-btn,
+.nav-actions .nav-action-item,
+.nav-actions .account-dropdown-toggle {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.ng-icon-action-btn:hover,
+.nav-actions .nav-action-item:hover,
+.nav-actions .account-dropdown-toggle:hover {
+  background: transparent !important;
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+.nav-actions .nav-action-item .badge,
+.nav-actions #cartBadge,
+.nav-actions #wishlistBadge {
+  position: absolute !important;
+  top: -6px !important;
+  right: -8px !important;
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  background: #103D2C !important;
+  border: 1.5px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 6. Connected Hero Slider (1302x456 @ 1366px, 0px top gap, 0px top radius, 14px bottom radius) */
+.hero-section {
+  padding: 0 0 24px 0 !important;
+  margin-top: 0 !important;
+  background: #FFFFFF !important;
+}
+.hero-section .container {
+  width: min(1302px, calc(100% - 52px)) !important;
+  max-width: 1302px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+}
+.hero-slider {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1302 / 456 !important;
+  margin-top: 0 !important;
+  border-radius: 0 0 14px 14px !important;
+  border: none !important;
+  box-shadow: 0 8px 26px rgba(16, 61, 44, 0.1) !important;
+  overflow: hidden;
+  background-color: #103D2C;
+}
+.hero-slider .slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 7. Carousel Pagination & Hidden Desktop Arrows */
+.hero-slider .carousel-dots {
+  bottom: 22px !important;
+  gap: 8px !important;
+}
+.hero-slider .dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+.hero-slider .dot.active {
+  width: 30px !important;
+  height: 8px !important;
+  border-radius: 9999px !important;
+  background: #FFFFFF !important;
+}
+.hero-slider .slider-arrow {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 8. Responsive Breakpoints (1024px -> 320px) */
+@media (max-width: 1120px) {
+  .ng-inline-nav-links {
+    gap: 12px !important;
+  }
+  .ng-inline-nav-links a {
+    font-size: 13px !important;
+  }
+  .nav-actions {
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .top-bar-ticker.ng-announcement-bar {
+    height: 36px;
+  }
+  .ng-marquee-item {
+    font-size: 12px;
+  }
+  .main-nav {
+    width: calc(100% - 20px) !important;
+    height: 54px !important;
+    padding: 0 14px !important;
+    border-radius: 12px 12px 0 0 !important;
+  }
+  header.header-fixed .main-nav {
+    width: calc(100% - 20px) !important;
+    height: 52px !important;
+    border-radius: 12px !important;
+  }
+  .main-nav .logo-img {
+    height: 28px !important;
+  }
+  .main-nav .logo-title {
+    font-size: 0.98rem !important;
+  }
+  .main-nav .logo-subtitle {
+    font-size: 0.44rem !important;
+  }
+  .mobile-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    font-size: 1.25rem;
+    color: #FFFFFF !important;
+  }
+  .mobile-search-toggle-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    padding: 0 !important;
+  }
+  .nav-actions {
+    gap: 14px !important;
+  }
+  .hero-section .container {
+    width: calc(100% - 20px) !important;
+  }
+  .hero-slider {
+    aspect-ratio: 16 / 9 !important;
+    border-radius: 0 0 12px 12px !important;
+  }
+  .hero-slider .carousel-dots {
+    bottom: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-nav {
+    width: calc(100% - 16px) !important;
+    padding: 0 12px !important;
+  }
+  .hero-section .container {
+    width: calc(100% - 16px) !important;
+  }
+  .hero-slider {
+    aspect-ratio: 4 / 3 !important;
+  }
+  .nav-actions {
+    gap: 12px !important;
+  }
+  .nav-actions svg,
+  .mobile-search-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+/* ==========================================
+   PHASE 6 — DESKTOP OFF-CANVAS SIDEBAR DRAWER
+   ========================================== */
+#categoryMenu {
+  display: none !important;
+}
+.drawer-overlay {
+  z-index: 100000 !important;
+  background-color: rgba(16, 61, 44, 0.52) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+}
+.mobile-nav-drawer {
+  z-index: 100001 !important;
+  transition: left 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+@media (min-width: 993px) {
+  .mobile-nav-drawer {
+    width: 360px !important;
+    max-width: 360px !important;
+  }
+}
+.sidebar-auth-btn.auth-login {
+  color: #176B4D !important;
+  border-color: #176B4D !important;
+}
+.sidebar-auth-btn.auth-signup {
+  background: #176B4D !important;
+  border-color: #176B4D !important;
+}
+.sidebar-auth-btn.auth-signup:hover {
+  background: #103D2C !important;
+  border-color: #103D2C !important;
+}
+
+
+/* ==========================================
+   PHASE 7 — STICKY NAVBAR WIDTH FIX & SHOP BY CATEGORIES REFINEMENT
+   ========================================== */
+
+/* 1. Fix Sticky Navbar Width Clamping (override earlier max-width: 1240px) */
+header.header-fixed {
+  padding: 0 !important;
+  background: transparent !important;
+}
+header.header-fixed .main-nav {
+  width: min(1302px, calc(100% - 52px)) !important;
+  max-width: none !important;
+  height: 67px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(90deg, rgba(16, 61, 44, 0.98) 0%, rgba(40, 103, 71, 0.98) 52%, rgba(97, 174, 128, 0.98) 100%) !important;
+  box-shadow: 0 10px 30px rgba(16, 61, 44, 0.22) !important;
+  transition: box-shadow 0.25s ease, border-radius 0.25s ease !important;
+}
+@media (max-width: 992px) {
+  header.header-fixed {
+    padding: 0 !important;
+  }
+  header.header-fixed .main-nav {
+    width: calc(100% - 20px) !important;
+    height: 54px !important;
+    padding: 0 14px !important;
+    border-radius: 12px !important;
+  }
+}
+@media (max-width: 480px) {
+  header.header-fixed .main-nav {
+    width: calc(100% - 16px) !important;
+    padding: 0 12px !important;
+  }
+}
+
+/* 2. Shop By Categories Heading & Wide Alignment */
+.hero-section {
+  padding-bottom: 0 !important;
+}
+.category-section {
+  padding: 32px 0 24px 0 !important;
+  background: #FFFFFF !important;
+  border-bottom: none !important;
+}
+.category-section .container {
+  width: min(1302px, calc(100% - 52px)) !important;
+  max-width: 1302px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+}
+.category-section .section-title {
+  font-family: 'Inter', 'Poppins', sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: #111111 !important;
+  text-align: center !important;
+  margin: 0 0 26px 0 !important;
+  letter-spacing: -0.02em;
+}
+.category-section .section-title::after {
+  display: none !important;
+}
+
+/* 3. Compact Circular Category Cards & Carousel Track */
+.category-slider-wrapper {
+  padding: 0 !important;
+}
+.category-slider-container {
+  padding: 4px 0 !important;
+}
+.category-group {
+  gap: 24px !important;
+  padding: 0 !important;
+  align-items: flex-start !important;
+}
+.category-card {
+  width: 156px !important;
+  flex: 0 0 auto !important;
+  gap: 0 !important;
+  transition: none !important;
+}
+.category-card:hover {
+  transform: none !important;
+}
+.category-img-wrapper {
+  width: 120px !important;
+  height: 120px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  border: 1px solid #176B4D !important;
+  background: #FFFFFF !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  transition: border-color 0.22s ease !important;
+}
+.category-img-wrapper img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border: none !important;
+  border-radius: 50% !important;
+  transition: transform 0.28s ease !important;
+}
+.category-img-wrapper img.ng-cat-fallback-img {
+  object-fit: contain !important;
+  padding: 24px !important;
+  background: #EAF5F1 !important;
+}
+.category-card:hover .category-img-wrapper {
+  border-color: #009C85 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.category-card:hover .category-img-wrapper img {
+  transform: scale(1.04) !important;
+}
+.category-title {
+  margin-top: 14px !important;
+  font-family: 'Inter', 'Poppins', sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: #171717 !important;
+  text-align: center !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  word-break: break-word;
+}
+.category-card:hover .category-title {
+  color: #176B4D !important;
+}
+
+/* Hide intrusive desktop category arrows unless keyboard-focused */
+.category-arrow {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.category-arrow:focus-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* 4. Tablet & Mobile Category Sizing */
+@media (max-width: 992px) {
+  .category-section {
+    padding: 28px 0 20px 0 !important;
+  }
+  .category-section .container {
+    width: calc(100% - 20px) !important;
+  }
+  .category-section .section-title {
+    font-size: 27px !important;
+    margin-bottom: 22px !important;
+  }
+  .category-group {
+    gap: 16px !important;
+  }
+  .category-card {
+    width: 124px !important;
+  }
+  .category-img-wrapper {
+    width: 104px !important;
+    height: 104px !important;
+  }
+  .category-title {
+    font-size: 14.5px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .category-section .section-title {
+    font-size: 24px !important;
+    margin-bottom: 18px !important;
+  }
+  .category-group {
+    gap: 12px !important;
+  }
+  .category-card {
+    width: 104px !important;
+  }
+  .category-img-wrapper {
+    width: 88px !important;
+    height: 88px !important;
+  }
+  .category-img-wrapper img.ng-cat-fallback-img {
+    padding: 18px !important;
+  }
+  .category-title {
+    margin-top: 12px !important;
+    font-size: 13.5px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-section .container {
+    width: calc(100% - 16px) !important;
   }
 }

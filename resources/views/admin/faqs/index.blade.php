@@ -4,25 +4,25 @@
 @section('header', 'FAQ Management')
 
 @section('content')
-    <div class="bawany-stats-grid mb-4">
-        <div class="bawany-stat-card bawany-stat-card--gold">
-            <div class="bawany-stat-card__label">Total Questions</div>
-            <div class="bawany-stat-card__value">{{ $stats['total'] }}</div>
+    <div class="ng-stats-grid mb-4">
+        <div class="ng-stat-card ng-stat-card--gold">
+            <div class="ng-stat-card__label">Total Questions</div>
+            <div class="ng-stat-card__value">{{ $stats['total'] }}</div>
         </div>
 
-        <div class="bawany-stat-card bawany-stat-card--amber">
-            <div class="bawany-stat-card__label">Unanswered</div>
-            <div class="bawany-stat-card__value text-warning">{{ $stats['pending'] }}</div>
+        <div class="ng-stat-card ng-stat-card--amber">
+            <div class="ng-stat-card__label">Unanswered</div>
+            <div class="ng-stat-card__value text-warning">{{ $stats['pending'] }}</div>
         </div>
 
-        <div class="bawany-stat-card bawany-stat-card--emerald">
-            <div class="bawany-stat-card__label">Answered</div>
-            <div class="bawany-stat-card__value text-success">{{ $stats['answered'] }}</div>
+        <div class="ng-stat-card ng-stat-card--emerald">
+            <div class="ng-stat-card__label">Answered</div>
+            <div class="ng-stat-card__value text-success">{{ $stats['answered'] }}</div>
         </div>
 
-        <div class="bawany-stat-card bawany-stat-card--blue">
-            <div class="bawany-stat-card__label">Published to FAQ</div>
-            <div class="bawany-stat-card__value text-info">{{ $stats['published'] }}</div>
+        <div class="ng-stat-card ng-stat-card--blue">
+            <div class="ng-stat-card__label">Published to FAQ</div>
+            <div class="ng-stat-card__value text-info">{{ $stats['published'] }}</div>
         </div>
     </div>
 

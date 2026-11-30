@@ -115,7 +115,7 @@
 
                                     .shipping-address-grid .shipping-input:focus {
                                         outline: none;
-                                        border-color: var(--primary-teal, #00969A);
+                                        border-color: var(--primary-teal, #176B4D);
                                         background-color: #FFFFFF;
                                         box-shadow: 0 0 0 3px rgba(0, 150, 154, 0.12);
                                     }
@@ -147,7 +147,7 @@
                                     }
 
                                     .shipping-address-grid .billing-checkbox {
-                                        accent-color: var(--primary-teal, #00969A);
+                                        accent-color: var(--primary-teal, #176B4D);
                                         width: 17px;
                                         height: 17px;
                                         cursor: pointer;
@@ -273,7 +273,7 @@
                                             <div style="font-weight: 700; font-size: 0.95rem; color: var(--dark-navy); margin-bottom: 4px;">Out of City Shipping</div>
                                             <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Up to 1 kg</div>
                                             <div style="font-weight: 700; color: var(--dark-navy); font-size: 0.88rem; margin-bottom: 10px;">Rs. 300</div>
-                                            <div style="font-size: 0.78rem; color: #0d9488; font-weight: 600; background: rgba(13, 148, 136, 0.08); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(13, 148, 136, 0.2);">
+                                            <div style="font-size: 0.78rem; color: #176B4D; font-weight: 600; background: rgba(13, 148, 136, 0.08); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(13, 148, 136, 0.2);">
                                                 <i class="fas fa-info-circle" style="margin-right: 4px;"></i>
                                                 Delivery charges will be adjusted based on item size, weight, and dimensions.
                                             </div>
@@ -322,8 +322,8 @@
                                             </div>
 
                                             @if(!empty(trim($pm->instructions)))
-                                                <div class="payment-instructions-box" style="display: {{ $isCurSelected ? 'block' : 'none' }}; margin-top: 14px; padding: 12px 14px; background: #e6f7f7; border-left: 4px solid var(--primary-teal, #00969A); border-radius: 8px; width: 100%; box-sizing: border-box;">
-                                                    <div style="font-weight: 700; font-size: 0.82rem; color: var(--primary-teal, #00969A); margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+                                                <div class="payment-instructions-box" style="display: {{ $isCurSelected ? 'block' : 'none' }}; margin-top: 14px; padding: 12px 14px; background: #e6f7f7; border-left: 4px solid var(--primary-teal, #176B4D); border-radius: 8px; width: 100%; box-sizing: border-box;">
+                                                    <div style="font-weight: 700; font-size: 0.82rem; color: var(--primary-teal, #176B4D); margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
                                                         <i class="fas fa-info-circle"></i>
                                                         <span>Payment Instructions</span>
                                                     </div>
@@ -432,7 +432,7 @@
                             @endif
 
                             @if($couponSuccess)
-                                <div style="display: flex; align-items: center; justify-content: space-between; background: #eef9f9; border: 1px solid var(--primary-teal); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; background: #EAF5F1; border: 1px solid var(--primary-teal); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px;">
                                     <span style="font-size: 0.82rem; color: var(--primary-teal); font-weight: 600;"><i class="fas fa-check" style="margin-right: 6px;"></i> {{ $couponSuccess }}</span>
                                     <button type="button" wire:click="removeCoupon" style="background: none; border: none; color: #e74c3c; font-size: 0.8rem; font-weight: 700; cursor: pointer;">Remove</button>
                                 </div>

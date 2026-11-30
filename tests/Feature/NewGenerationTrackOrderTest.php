@@ -9,7 +9,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class BawanyTrackOrderTest extends TestCase
+class NewGenerationTrackOrderTest extends TestCase
 {
     use RefreshDatabase;
 

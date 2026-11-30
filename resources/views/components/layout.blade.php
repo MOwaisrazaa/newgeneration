@@ -26,7 +26,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('bawanytraders/assets/apple-touch-icon.png') }}?v=7">
     <link rel="shortcut icon" href="{{ asset('bawanytraders/assets/favicon.ico') }}?v=7">
     <title>
-        Bawany Traders Official Admin
+        New Generation Admin
     </title>
     <!--     Fonts and icons     -->
     <link rel="stylesheet" type="text/css"

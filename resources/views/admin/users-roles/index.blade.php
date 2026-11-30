@@ -1,10 +1,10 @@
-@extends('admin.bawany-layout')
+@extends('admin.newgeneration-layout')
 
 @section('title', 'Users & Roles')
 
 @push('head')
 <style>
-    /* Theme Tokens for Bawany Traders Official Users & Roles Page */
+    /* Theme Tokens for New Generation Users & Roles Page */
     :root {
         --ur-brown-primary: #44240f;
         --ur-brown-hover: #007c80;

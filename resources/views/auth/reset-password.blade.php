@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Reset Password — Bawany Traders Official')
+@section('title', 'Reset Password — New Generation')
 
 @section('content')
   <section class="section section--ivory">

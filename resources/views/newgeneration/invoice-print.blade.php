@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice {{ $invoiceNumber }} — Bawany Traders Official</title>
+    <title>Invoice {{ $invoiceNumber }} — New Generation</title>
     <base href="{{ url('/') }}/">
     
     <!-- Google Fonts -->
@@ -90,19 +90,19 @@
                     <table style="border-collapse: collapse; margin-bottom: 6px;">
                         <tr>
                             <td style="width: 42px; vertical-align: middle;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: #0b1325; text-align: center; padding: 2px;">
-                                    <img src="{{ $storeLogo }}" alt="BT Logo" style="width: 32px; height: 32px; object-fit: contain; display: block; margin: 0 auto;">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: #153D30; text-align: center; padding: 2px;">
+                                    <img src="{{ $storeLogo }}" alt="NG Logo" style="width: 32px; height: 32px; object-fit: contain; display: block; margin: 0 auto;">
                                 </div>
                             </td>
                             <td style="padding-left: 8px; vertical-align: middle;">
-                                <div style="font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1; letter-spacing: -0.5px;">BAWANY</div>
-                                <div style="font-size: 9px; font-weight: 800; color: #0d9488; letter-spacing: 1px; margin-top: 2px;">TRADERS OFFICIAL</div>
+                                <div style="font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1; letter-spacing: -0.5px;">NEW</div>
+                                <div style="font-size: 9px; font-weight: 800; color: #176B4D; letter-spacing: 1px; margin-top: 2px;">GENERATION</div>
                             </td>
                         </tr>
                     </table>
                     
                     <div style="font-size: 11px; color: #475569; line-height: 1.4;">
-                        <p style="margin: 0; font-weight: 700; color: #0f172a;">Bawany Traders Official</p>
+                        <p style="margin: 0; font-weight: 700; color: #0f172a;">New Generation</p>
                         <p style="margin: 1px 0;">{{ $storeAddress }}</p>
                         <p style="margin: 1px 0;"><strong>Phone:</strong> {{ $storePhone }}</p>
                         <p style="margin: 1px 0;"><strong>Email:</strong> {{ $storeEmail }}</p>
@@ -113,8 +113,8 @@
                 <!-- Right: INVOICE Title, Date & QR Code -->
                 <td style="width: 42%; vertical-align: top; text-align: right;">
                     <div style="font-size: 26px; font-weight: 900; color: #0f172a; margin: 0 0 2px 0; letter-spacing: -0.5px;">INVOICE</div>
-                    <div style="font-size: 12px; font-weight: 800; color: #0d9488; font-family: monospace; margin-bottom: 4px;">{{ $invoiceNumber }}</div>
-                    <div style="display: inline-block; background: #e6f7f7; border: 1px solid #b2ebec; color: #0d9488; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 11px; margin-bottom: 8px;">
+                    <div style="font-size: 12px; font-weight: 800; color: #176B4D; font-family: monospace; margin-bottom: 4px;">{{ $invoiceNumber }}</div>
+                    <div style="display: inline-block; background: #e6f7f7; border: 1px solid #b2ebec; color: #176B4D; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 11px; margin-bottom: 8px;">
                         {{ $invoiceDate }}
                     </div>
                     
@@ -239,7 +239,7 @@
                 <!-- Left: Thank You Card (55%) -->
                 <td style="width: 55%; vertical-align: top; background: #f0fdfa; border: 1px solid #b2ebec; border-radius: 8px; padding: 10px 12px;">
                     <div style="font-size: 11px; font-weight: 800; color: #0f172a; margin-bottom: 2px;">
-                        Thank you for shopping with Bawany Traders Official!
+                        Thank you for shopping with New Generation!
                     </div>
                     <div style="font-size: 10px; color: #64748b;">
                         We appreciate your trust in us.
@@ -257,13 +257,13 @@
                         </tr>
                         @if($discount > 0)
                             <tr>
-                                <td style="padding: 3px 0; color: #0d9488;">Discount {{ $couponCode ? '(' . $couponCode . ')' : '' }}</td>
-                                <td style="padding: 3px 0; text-align: right; font-weight: 700; color: #0d9488;">- PKR {{ number_format($discount) }}</td>
+                                <td style="padding: 3px 0; color: #176B4D;">Discount {{ $couponCode ? '(' . $couponCode . ')' : '' }}</td>
+                                <td style="padding: 3px 0; text-align: right; font-weight: 700; color: #176B4D;">- PKR {{ number_format($discount) }}</td>
                             </tr>
                         @endif
                         <tr>
                             <td style="padding: 3px 0; color: #475569;">Shipping Charges</td>
-                            <td style="padding: 3px 0; text-align: right; font-weight: 700; color: #0d9488;">{{ $shippingCost > 0 ? 'PKR ' . number_format($shippingCost) : 'FREE' }}</td>
+                            <td style="padding: 3px 0; text-align: right; font-weight: 700; color: #176B4D;">{{ $shippingCost > 0 ? 'PKR ' . number_format($shippingCost) : 'FREE' }}</td>
                         </tr>
                         @if($tax > 0)
                             <tr>
@@ -276,7 +276,7 @@
                         </tr>
                         <tr style="font-size: 13px; font-weight: 900; color: #0f172a;">
                             <td style="padding: 4px 0;">Total Amount</td>
-                            <td style="padding: 4px 0; text-align: right; color: #0d9488;">PKR {{ number_format($finalTotal) }}</td>
+                            <td style="padding: 4px 0; text-align: right; color: #176B4D;">PKR {{ number_format($finalTotal) }}</td>
                         </tr>
                     </table>
                 </td>
@@ -301,13 +301,13 @@
                     @if($signatureImage)
                         <img src="{{ $signatureImage }}" alt="Authorized Signature" style="height: 36px; width: auto; object-fit: contain; margin-bottom: 2px;">
                     @else
-                        <div style="font-size: 18px; font-family: 'Great Vibes', 'Playball', cursive, sans-serif; color: #0d9488; margin-bottom: 2px;">
-                            Bawany Traders Official
+                        <div style="font-size: 18px; font-family: 'Great Vibes', 'Playball', cursive, sans-serif; color: #176B4D; margin-bottom: 2px;">
+                            New Generation
                         </div>
                     @endif
                     <div style="border-top: 1px solid #cbd5e1; width: 120px; margin: 2px auto 3px auto;"></div>
                     <div style="font-size: 10px; font-weight: 800; color: #0f172a;">Authorized Signature</div>
-                    <div style="font-size: 9px; color: #64748b;">Bawany Traders Official</div>
+                    <div style="font-size: 9px; color: #64748b;">New Generation</div>
                 </td>
             </tr>
         </table>

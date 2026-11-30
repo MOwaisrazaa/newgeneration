@@ -13,7 +13,7 @@ use Tests\TestCase;
 use Livewire\Livewire;
 use App\Livewire\Checkout;
 
-class BawanyCheckoutTest extends TestCase
+class NewGenerationCheckoutTest extends TestCase
 {
     use RefreshDatabase;
 

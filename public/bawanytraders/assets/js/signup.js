@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bawany Traders Official - Sign Up Page Script
+   New Generation - Sign Up Page Script
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {

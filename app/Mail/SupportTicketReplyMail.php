@@ -23,10 +23,10 @@ class SupportTicketReplyMail extends Mailable
     public function build()
     {
         $fromAddress = config('mail.from.address', 'info@bawanytradersofficial.com');
-        $fromName = 'Bawany Traders Support';
+        $fromName = 'New Generation Support';
 
         return $this->from($fromAddress, $fromName)
-                    ->subject("Re: {$this->ticket->subject} — Bawany Traders Official [{$this->ticket->ticket_number}]")
+                    ->subject("Re: {$this->ticket->subject} — New Generation [{$this->ticket->ticket_number}]")
                     ->view('emails.support-ticket-reply', [
                         'ticket' => $this->ticket,
                         'replyMessage' => $this->replyMessage,

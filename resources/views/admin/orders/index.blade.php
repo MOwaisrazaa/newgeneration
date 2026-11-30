@@ -1,4 +1,4 @@
-@extends('admin.bawany-layout')
+@extends('admin.newgeneration-layout')
 
 @section('title', 'Orders')
 

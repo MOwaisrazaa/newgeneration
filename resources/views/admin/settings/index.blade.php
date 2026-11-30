@@ -1,4 +1,4 @@
-@extends('admin.bawany-layout')
+@extends('admin.newgeneration-layout')
 
 @section('title', 'Admin Dashboard - Settings')
 
@@ -371,7 +371,7 @@
                     <div class="form-grid-2">
                         <div>
                             <label class="gt-label">Store Name</label>
-                            <input type="text" name="store_name" required value="{{ $settings['store_name'] ?? 'Bawany Traders Official' }}" class="gt-input" style="width: 100%;">
+                            <input type="text" name="store_name" required value="{{ $settings['store_name'] ?? 'New Generation' }}" class="gt-input" style="width: 100%;">
                             @error('store_name')<span style="color:#ef4444;font-size:0.75rem;">{{ $message }}</span>@enderror
                         </div>
                         <div>
@@ -447,11 +447,11 @@
                     <div class="form-grid-2">
                         <div>
                             <label class="gt-label">Public Store Name</label>
-                            <input type="text" name="public_store_name" value="{{ $settings['public_store_name'] ?? 'Bawany Traders Official' }}" class="gt-input" style="width: 100%;">
+                            <input type="text" name="public_store_name" value="{{ $settings['public_store_name'] ?? 'New Generation' }}" class="gt-input" style="width: 100%;">
                         </div>
                         <div>
                             <label class="gt-label">Legal Business Name</label>
-                            <input type="text" name="legal_business_name" value="{{ $settings['legal_business_name'] ?? 'Bawany Traders Official' }}" class="gt-input" style="width: 100%;">
+                            <input type="text" name="legal_business_name" value="{{ $settings['legal_business_name'] ?? 'New Generation' }}" class="gt-input" style="width: 100%;">
                         </div>
                     </div>
                     <div class="form-grid-2">
@@ -490,7 +490,7 @@
                     </div>
                     <div class="form-group-full">
                         <label class="gt-label">Detailed Business Description</label>
-                        <textarea name="detailed_business_description" class="gt-input" style="width:100%;height:80px;padding:8px;">{{ $settings['detailed_business_description'] ?? 'Bawany Traders Official provides high-quality baby care items, ride-on bikes, and toy cars across Pakistan.' }}</textarea>
+                        <textarea name="detailed_business_description" class="gt-input" style="width:100%;height:80px;padding:8px;">{{ $settings['detailed_business_description'] ?? 'New Generation provides high-quality baby care items, ride-on bikes, and toy cars across Pakistan.' }}</textarea>
                     </div>
 
                     <h3 style="font-size:0.85rem;font-weight:800;color:var(--gt-primary);margin:20px 0 12px 0;border-bottom:1px solid var(--gt-border);padding-bottom:6px;">Physical Address Details</h3>
@@ -681,7 +681,7 @@
                     <div class="form-grid-2">
                         <div>
                             <label class="gt-label">Newsletter Heading</label>
-                            <input type="text" name="newsletter_heading" value="{{ $settings['newsletter_heading'] ?? 'Stay Updated with Bawany Traders Official' }}" class="gt-input" style="width: 100%;">
+                            <input type="text" name="newsletter_heading" value="{{ $settings['newsletter_heading'] ?? 'Stay Updated with New Generation' }}" class="gt-input" style="width: 100%;">
                         </div>
                         <div>
                             <label class="gt-label">Newsletter Button Label</label>
@@ -697,7 +697,7 @@
                     <div class="form-grid-2">
                         <div>
                             <label class="gt-label">Copyright Name</label>
-                            <input type="text" name="copyright_name" value="{{ $settings['copyright_name'] ?? 'Bawany Traders Official' }}" class="gt-input" style="width: 100%;">
+                            <input type="text" name="copyright_name" value="{{ $settings['copyright_name'] ?? 'New Generation' }}" class="gt-input" style="width: 100%;">
                         </div>
                         <div>
                             <label class="gt-label">Copyright Text</label>

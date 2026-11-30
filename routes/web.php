@@ -19,60 +19,60 @@ use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\SuggestionController;
 use App\Http\Controllers\Admin\SuggestionController as AdminSuggestionController;
 use App\Http\Controllers\Admin\FooterController;
-use App\Http\Controllers\BawanyController;
+use App\Http\Controllers\NewGenerationController;
 use App\Http\Controllers\InvoiceController;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - Bawany Traders Official E-Commerce
+| Web Routes - New Generation E-Commerce
 |--------------------------------------------------------------------------
 */
 
 Route::group(['middleware' => ['XSS']], function() {
 
     // Storefront Core Routes
-    Route::get('/', [BawanyController::class, 'home'])->name('home');
-    Route::get('/shop', [BawanyController::class, 'collection'])->name('bawany.collection');
-    Route::get('/smart-watches', [BawanyController::class, 'smartwatches'])->name('bawany.smartwatches');
-    Route::get('/audio-earbuds', [BawanyController::class, 'audio'])->name('bawany.audio');
-    Route::get('/charging-cables', [BawanyController::class, 'charging'])->name('bawany.charging');
-    Route::get('/smart-home', [BawanyController::class, 'smarthome'])->name('bawany.smarthome');
-    Route::get('/car-accessories', [BawanyController::class, 'caraccessories'])->name('bawany.caraccessories');
-    Route::get('/electronics', [BawanyController::class, 'electronics'])->name('bawany.electronics');
-    Route::get('/baby-care', [BawanyController::class, 'babycare'])->name('bawany.babycare');
-    Route::get('/bikes', [BawanyController::class, 'bikes'])->name('bawany.bikes');
-    Route::get('/cars', [BawanyController::class, 'cars'])->name('bawany.cars');
-    Route::get('/deals', [BawanyController::class, 'deals'])->name('bawany.deals');
-    Route::get('/wishlist', [BawanyController::class, 'wishlist'])->name('bawany.wishlist');
-    Route::post('/wishlist/toggle', [BawanyController::class, 'toggleWishlist'])->name('bawany.wishlist.toggle');
-    Route::get('/wishlist/state', [BawanyController::class, 'wishlistState'])->name('bawany.wishlist.state');
-    Route::get('/track-order', [BawanyController::class, 'trackOrder'])->name('bawany.track-order');
-    Route::get('/product/{slug}', [BawanyController::class, 'product'])->name('bawany.product');
-    Route::get('/about', [BawanyController::class, 'about'])->name('bawany.about');
-    Route::get('/contact', [BawanyController::class, 'contact'])->name('bawany.contact');
-    Route::post('/contact', [BawanyController::class, 'storeContactForm'])->name('bawany.contact.store');
-    Route::get('/shipping-returns', [BawanyController::class, 'shippingReturns'])->name('bawany.shipping-returns');
-    Route::get('/shipping-delivery', [BawanyController::class, 'shippingDelivery'])->name('bawany.shipping');
-    Route::get('/returns-refunds', [BawanyController::class, 'returnsRefunds'])->name('bawany.returns');
+    Route::get('/', [NewGenerationController::class, 'home'])->name('home');
+    Route::get('/shop', [NewGenerationController::class, 'collection'])->name('bawany.collection');
+    Route::get('/smart-watches', [NewGenerationController::class, 'smartwatches'])->name('bawany.smartwatches');
+    Route::get('/audio-earbuds', [NewGenerationController::class, 'audio'])->name('bawany.audio');
+    Route::get('/charging-cables', [NewGenerationController::class, 'charging'])->name('bawany.charging');
+    Route::get('/smart-home', [NewGenerationController::class, 'smarthome'])->name('bawany.smarthome');
+    Route::get('/car-accessories', [NewGenerationController::class, 'caraccessories'])->name('bawany.caraccessories');
+    Route::get('/electronics', [NewGenerationController::class, 'electronics'])->name('bawany.electronics');
+    Route::get('/baby-care', [NewGenerationController::class, 'babycare'])->name('bawany.babycare');
+    Route::get('/bikes', [NewGenerationController::class, 'bikes'])->name('bawany.bikes');
+    Route::get('/cars', [NewGenerationController::class, 'cars'])->name('bawany.cars');
+    Route::get('/deals', [NewGenerationController::class, 'deals'])->name('bawany.deals');
+    Route::get('/wishlist', [NewGenerationController::class, 'wishlist'])->name('bawany.wishlist');
+    Route::post('/wishlist/toggle', [NewGenerationController::class, 'toggleWishlist'])->name('bawany.wishlist.toggle');
+    Route::get('/wishlist/state', [NewGenerationController::class, 'wishlistState'])->name('bawany.wishlist.state');
+    Route::get('/track-order', [NewGenerationController::class, 'trackOrder'])->name('bawany.track-order');
+    Route::get('/product/{slug}', [NewGenerationController::class, 'product'])->name('bawany.product');
+    Route::get('/about', [NewGenerationController::class, 'about'])->name('bawany.about');
+    Route::get('/contact', [NewGenerationController::class, 'contact'])->name('bawany.contact');
+    Route::post('/contact', [NewGenerationController::class, 'storeContactForm'])->name('bawany.contact.store');
+    Route::get('/shipping-returns', [NewGenerationController::class, 'shippingReturns'])->name('bawany.shipping-returns');
+    Route::get('/shipping-delivery', [NewGenerationController::class, 'shippingDelivery'])->name('bawany.shipping');
+    Route::get('/returns-refunds', [NewGenerationController::class, 'returnsRefunds'])->name('bawany.returns');
     Route::redirect('/shipping-policy', '/shipping-returns', 301);
     Route::redirect('/returns-exchanges', '/shipping-returns', 301);
     Route::redirect('/shipping', '/shipping-returns', 301);
     Route::redirect('/returns', '/shipping-returns', 301);
-    Route::get('/faq', [BawanyController::class, 'faq'])->name('bawany.faq');
-    Route::post('/faq/ask', [BawanyController::class, 'storeFaqQuestion'])->name('bawany.faq.ask');
-    Route::get('/terms-conditions', [BawanyController::class, 'termsConditions'])->name('bawany.terms');
-    Route::get('/privacy-policy', [BawanyController::class, 'privacyPolicy'])->name('bawany.privacy');
-    Route::get('/blogs', [BawanyController::class, 'blogs'])->name('bawany.blogs');
-    Route::get('/blog/{slug}', [BawanyController::class, 'blogDetail'])->name('bawany.blog.detail');
-    Route::post('/cart/add/{slug}', [BawanyController::class, 'addToCart'])->name('bawany.cart.add');
-    Route::get('/page/{slug}', [BawanyController::class, 'showCustomPage'])->name('bawany.custom-page');
+    Route::get('/faq', [NewGenerationController::class, 'faq'])->name('bawany.faq');
+    Route::post('/faq/ask', [NewGenerationController::class, 'storeFaqQuestion'])->name('bawany.faq.ask');
+    Route::get('/terms-conditions', [NewGenerationController::class, 'termsConditions'])->name('bawany.terms');
+    Route::get('/privacy-policy', [NewGenerationController::class, 'privacyPolicy'])->name('bawany.privacy');
+    Route::get('/blogs', [NewGenerationController::class, 'blogs'])->name('bawany.blogs');
+    Route::get('/blog/{slug}', [NewGenerationController::class, 'blogDetail'])->name('bawany.blog.detail');
+    Route::post('/cart/add/{slug}', [NewGenerationController::class, 'addToCart'])->name('bawany.cart.add');
+    Route::get('/page/{slug}', [NewGenerationController::class, 'showCustomPage'])->name('bawany.custom-page');
 
     // Cart & Checkout
-    Route::get('/shopping-cart', [BawanyController::class, 'cart'])->name('shopping-cart');
+    Route::get('/shopping-cart', [NewGenerationController::class, 'cart'])->name('shopping-cart');
     Route::get('/cart', function () {
         return redirect()->route('shopping-cart');
     });
-    Route::get('/checkout', [BawanyController::class, 'checkout'])->name('checkout');
+    Route::get('/checkout', [NewGenerationController::class, 'checkout'])->name('checkout');
 
     // Orders & Invoices
     Route::get('/orders/{order}/invoice', [InvoiceController::class, 'show'])->name('orders.invoice');

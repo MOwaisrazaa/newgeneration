@@ -39,13 +39,13 @@ class PasswordResetNotification extends Notification implements ShouldQueue
         $resetUrl = route('password.reset', ['token' => $this->token]);
 
         return (new MailMessage)
-            ->subject('Reset Your Password - Bawany Traders Official')
+            ->subject('Reset Your Password - New Generation')
             ->greeting('Hello ' . $notifiable->name . ',')
             ->line('You are receiving this email because we received a password reset request for your account.')
             ->action('Reset Password', $resetUrl)
             ->line('This password reset link will expire in 60 minutes.')
             ->line('If you did not request a password reset, no further action is required.')
-            ->salutation('Best regards, Bawany Traders Official Team');
+            ->salutation('Best regards, New Generation Team');
     }
 
     /**

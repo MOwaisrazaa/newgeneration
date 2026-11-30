@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Sign Up | Bawany Traders Official')
+@section('title', 'Sign Up | New Generation')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('bawanytraders/assets/css/signup.css') }}">
@@ -28,12 +28,12 @@
                 
                 <!-- Left Visual Panel -->
                 <div class="signup-visual-panel">
-                    <img class="signup-hero-bg" src="{{ asset('bawanytraders/images/signup-hero.jpg') }}" alt="Join Bawany Traders Official" onerror="this.src='{{ asset('bawanytraders/images/logo.png') }}'">
+                    <img class="signup-hero-bg" src="{{ asset('bawanytraders/images/signup-hero.jpg') }}" alt="Join New Generation" onerror="this.src='{{ asset('bawanytraders/images/logo.png') }}'">
                     <div class="signup-visual-overlay"></div>
                     
                     <div class="signup-visual-content">
                         <div class="signup-welcome-header">
-                            <span class="eyebrow-text">Join Bawany Traders Official</span>
+                            <span class="eyebrow-text">Join New Generation</span>
                             <hr class="eyebrow-line">
                             <h2 class="signup-visual-heading">Create Your<br>Account</h2>
                             <p class="signup-visual-desc">Sign up and enjoy a premium shopping experience with exclusive benefits.</p>

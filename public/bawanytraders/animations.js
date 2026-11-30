@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   Bawany Traders Official - High-End Storefront Motion & Animation System
+   New Generation - High-End Storefront Motion & Animation System
    ========================================================================== */
 
 (function () {

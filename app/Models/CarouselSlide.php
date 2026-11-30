@@ -245,13 +245,13 @@ class CarouselSlide extends Model
             ],
             'order-status' => [
                 'title' => 'Order Confirmed',
-                'subtitle' => 'Your Bawany Traders Official order has been placed successfully.',
+                'subtitle' => 'Your New Generation order has been placed successfully.',
                 'cta_text' => 'Track Order',
                 'cta_url' => route('bawany.track-order'),
                 'image_name' => 'wishlist_hero',
             ],
             'about' => [
-                'title' => 'About Bawany Traders Official',
+                'title' => 'About New Generation',
                 'subtitle' => 'Built around quality products, customer trust, and little smiles.',
                 'cta_text' => 'Shop Now',
                 'cta_url' => route('bawany.collection'),
@@ -300,7 +300,7 @@ class CarouselSlide extends Model
             return asset("assets/img/carousel/{$this->image_name}");
         }
 
-        // Custom theme fallback images for Bawany Traders Official
+        // Custom theme fallback images for New Generation
         $themeFallbacks = [
             'baby-care-banner' => 'bawanytraders/assets/baby-care-banner.jpg',
             'shop_hero'        => 'bawanytraders/assets/shop_hero.png',

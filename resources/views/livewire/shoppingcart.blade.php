@@ -45,13 +45,13 @@
             transition: all 0.2s ease;
         }
         .pay-badge-item:hover {
-            border-color: #0d9488;
+            border-color: #176B4D;
             box-shadow: 0 2px 8px rgba(13, 148, 136, 0.15);
         }
         .cart-item-subtotal-val {
             font-weight: 800;
             font-size: 1.05rem;
-            color: #0d9488;
+            color: #176B4D;
         }
 
         /* MOBILE RESPONSIVE OVERRIDES FOR SHOPPING CART PAGE */
@@ -208,7 +208,7 @@
             .cart-item-subtotal-val {
                 font-size: 1.1rem !important;
                 font-weight: 800 !important;
-                color: #0d9488 !important;
+                color: #176B4D !important;
             }
 
             /* BOTTOM ACTION BUTTON (CONTINUE SHOPPING) */
@@ -373,7 +373,7 @@
                 <div class="summary-card-redesigned">
                     <h2 class="summary-title-new">
                         <span>Order Summary</span>
-                        <i class="fas fa-receipt" style="color: #0d9488; opacity: 0.8; font-size: 1.1rem;"></i>
+                        <i class="fas fa-receipt" style="color: #176B4D; opacity: 0.8; font-size: 1.1rem;"></i>
                     </h2>
 
                     @php
@@ -397,7 +397,7 @@
                         <span class="summary-val total-price-val" style="font-size: 1.4rem; font-weight: 800; color: #0f172a;">Rs. {{ number_format((float)$totalAmount + $shippingFee) }}</span>
                     </div>
                     
-                    <a href="{{ route('checkout') }}" class="btn btn-teal checkout-btn" style="display: flex; align-items: center; justify-content: center; width: 100%; gap: 8px; padding: 14px 0; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 1.02rem; background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #ffffff; box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35); transition: all 0.2s ease;">
+                    <a href="{{ route('checkout') }}" class="btn btn-teal checkout-btn" style="display: flex; align-items: center; justify-content: center; width: 100%; gap: 8px; padding: 14px 0; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 1.02rem; background: linear-gradient(135deg, #176B4D 0%, #153D30 100%); color: #ffffff; box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35); transition: all 0.2s ease;">
                         <i class="fas fa-lock"></i> Proceed to Checkout
                     </a>
 
@@ -423,7 +423,7 @@
 
                             <!-- Credit / Debit Cards -->
                             <div class="pay-badge-item" title="Credit / Debit Cards">
-                                <i class="far fa-credit-card" style="color: #0d9488; font-size: 0.9rem;"></i>
+                                <i class="far fa-credit-card" style="color: #176B4D; font-size: 0.9rem;"></i>
                                 <span>Cards</span>
                             </div>
 
@@ -442,7 +442,7 @@
             </div>
             <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; color: #0f172a;">Your cart is empty</h2>
             <p style="color: #64748b; margin-bottom: 25px;">Explore our catalog of premium products to start shopping!</p>
-            <a href="{{ route('bawany.collection') }}" class="btn btn-teal" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; text-decoration: none; border-radius: 8px; font-weight: 700; background: #0d9488; color: #ffffff;">
+            <a href="{{ route('bawany.collection') }}" class="btn btn-teal" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; text-decoration: none; border-radius: 8px; font-weight: 700; background: #176B4D; color: #ffffff;">
                 <i class="fas fa-shopping-bag"></i> Go to Shop
             </a>
         </div>

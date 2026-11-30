@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title', 'Bawany Traders Official | Premium Toys & Baby Care')</title>
-  <meta name="description" content="@yield('meta_description', 'Shop the latest baby care products, battery-operated bikes, electric cars and smart accessories in Pakistan at Bawany Traders Official.')">
+  <title>@yield('title', 'New Generation | Premium Gadgets & Smart Accessories')</title>
+  <meta name="description" content="@yield('meta_description', 'Shop the latest smart gadgets, home essentials, kitchen accessories, kids items and everyday products in Pakistan at New Generation.')">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('bawanytraders/assets/favicon-32x32.png') }}?v=7">
@@ -52,20 +52,17 @@
         <div class="preloader-logo-wrapper">
           <div class="spinner-ring outer-ring"></div>
           <div class="spinner-ring inner-ring"></div>
-          <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="Bawany Traders Logo" class="preloader-logo">
+          <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="New Generation Logo" class="preloader-logo">
           <div class="preloader-glow"></div>
         </div>
         
         <div class="preloader-text">
           <span class="preloader-title" id="preloaderTitle">
-            <span class="preloader-letter">B</span>
-            <span class="preloader-letter">A</span>
-            <span class="preloader-letter">W</span>
-            <span class="preloader-letter">A</span>
             <span class="preloader-letter">N</span>
-            <span class="preloader-letter">Y</span>
+            <span class="preloader-letter">E</span>
+            <span class="preloader-letter">W</span>
           </span>
-          <span class="preloader-subtitle">TRADERS OFFICIAL</span>
+          <span class="preloader-subtitle">GENERATION</span>
         </div>
         
         <div class="preloader-progress-box">
@@ -83,7 +80,7 @@
   @endif
 
   <!-- Header -->
-  @include('bawanytraders.partials.header')
+  @include('newgeneration.partials.header')
 
   <!-- Flash Messages / Toast Container -->
   @if (session('success'))
@@ -108,10 +105,10 @@
   </main>
 
   <!-- Footer -->
-  @include('bawanytraders.partials.footer')
+  @include('newgeneration.partials.footer')
 
   <!-- Floating WhatsApp Button -->
-  @include('bawanytraders.partials.whatsapp-float')
+  @include('newgeneration.partials.whatsapp-float')
 
   <!-- Scripts -->
   <script src="{{ asset('bawanytraders/script.js') }}"></script>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Support Ticket Reply — Bawany Traders Official</title>
+    <title>Support Ticket Reply — New Generation</title>
     <style>
         body {
             font-family: 'Plus Jakarta Sans', Arial, sans-serif;
@@ -84,7 +84,7 @@
 <body>
     <div class="email-container">
         <div class="email-header">
-            <h1 class="header-logo">Bawany Traders Official</h1>
+            <h1 class="header-logo">New Generation</h1>
             <div class="header-subtitle">Customer Support Response</div>
         </div>
 
@@ -92,7 +92,7 @@
             <div class="greeting">Dear {{ $ticket->customer_name }},</div>
 
             <p style="font-size: 0.95rem; line-height: 1.6; color: #351b0d; margin-bottom: 20px;">
-                Thank you for contacting Bawany Traders Official. Our support team has reviewed your query and provided a response below:
+                Thank you for contacting New Generation. Our support team has reviewed your query and provided a response below:
             </p>
 
             <div class="ticket-info-badge">
@@ -112,7 +112,7 @@
         </div>
 
         <div class="email-footer">
-            <div class="footer-brand">Bawany Traders Official</div>
+            <div class="footer-brand">New Generation</div>
             <div>Little Essentials, Big Joy</div>
             <div style="margin-top: 8px;">Support Email: info@bawanytraders.pk | Phone: 0311-2678863</div>
         </div>

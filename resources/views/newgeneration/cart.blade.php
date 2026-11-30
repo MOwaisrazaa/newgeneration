@@ -1,6 +1,6 @@
-@extends('bawanytraders.layouts.app')
+@extends('newgeneration.layouts.app')
 
-@section('title', 'Shopping Cart | Bawany Traders Official')
+@section('title', 'Shopping Cart | New Generation')
 
 @section('content')
 
@@ -16,7 +16,7 @@
   <section class="cart-main-section" style="padding: 30px 0 50px;">
     <div class="container">
       <!-- PREMIUM CART HEADER BANNER -->
-      <div class="cart-hero-banner" style="background: linear-gradient(135deg, #0b132a 0%, #142342 50%, #0f172a 100%); border-top: 3.5px solid #0d9488; padding: 26px 32px; border-radius: 16px; margin-bottom: 30px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.25); flex-wrap: wrap; gap: 16px;">
+      <div class="cart-hero-banner" style="background: linear-gradient(135deg, #0b132a 0%, #142342 50%, #0f172a 100%); border-top: 3.5px solid #176B4D; padding: 26px 32px; border-radius: 16px; margin-bottom: 30px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.25); flex-wrap: wrap; gap: 16px;">
         <div class="cart-hero-content" style="display: flex; align-items: center; gap: 18px;">
           <div class="cart-hero-icon" style="background: rgba(13, 148, 136, 0.18); border: 1.5px solid rgba(13, 148, 136, 0.4); width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #00d2b5; font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);">
             <i class="fas fa-shopping-cart"></i>

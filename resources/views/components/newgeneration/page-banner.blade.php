@@ -1,6 +1,6 @@
 @props([
     'pageKey' => 'home',
-    'eyebrow' => 'BAWANY TRADERS OFFICIAL',
+    'eyebrow' => 'NEW GENERATION',
     'title' => '',
     'subtitle' => '',
     'ctaText' => null,
@@ -33,10 +33,10 @@
     }
 @endphp
 
-<section class="bawany-banner bawany-banner--{{ $alignment }} bawany-banner--{{ $textColor }} skeleton-active" data-image-skeleton>
+<section class="ng-banner ng-banner--{{ $alignment }} ng-banner--{{ $textColor }} skeleton-active" data-image-skeleton>
     @if($bannerImage)
         <img
-            class="bawany-banner__img skeleton-img"
+            class="ng-banner__img skeleton-img"
             src="{{ $bannerImage }}"
             alt=""
             aria-hidden="true"
@@ -54,16 +54,16 @@
             <span class="skeleton-fallback-text">Image unavailable</span>
         </div>
     @endif
-    <div class="bawany-banner__overlay" aria-hidden="true"></div>
-    <div class="container bawany-banner__inner">
-        <div class="bawany-banner__content">
-            <div class="bawany-banner__eyebrow">{{ $bannerEyebrow }}</div>
-            <h1 class="bawany-banner__title">{!! nl2br(e(html_entity_decode($bannerTitle ?: $title, ENT_QUOTES, 'UTF-8'))) !!}</h1>
+    <div class="ng-banner__overlay" aria-hidden="true"></div>
+    <div class="container ng-banner__inner">
+        <div class="ng-banner__content">
+            <div class="ng-banner__eyebrow">{{ $bannerEyebrow }}</div>
+            <h1 class="ng-banner__title">{!! nl2br(e(html_entity_decode($bannerTitle ?: $title, ENT_QUOTES, 'UTF-8'))) !!}</h1>
             @if($bannerSubtitle)
-                <p class="bawany-banner__text">{{ $bannerSubtitle }}</p>
+                <p class="ng-banner__text">{{ $bannerSubtitle }}</p>
             @endif
             @if($bannerCtaText && $bannerCtaUrl)
-                <div class="bawany-banner__actions">
+                <div class="ng-banner__actions">
                     <a class="btn btn--gold" href="{{ $bannerCtaUrl }}">{{ $bannerCtaText }}</a>
                     @if($bannerSecondaryCtaText && $bannerSecondaryCtaUrl)
                         <a class="btn btn--outline-gold" href="{{ $bannerSecondaryCtaUrl }}">{{ $bannerSecondaryCtaText }}</a>

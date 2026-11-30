@@ -1,4 +1,4 @@
-@extends('admin.bawany-layout')
+@extends('admin.newgeneration-layout')
 
 @php
     $isEdit = $product->exists ?? false;
@@ -140,7 +140,7 @@
     }
     .ql-editor { min-height: 200px; color: var(--gt-text) !important; line-height: 1.6; }
 
-    /* Bawany Traders Official Admin Button Styles */
+    /* New Generation Admin Button Styles */
     .gt-btn-primary {
         background: var(--gt-primary, #00969a) !important;
         color: #FFFFFF !important;

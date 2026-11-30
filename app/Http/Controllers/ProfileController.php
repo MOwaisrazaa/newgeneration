@@ -26,7 +26,7 @@ class ProfileController extends Controller
             ->orderBy('id', 'desc')
             ->get();
 
-        return view('bawanytraders.my-profile', compact('user', 'orders'));
+        return view('newgeneration.my-profile', compact('user', 'orders'));
     }
 
     /**

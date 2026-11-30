@@ -2,8 +2,8 @@
     <div class="container py-2">
         <nav aria-label="breadcrumb">
             <div class="d-flex align-items-center">
-                <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="me-2" style="height: 40px;" alt="Bawany Traders Official Logo">
-                <span class="px-2 font-weight-bold text-lg text-white">Bawany Traders Official</span>
+                <img src="{{ asset('bawanytraders/assets/favicon.png') }}" class="me-2" style="height: 40px;" alt="New Generation Logo">
+                <span class="px-2 font-weight-bold text-lg text-white">New Generation</span>
             </div>
         </nav>
         <ul class="navbar-nav d-none d-lg-flex">
