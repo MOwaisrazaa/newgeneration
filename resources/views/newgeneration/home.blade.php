@@ -146,36 +146,68 @@
     <div class="container">
       <div class="trust-grid" data-stagger="true">
         
-        <!-- Prop 1: 100% Authentic Products -->
+        <!-- Prop 1: Customer Support -->
         <div class="trust-item reveal-on-scroll">
-          <div class="trust-icon-wrapper">
-            <i class="fas fa-shield-alt"></i>
+          <div class="trust-icon-wrapper" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <defs>
+                <linearGradient id="ngBenefitGradSupport" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#176B4D"/>
+                  <stop offset="100%" stop-color="#6ECB63"/>
+                </linearGradient>
+              </defs>
+              <path d="M10 25V23C10 15.268 16.268 9 24 9C31.732 9 38 15.268 38 23V25" stroke="url(#ngBenefitGradSupport)" stroke-width="2" stroke-linecap="round"/>
+              <rect x="7" y="23" width="6" height="12" rx="3" stroke="url(#ngBenefitGradSupport)" stroke-width="2"/>
+              <rect x="35" y="23" width="6" height="12" rx="3" stroke="url(#ngBenefitGradSupport)" stroke-width="2"/>
+              <path d="M38 35C38 38.866 34.866 42 31 42H25" stroke="url(#ngBenefitGradSupport)" stroke-width="2" stroke-linecap="round"/>
+              <rect x="20" y="39.5" width="6" height="4" rx="2" stroke="url(#ngBenefitGradSupport)" stroke-width="1.8"/>
+            </svg>
           </div>
           <div class="trust-text">
-            <h4>100% Authentic Products</h4>
-            <p>Sourced from official brands only</p>
+            <h4>Customer Support</h4>
           </div>
         </div>
 
-        <!-- Prop 2: Advance Payment -->
+        <!-- Prop 2: Best Prices -->
         <div class="trust-item reveal-on-scroll">
-          <div class="trust-icon-wrapper">
-            <i class="fas fa-credit-card"></i>
+          <div class="trust-icon-wrapper" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <defs>
+                <linearGradient id="ngBenefitGradPrices" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#176B4D"/>
+                  <stop offset="100%" stop-color="#6ECB63"/>
+                </linearGradient>
+              </defs>
+              <path d="M24 7L27.9 10.1L32.8 9.6L34.7 14.2L39.3 16.1L38.8 21L41.9 24.9L38.8 28.8L39.3 33.7L34.7 35.6L32.8 40.2L27.9 39.7L24 42.8L20.1 39.7L15.2 40.2L13.3 35.6L8.7 33.7L9.2 28.8L6.1 24.9L9.2 21L8.7 16.1L13.3 14.2L15.2 9.6L20.1 10.1L24 7Z" stroke="url(#ngBenefitGradPrices)" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="18.5" y1="30.5" x2="29.5" y2="19.5" stroke="url(#ngBenefitGradPrices)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="19" cy="20" r="2.2" stroke="url(#ngBenefitGradPrices)" stroke-width="1.9"/>
+              <circle cx="29" cy="30" r="2.2" stroke="url(#ngBenefitGradPrices)" stroke-width="1.9"/>
+            </svg>
           </div>
           <div class="trust-text">
-            <h4>Advance Payment</h4>
-            <p>Pay securely before order processing</p>
+            <h4>Best Prices</h4>
           </div>
         </div>
 
         <!-- Prop 3: Secure Payment -->
         <div class="trust-item reveal-on-scroll">
-          <div class="trust-icon-wrapper">
-            <i class="fas fa-lock"></i>
+          <div class="trust-icon-wrapper" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <defs>
+                <linearGradient id="ngBenefitGradSecure" x1="6" y1="8" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#176B4D"/>
+                  <stop offset="100%" stop-color="#6ECB63"/>
+                </linearGradient>
+              </defs>
+              <path d="M26 36H10C7.791 36 6 34.209 6 32V15C6 12.791 7.791 11 10 11H34C36.209 11 38 12.791 38 15V21" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="6" y1="18" x2="38" y2="18" stroke="url(#ngBenefitGradSecure)" stroke-width="2"/>
+              <line x1="11" y1="27" x2="18" y2="27" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M34 22L41 25V31C41 35.8 37.9 39.7 34 41C30.1 39.7 27 35.8 27 31V25L34 22Z" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M31.2 31.2L33.2 33.2L37 29.2" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
           <div class="trust-text">
             <h4>Secure Payment</h4>
-            <p>Safe and protected payment methods</p>
           </div>
         </div>
 
@@ -189,71 +221,202 @@
   @if(($smartWatchesProducts ?? collect())->count() > 0 || ($audioProducts ?? collect())->count() > 0 || ($chargingProducts ?? collect())->count() > 0)
   <section class="ng-featured-section">
     <div class="container">
-      <div class="ng-section-header">
-        <span class="ng-section-eyebrow">CURATED FOR YOU</span>
-        <h2 class="ng-section-title">Featured Collections</h2>
-        <div class="ng-section-rule"></div>
-      </div>
-
       <div class="ng-tabs-row" role="tablist" aria-label="Featured product categories">
         <button type="button" class="ng-tab-pill active" role="tab" aria-selected="true" data-tab="tab-watches">Smart Watches</button>
         <button type="button" class="ng-tab-pill" role="tab" aria-selected="false" data-tab="tab-audio">Audio &amp; Earbuds</button>
         <button type="button" class="ng-tab-pill" role="tab" aria-selected="false" data-tab="tab-charging">Charging &amp; Cables</button>
       </div>
 
-      <div class="ng-tab-panel active" id="tab-watches" role="tabpanel">
-        <div class="products-grid" data-stagger="true">
-          @forelse($smartWatchesProducts ?? [] as $prod)
-            @include('newgeneration.components.product-card', ['product' => $prod])
-          @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 30px 20px;">
-              <p>No Smart Watches available right now.</p>
-            </div>
-          @endforelse
-        </div>
-        <div style="text-align: center; margin-top: 28px;">
-          <a href="{{ route('bawany.smartwatches') }}" class="ng-outline-pill-btn">
-            <span>See More Smart Watches</span> <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
+      @php
+        $featuredTabs = [
+          [
+            'id' => 'tab-watches',
+            'active' => true,
+            'items' => $smartWatchesProducts ?? [],
+            'empty' => 'No Smart Watches available right now.',
+            'moreUrl' => route('bawany.smartwatches'),
+          ],
+          [
+            'id' => 'tab-audio',
+            'active' => false,
+            'items' => $audioProducts ?? [],
+            'empty' => 'No Audio & Earbuds available right now.',
+            'moreUrl' => route('bawany.audio'),
+          ],
+          [
+            'id' => 'tab-charging',
+            'active' => false,
+            'items' => $chargingProducts ?? [],
+            'empty' => 'No Charging & Cables available right now.',
+            'moreUrl' => route('bawany.charging'),
+          ],
+        ];
+      @endphp
 
-      <div class="ng-tab-panel" id="tab-audio" role="tabpanel">
-        <div class="products-grid" data-stagger="true">
-          @forelse($audioProducts ?? [] as $prod)
-            @include('newgeneration.components.product-card', ['product' => $prod])
-          @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 30px 20px;">
-              <p>No Audio &amp; Earbuds available right now.</p>
+      @foreach($featuredTabs as $fTab)
+        <div class="ng-tab-panel {{ $fTab['active'] ? 'active' : '' }}" id="{{ $fTab['id'] }}" role="tabpanel">
+          <div class="ng-fc-carousel-wrap">
+            <button type="button" class="ng-fc-carousel-arrow prev" aria-label="Previous products" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="products-grid ng-fc-track" data-stagger="true">
+              @forelse($fTab['items'] as $prod)
+                @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+              @empty
+                <div style="grid-column: 1 / -1; text-align: center; padding: 30px 20px;">
+                  <p>{{ $fTab['empty'] }}</p>
+                </div>
+              @endforelse
             </div>
-          @endforelse
+            <button type="button" class="ng-fc-carousel-arrow next" aria-label="Next products" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="ng-fc-more-wrap">
+            <a href="{{ $fTab['moreUrl'] }}" class="ng-outline-pill-btn ng-fc-more-btn">
+              <span>See More Products</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
         </div>
-        <div style="text-align: center; margin-top: 28px;">
-          <a href="{{ route('bawany.audio') }}" class="ng-outline-pill-btn">
-            <span>See More Audio &amp; Earbuds</span> <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
+      @endforeach
+    </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const updateCarouselArrows = function (panel) {
+        if (!panel) return;
+        const track = panel.querySelector('.ng-fc-track');
+        const prevBtn = panel.querySelector('.ng-fc-carousel-arrow.prev');
+        const nextBtn = panel.querySelector('.ng-fc-carousel-arrow.next');
+        if (!track || !prevBtn || !nextBtn) return;
 
-      <div class="ng-tab-panel" id="tab-charging" role="tabpanel">
-        <div class="products-grid" data-stagger="true">
-          @forelse($chargingProducts ?? [] as $prod)
-            @include('newgeneration.components.product-card', ['product' => $prod])
-          @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 30px 20px;">
-              <p>No Charging &amp; Cables available right now.</p>
-            </div>
-          @endforelse
-        </div>
-        <div style="text-align: center; margin-top: 28px;">
-          <a href="{{ route('bawany.charging') }}" class="ng-outline-pill-btn">
-            <span>See More Charging &amp; Cables</span> <i class="fas fa-arrow-right"></i>
-          </a>
-        </div>
+        const hasOverflow = track.scrollWidth > track.clientWidth + 4;
+        prevBtn.hidden = !hasOverflow;
+        nextBtn.hidden = !hasOverflow;
+        if (hasOverflow) {
+          prevBtn.disabled = track.scrollLeft <= 2;
+          nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        }
+      };
+
+      document.querySelectorAll('.ng-featured-section .ng-tab-panel').forEach(function (panel) {
+        const track = panel.querySelector('.ng-fc-track');
+        const prevBtn = panel.querySelector('.ng-fc-carousel-arrow.prev');
+        const nextBtn = panel.querySelector('.ng-fc-carousel-arrow.next');
+        if (!track || !prevBtn || !nextBtn) return;
+
+        prevBtn.addEventListener('click', function () {
+          const step = Math.max(280, track.clientWidth * 0.75);
+          track.scrollBy({ left: -step, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          const step = Math.max(280, track.clientWidth * 0.75);
+          track.scrollBy({ left: step, behavior: 'smooth' });
+        });
+        track.addEventListener('scroll', function () {
+          updateCarouselArrows(panel);
+        }, { passive: true });
+
+        updateCarouselArrows(panel);
+      });
+
+      document.querySelectorAll('.ng-featured-section .ng-tab-pill').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+          setTimeout(function () {
+            updateCarouselArrows(document.querySelector('.ng-featured-section .ng-tab-panel.active'));
+          }, 50);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        updateCarouselArrows(document.querySelector('.ng-featured-section .ng-tab-panel.active'));
+      });
+    });
+  </script>
+  @endif
+
+  <!-- ==========================================
+       SHOP BY PRICE SECTION
+       ========================================== -->
+  @php
+    $priceThresholds = ['500', '1,000', '1,500', '2,000', '3,000', '5,000'];
+  @endphp
+  <section class="ng-price-section" aria-label="Shop By Price">
+    <div class="container">
+      <div class="ng-price-grid">
+        @foreach($priceThresholds as $idx => $amount)
+          @php $gradId = 'ngPriceGrad' . $idx; @endphp
+          <div class="ng-price-badge" tabindex="0" role="group" aria-label="Shop under PKR {{ $amount }}">
+            <svg viewBox="0 0 180 154" fill="none" xmlns="http://www.w3.org/2000/svg" class="ng-price-badge-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="{{ $gradId }}" x1="25" y1="78" x2="155" y2="144" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" class="ng-pb-stop-top"/>
+                  <stop offset="100%" class="ng-pb-stop-bot"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Rounded arch upper outline -->
+              <path d="M36 74V62C36 32.1766 60.1766 8 90 8C119.823 8 144 32.1766 144 62V74"
+                    fill="#FFFFFF"
+                    stroke="var(--ng-pb-arch)"
+                    stroke-width="2.5"/>
+
+              <!-- Subtle inner arch accent -->
+              <path d="M43 70V62C43 36.0426 64.0426 15 90 15C115.957 15 137 36.0426 137 62V70"
+                    stroke="var(--ng-pb-arch-soft)"
+                    stroke-width="1"
+                    stroke-dasharray="3 3"/>
+
+              <!-- Bold SHOP heading -->
+              <text x="90" y="51"
+                    text-anchor="middle"
+                    font-family="'Space Grotesk', 'Poppins', sans-serif"
+                    font-size="25"
+                    font-weight="800"
+                    letter-spacing="0.5"
+                    fill="var(--ng-pb-shop)">SHOP</text>
+
+              <!-- Lower rounded price box -->
+              <rect x="24" y="76" width="132" height="68" rx="13" fill="url(#{{ $gradId }})"/>
+              <rect x="28" y="80" width="124" height="60" rx="10"
+                    stroke="rgba(255,255,255,0.55)"
+                    stroke-width="1"
+                    stroke-dasharray="3 2.5"/>
+
+              <!-- Ribbon tails behind ribbon -->
+              <polygon points="10,60 28,60 28,84 10,84 18,72" fill="var(--ng-pb-ribbon-tail)"/>
+              <polygon points="170,60 152,60 152,84 170,84 162,72" fill="var(--ng-pb-ribbon-tail)"/>
+
+              <!-- Horizontal UNDER ribbon -->
+              <rect x="18" y="57" width="144" height="24" rx="4" fill="var(--ng-pb-ribbon)"/>
+              <line x1="32" y1="69" x2="54" y2="69" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="126" y1="69" x2="148" y2="69" stroke="rgba(255,255,255,0.6)" stroke-width="1.2" stroke-linecap="round"/>
+              <text x="90" y="73.5"
+                    text-anchor="middle"
+                    font-family="'Space Grotesk', 'Poppins', sans-serif"
+                    font-size="13.5"
+                    font-weight="700"
+                    letter-spacing="1.6"
+                    fill="#FFFFFF">UNDER</text>
+
+              <!-- PKR currency label + Prominent numerical amount -->
+              <text x="90" y="123" text-anchor="middle" fill="#FFFFFF" font-family="'Space Grotesk', 'Poppins', sans-serif">
+                <tspan font-size="13" font-weight="600" opacity="0.95">PKR </tspan>
+                <tspan font-size="25" font-weight="800">{{ $amount }}</tspan>
+              </text>
+            </svg>
+          </div>
+        @endforeach
       </div>
     </div>
   </section>
-  @endif
 
   <!-- ==========================================
        NEW ARRIVALS / ALL PRODUCTS SECTION

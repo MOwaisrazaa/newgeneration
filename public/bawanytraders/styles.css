@@ -12148,3 +12148,643 @@ header,
     gap: 12px !important;
   }
 }
+
+/* ==========================================
+   PHASE 11 — SERVICE BENEFITS & FEATURED COLLECTIONS REFINEMENT
+   ========================================== */
+
+.trust-bar {
+  background: #FFFFFF !important;
+  padding: 16px 0 0 0 !important;
+  border: none !important;
+}
+
+.trust-bar .container,
+.ng-featured-section .container {
+  width: min(1322px, calc(100% - 40px)) !important;
+  max-width: 1322px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.trust-bar .trust-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 16px !important;
+}
+
+.trust-bar .trust-item {
+  height: 92px !important;
+  min-height: 92px !important;
+  border-radius: 12px !important;
+  background: #E8F5F0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  padding: 14px 20px !important;
+}
+
+.trust-bar .trust-icon-wrapper {
+  width: 48px !important;
+  height: 48px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+}
+
+.trust-bar .trust-text {
+  display: flex;
+  align-items: center;
+}
+
+.trust-bar .trust-text h4 {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em;
+}
+
+/* Featured Collections Cleanup & Tabs */
+.ng-featured-section {
+  padding: 60px 0 44px 0 !important;
+  background: #FFFFFF !important;
+}
+
+.ng-featured-section .ng-tabs-row {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 15px !important;
+  margin-bottom: 27px !important;
+  flex-wrap: wrap !important;
+}
+
+.ng-featured-section .ng-tab-pill {
+  min-height: 48px !important;
+  padding: 10px 22px !important;
+  border-radius: 9999px !important;
+  border: 1px solid #009B7E !important;
+  background: #FFFFFF !important;
+  color: #171717 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: normal !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ng-featured-section .ng-tab-pill:hover {
+  background: #EDF7F2 !important;
+}
+
+.ng-featured-section .ng-tab-pill.active {
+  background: #009B7E !important;
+  border-color: #009B7E !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+/* Featured Product Grid Alignment */
+.ng-featured-section .products-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+@media (max-width: 1024px) {
+  .ng-featured-section .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .trust-bar .container,
+  .ng-featured-section .container {
+    width: calc(100% - 24px) !important;
+  }
+  .trust-bar .trust-item {
+    height: auto !important;
+    min-height: 78px !important;
+    gap: 12px !important;
+    padding: 12px 14px !important;
+  }
+  .trust-bar .trust-icon-wrapper,
+  .trust-bar .trust-icon-wrapper svg {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .trust-bar .trust-text h4 {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .trust-bar .container,
+  .ng-featured-section .container {
+    width: calc(100% - 20px) !important;
+  }
+  .trust-bar .trust-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+  .trust-bar .trust-item {
+    flex-direction: column !important;
+    text-align: center !important;
+    min-height: 82px !important;
+    padding: 12px 6px !important;
+    gap: 6px !important;
+  }
+  .trust-bar .trust-icon-wrapper,
+  .trust-bar .trust-icon-wrapper svg {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .trust-bar .trust-text h4 {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  .ng-featured-section {
+    padding: 36px 0 32px 0 !important;
+  }
+  .ng-featured-section .ng-tabs-row {
+    gap: 10px !important;
+    margin-bottom: 20px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .ng-featured-section .ng-tabs-row::-webkit-scrollbar {
+    display: none;
+  }
+  .ng-featured-section .ng-tab-pill {
+    flex-shrink: 0 !important;
+    min-height: 42px !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+  }
+  .ng-featured-section .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* ==========================================
+   PHASE 12 — FEATURED PRODUCT CARDS UI REDESIGN
+   ========================================== */
+
+.ng-featured-section .container {
+  width: min(1152px, calc(100% - 40px)) !important;
+  max-width: 1152px !important;
+}
+
+.ng-fc-carousel-wrap {
+  position: relative;
+}
+
+.ng-featured-section .ng-fc-track {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: calc((100% - 30px) / 4) !important;
+  grid-template-columns: none !important;
+  gap: 10px !important;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.ng-featured-section .ng-fc-track::-webkit-scrollbar {
+  display: none;
+}
+
+.ng-fc-card {
+  background: #EAF4F0 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 14px rgba(16, 61, 44, 0.06) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  height: auto !important;
+}
+
+.ng-fc-img-wrap {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  border-radius: 12px 12px 0 0 !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ng-fc-img-wrap > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ng-fc-img-wrap img.product-img-main {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.ng-fc-card .ng-fc-info {
+  padding: 9px 10px 10px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  background: #EAF4F0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.ng-fc-card .ng-fc-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  color: #111111 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.ng-fc-title a {
+  color: #111111 !important;
+  text-decoration: none !important;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-fc-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(23, 107, 77, 0.14);
+  margin: 7px 0;
+}
+
+.ng-fc-price {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  flex-wrap: nowrap;
+}
+
+.ng-fc-price-old {
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  color: #6B7280 !important;
+  text-decoration: line-through !important;
+}
+
+.ng-fc-price-current {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #111111 !important;
+}
+
+.ng-fc-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.ng-fc-icon-btn {
+  position: static !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(0, 155, 126, 0.22) !important;
+  box-shadow: 0 1px 4px rgba(16, 61, 44, 0.06) !important;
+  color: #009B7E !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 14px !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ng-fc-icon-btn:hover,
+.ng-fc-wishlist-btn.active {
+  background: #E2F3EC !important;
+  border-color: #009B7E !important;
+  color: #009B7E !important;
+}
+
+.ng-fc-cart-form {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.ng-fc-cart-btn {
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  border-radius: 9999px !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(0, 155, 126, 0.22) !important;
+  box-shadow: 0 1px 4px rgba(16, 61, 44, 0.06) !important;
+  color: #111111 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 0 10px !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.ng-fc-cart-btn:hover {
+  background: #E2F3EC !important;
+  border-color: #009B7E !important;
+  color: #103D2C !important;
+}
+
+.ng-fc-cart-btn svg {
+  color: #111111;
+  flex-shrink: 0;
+}
+
+/* Carousel Arrows */
+.ng-fc-carousel-arrow {
+  position: absolute;
+  top: 36%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 155, 126, 0.18);
+  color: #009B7E;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.ng-fc-carousel-arrow[hidden] {
+  display: none !important;
+}
+
+.ng-fc-carousel-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ng-fc-carousel-arrow.prev {
+  left: 8px;
+}
+
+.ng-fc-carousel-arrow.next {
+  right: 8px;
+}
+
+/* See More Products Button */
+.ng-fc-more-wrap {
+  text-align: center;
+  margin-top: 26px;
+}
+
+.ng-fc-more-btn {
+  width: 218px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 18px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #009B7E !important;
+  border-radius: 9999px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #111111 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.ng-fc-more-btn:hover {
+  background: #EDF7F2 !important;
+  color: #103D2C !important;
+}
+
+@media (max-width: 1024px) {
+  .ng-featured-section .ng-fc-track {
+    grid-auto-columns: calc((100% - 20px) / 3) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ng-featured-section .container {
+    width: calc(100% - 20px) !important;
+  }
+  .ng-featured-section .ng-fc-track {
+    grid-auto-columns: calc((100% - 10px) / 2) !important;
+    gap: 10px !important;
+  }
+  .ng-fc-info {
+    padding: 8px !important;
+    min-height: 98px;
+  }
+  .ng-fc-title {
+    font-size: 12.5px !important;
+  }
+  .ng-fc-price-old {
+    font-size: 10.5px !important;
+  }
+  .ng-fc-price-current {
+    font-size: 13px !important;
+  }
+  .ng-fc-actions {
+    gap: 4px;
+    margin-top: 7px;
+  }
+  .ng-fc-icon-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 12px !important;
+  }
+  .ng-fc-icon-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .ng-fc-cart-btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    font-size: 11px !important;
+    padding: 0 6px !important;
+    gap: 4px !important;
+  }
+  .ng-fc-cart-btn svg {
+    display: inline-block !important;
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* ==========================================
+   PHASE 13 — SHOP BY PRICE SECTION
+   ========================================== */
+
+.ng-price-section {
+  background: #FFFFFF;
+  padding: 0 0 40px 0;
+}
+
+.ng-price-section .container {
+  width: min(1180px, calc(100% - 40px)) !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.ng-price-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ng-price-badge {
+  --ng-pb-arch: #62BEA1;
+  --ng-pb-arch-soft: rgba(23, 107, 77, 0.2);
+  --ng-pb-shop: #176B4D;
+  --ng-pb-ribbon: #29A385;
+  --ng-pb-ribbon-tail: #1A7F66;
+  --ng-pb-top-color: #9EE2CB;
+  --ng-pb-bot-color: #49BC9D;
+  width: 172px;
+  flex: 0 1 172px;
+  cursor: pointer;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition: transform 220ms ease, filter 220ms ease;
+  outline: none;
+}
+
+.ng-price-badge-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ng-pb-stop-top {
+  stop-color: var(--ng-pb-top-color);
+  transition: stop-color 220ms ease;
+}
+
+.ng-pb-stop-bot {
+  stop-color: var(--ng-pb-bot-color);
+  transition: stop-color 220ms ease;
+}
+
+.ng-price-badge:hover,
+.ng-price-badge:focus-visible {
+  --ng-pb-arch: #009B7E;
+  --ng-pb-arch-soft: rgba(0, 155, 126, 0.35);
+  --ng-pb-shop: #103D2C;
+  --ng-pb-ribbon: #008F72;
+  --ng-pb-ribbon-tail: #0E6954;
+  --ng-pb-top-color: #62D4B2;
+  --ng-pb-bot-color: #009B7E;
+  transform: translateY(-4px) scale(1.09);
+  filter: drop-shadow(0 12px 20px rgba(0, 155, 126, 0.32));
+}
+
+.ng-price-badge:focus-visible {
+  outline: 2px solid #009B7E;
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+@media (max-width: 1120px) {
+  .ng-price-badge {
+    width: 146px;
+    flex: 0 1 146px;
+  }
+}
+
+@media (max-width: 992px) {
+  .ng-price-grid {
+    gap: 10px;
+  }
+  .ng-price-badge {
+    width: 116px;
+    flex: 0 1 116px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ng-price-section {
+    padding: 0 0 28px 0;
+  }
+  .ng-price-section .container {
+    width: calc(100% - 20px) !important;
+  }
+  .ng-price-grid {
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 8px 4px 12px 4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ng-price-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .ng-price-badge {
+    flex: 0 0 132px;
+    width: 132px;
+    scroll-snap-align: start;
+  }
+}

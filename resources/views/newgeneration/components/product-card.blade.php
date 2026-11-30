@@ -1,4 +1,4 @@
-@props(['product'])
+@props(['product', 'variant' => 'default'])
 
 @php
     // Safe extraction of fields whether product is passed as array or Eloquent model
@@ -45,6 +45,76 @@
     $ratingVal = (int) round($averageRating > 0 ? $averageRating : 5);
 @endphp
 
+@if($variant === 'featured')
+<div class="product-card ng-fc-card reveal-on-scroll" id="prod-{{ $slug }}">
+    <div class="product-img-wrapper skeleton-active ng-fc-img-wrap" data-image-skeleton>
+        <div class="product-img-bg" style="background-image: url('{{ $image }}');"></div>
+        <a href="{{ $detailUrl }}" aria-label="{{ $name }}">
+            <img src="{{ $image }}" alt="{{ $name }}" class="product-img-main skeleton-img" loading="lazy">
+        </a>
+        <div class="skeleton-fallback">
+            <svg class="skeleton-fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span class="skeleton-fallback-text">Image unavailable</span>
+        </div>
+    </div>
+
+    <div class="product-info ng-fc-info">
+        <h3 class="product-title ng-fc-title" title="{{ $name }}">
+            <a href="{{ $detailUrl }}" aria-label="{{ $name }}">{{ $name }}</a>
+        </h3>
+
+        <div class="ng-fc-divider" aria-hidden="true"></div>
+
+        <div class="product-price ng-fc-price">
+            @if($isOnSale)
+                <span class="price-old ng-fc-price-old">Rs. {{ number_format($regularPrice) }}</span>
+                <span class="price-current ng-fc-price-current">Rs. {{ number_format($salePrice) }}</span>
+            @else
+                <span class="price-current ng-fc-price-current">Rs. {{ number_format($regularPrice) }}</span>
+            @endif
+        </div>
+
+        <div class="ng-fc-actions">
+            <a href="{{ $detailUrl }}"
+               class="ng-fc-icon-btn ng-fc-quickview-btn"
+               title="Quick View"
+               aria-label="Quick View {{ $name }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </a>
+
+            <button type="button"
+                    class="wishlist-btn-corner ng-fc-icon-btn ng-fc-wishlist-btn {{ $isWishlisted ? 'active' : '' }}"
+                    data-wishlist-slug="{{ $slug }}"
+                    data-product-slug="{{ $slug }}"
+                    data-name="{{ $name }}"
+                    title="Wishlist"
+                    aria-label="Toggle wishlist for {{ $name }}"
+                    onclick="toggleWishlist('{{ $slug }}', this)">
+                <i class="{{ $isWishlisted ? 'fas' : 'far' }} fa-heart"></i>
+            </button>
+
+            <form action="{{ $addCartUrl }}" method="POST" class="ng-fc-cart-form">
+                @csrf
+                <button type="submit" class="add-to-cart-btn ng-fc-cart-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Add to cart</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+@else
 <div class="product-card reveal-on-scroll" id="prod-{{ $slug }}">
     @if($isOnSale)
         <span class="product-badge">-{{ $discountPct }}%</span>
@@ -108,3 +178,4 @@
         </form>
     </div>
 </div>
+@endif
