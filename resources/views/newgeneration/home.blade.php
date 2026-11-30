@@ -422,16 +422,16 @@
        NEW ARRIVALS / ALL PRODUCTS SECTION
        ========================================== -->
   <section class="ng-new-arrivals-section">
-    <div class="container">
-      <div class="ng-section-header">
-        <span class="ng-section-eyebrow">OUR COLLECTION</span>
-        <h2 class="ng-section-title">New Arrivals</h2>
-        <div class="ng-section-rule"></div>
+    <div class="container ng-na-panel">
+      <div class="ng-na-heading-row">
+        <span class="ng-na-line" aria-hidden="true"></span>
+        <h2 class="ng-na-title">New Arrivals</h2>
+        <span class="ng-na-line" aria-hidden="true"></span>
       </div>
 
-      <div class="products-grid" data-stagger="true">
-        @forelse($products as $prod)
-          @include('newgeneration.components.product-card', ['product' => $prod])
+      <div class="products-grid ng-na-grid" data-stagger="true">
+        @forelse(collect($products)->take(8) as $prod)
+          @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
         @empty
           <div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px;">
             <p>No products available currently.</p>
@@ -439,13 +439,104 @@
         @endforelse
       </div>
 
-      <!-- Centered View All Products Button -->
-      <div class="home-view-all-container" style="text-align: center; margin-top: 34px;">
-        <a href="{{ route('bawany.collection') }}" class="ng-solid-pill-btn">
-          <span>View All Products</span> <i class="fas fa-arrow-right"></i>
+      <!-- Centered View All Button -->
+      <div class="home-view-all-container ng-na-view-all-wrap">
+        <a href="{{ route('bawany.collection') }}" class="ng-na-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
         </a>
       </div>
     </div>
   </section>
+
+  <!-- ==========================================
+       HOT SELLING PRODUCTS SECTION
+       ========================================== -->
+  @php
+    $hotSection = collect($homepageSections ?? [])->first(function ($sec) {
+      $slug = strtolower((string) ($sec['slug'] ?? ''));
+      $title = strtolower((string) ($sec['title'] ?? ''));
+      return str_contains($slug, 'hot') || str_contains($slug, 'best') || str_contains($slug, 'trend') || str_contains($slug, 'popular')
+        || str_contains($title, 'hot') || str_contains($title, 'best') || str_contains($title, 'trend') || str_contains($title, 'popular');
+    });
+    $hotSellingItems = collect($hotSellingProducts ?? $bestSellingProducts ?? ($hotSection['products'] ?? []));
+  @endphp
+  <section class="ng-hot-section" aria-label="Hot Selling Products">
+    <div class="container ng-hs-panel">
+      <div class="ng-hs-heading-row">
+        <span class="ng-hs-line" aria-hidden="true"></span>
+        <h2 class="ng-hs-title">Hot Selling Products</h2>
+        <span class="ng-hs-line" aria-hidden="true"></span>
+      </div>
+
+      <div class="ng-fc-carousel-wrap ng-hs-carousel-wrap">
+        <button type="button" class="ng-fc-carousel-arrow prev" aria-label="Previous hot selling products" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        @if($hotSellingItems->count() > 0)
+          <div class="products-grid ng-fc-track ng-hs-track" data-stagger="true">
+            @foreach($hotSellingItems as $prod)
+              @include('newgeneration.components.product-card', ['product' => $prod, 'variant' => 'featured'])
+            @endforeach
+          </div>
+        @else
+          <div class="ng-hs-empty-state">
+            <p>Hot selling products will appear here once a dedicated best-selling collection is configured.</p>
+          </div>
+        @endif
+
+        <button type="button" class="ng-fc-carousel-arrow next" aria-label="Next hot selling products" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ng-hs-view-all-wrap">
+        <a href="{{ route('bawany.collection') }}" class="ng-na-view-all-btn ng-hs-view-all-btn">
+          <span>View All</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const hsWrap = document.querySelector('.ng-hs-carousel-wrap');
+      if (!hsWrap) return;
+      const track = hsWrap.querySelector('.ng-hs-track');
+      const prevBtn = hsWrap.querySelector('.ng-fc-carousel-arrow.prev');
+      const nextBtn = hsWrap.querySelector('.ng-fc-carousel-arrow.next');
+      if (!track || !prevBtn || !nextBtn) return;
+
+      const updateHsArrows = function () {
+        const hasOverflow = track.scrollWidth > track.clientWidth + 4;
+        prevBtn.hidden = !hasOverflow;
+        nextBtn.hidden = !hasOverflow;
+        if (hasOverflow) {
+          prevBtn.disabled = track.scrollLeft <= 2;
+          nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        }
+      };
+
+      prevBtn.addEventListener('click', function () {
+        track.scrollBy({ left: -Math.max(280, track.clientWidth * 0.75), behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', function () {
+        track.scrollBy({ left: Math.max(280, track.clientWidth * 0.75), behavior: 'smooth' });
+      });
+      track.addEventListener('scroll', updateHsArrows, { passive: true });
+      window.addEventListener('resize', updateHsArrows);
+      updateHsArrows();
+    });
+  </script>
 
 @endsection
