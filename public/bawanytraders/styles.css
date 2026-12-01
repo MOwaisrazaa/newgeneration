@@ -14391,3 +14391,211 @@ footer.ng-footer .ng-footer-attr-link {
     gap: 6px !important;
   }
 }
+
+/* ==========================================
+   PHASE 19 — NAVBAR RESPONSIVENESS FIX & PROFILE HOVER DROPDOWN
+   ========================================== */
+
+/* Task A: Prevent Cart Icon Clipping / Overflow at 1024px–1366px (incl. 125% Windows zoom) */
+.main-nav .container {
+  gap: 12px !important;
+}
+
+.ng-inline-nav-links {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.nav-actions {
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 1260px) and (min-width: 1151px) {
+  .ng-inline-nav-links {
+    gap: 4px !important;
+  }
+  .ng-inline-nav-links > a,
+  .ng-inline-nav-links > .ng-nav-pending-link,
+  .ng-nav-dropdown-trigger {
+    font-size: 13.5px !important;
+    padding: 6px 10px !important;
+  }
+  .nav-actions {
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 1150px) and (min-width: 993px) {
+  .main-nav {
+    padding: 0 16px !important;
+  }
+  header.header-fixed .main-nav {
+    padding: 0 16px !important;
+  }
+  .main-nav .container {
+    gap: 8px !important;
+  }
+  .ng-nav-left {
+    gap: 10px !important;
+  }
+  .main-nav .logo-img {
+    height: 30px !important;
+  }
+  .main-nav .logo-title {
+    font-size: 1rem !important;
+  }
+  .ng-inline-nav-links {
+    gap: 2px !important;
+  }
+  .ng-inline-nav-links > a,
+  .ng-inline-nav-links > .ng-nav-pending-link,
+  .ng-nav-dropdown-trigger {
+    font-size: 12px !important;
+    padding: 5px 7px !important;
+  }
+  .nav-actions {
+    gap: 10px !important;
+  }
+}
+
+/* Task B: Guest Profile Hover Dropdown */
+.ng-guest-account-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-actions .ng-guest-account-wrap:hover {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.ng-guest-account-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -14px;
+  width: 330px;
+  background: #FFFFFF !important;
+  border-radius: 18px;
+  border: 1px solid rgba(23, 107, 77, 0.14);
+  box-shadow: 0 18px 42px rgba(16, 61, 44, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1060;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+/* Invisible hover bridge between profile icon and dropdown */
+.ng-guest-account-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+.ng-guest-account-wrap.is-open .ng-guest-account-dropdown {
+  opacity: 1 !important;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.ng-ga-header {
+  min-height: 81px;
+  padding: 16px 14px;
+  border-radius: 17px 17px 0 0;
+  background: linear-gradient(135deg, #103D2C 0%, #286747 58%, #3F8B64 100%) !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #FFFFFF;
+}
+
+.ng-ga-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.ng-ga-header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.ng-ga-welcome {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: #FFFFFF !important;
+  margin-bottom: 2px;
+}
+
+.ng-ga-sub {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  color: #E1EFE8 !important;
+  white-space: nowrap;
+}
+
+.ng-ga-body {
+  padding: 16px;
+  background: #FFFFFF !important;
+  border-radius: 0 0 17px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ng-ga-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 50px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ng-ga-btn-login {
+  background: #009B80 !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border: 1px solid #009B80 !important;
+  box-shadow: 0 4px 12px rgba(0, 155, 128, 0.2);
+}
+
+.ng-ga-btn-login:hover {
+  background: #007F69 !important;
+  border-color: #007F69 !important;
+}
+
+.ng-ga-btn-signup {
+  background: #FFFFFF !important;
+  color: #009B80 !important;
+  font-weight: 500 !important;
+  border: 1px solid #009B80 !important;
+}
+
+.ng-ga-btn-signup:hover {
+  background: #E8F5F0 !important;
+}
+
+@media (max-width: 992px) {
+  .ng-guest-account-dropdown {
+    display: none !important;
+  }
+}

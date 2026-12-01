@@ -190,12 +190,39 @@
             </div>
           </div>
         @else
-          <a href="{{ route('sign-in') }}" class="nav-action-item" id="accountAction" aria-label="Account" title="Account">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </a>
+          <div class="nav-action-item ng-guest-account-wrap" id="ngGuestAccountWrap">
+            <a href="{{ route('sign-in') }}"
+               class="nav-action-item ng-guest-account-trigger"
+               id="accountAction"
+               aria-label="Account"
+               aria-haspopup="true"
+               aria-expanded="false"
+               aria-controls="ngGuestAccountDropdown"
+               title="Account">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+            <div class="ng-guest-account-dropdown" id="ngGuestAccountDropdown" role="region" aria-label="Account options">
+              <div class="ng-ga-header">
+                <div class="ng-ga-avatar" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="ng-ga-header-text">
+                  <div class="ng-ga-welcome">Welcome</div>
+                  <div class="ng-ga-sub">Sign in for faster checkout and order tracking</div>
+                </div>
+              </div>
+              <div class="ng-ga-body">
+                <a href="{{ route('sign-in') }}" class="ng-ga-btn ng-ga-btn-login">Login</a>
+                <a href="{{ route('sign-up') }}" class="ng-ga-btn ng-ga-btn-signup">Sign Up</a>
+              </div>
+            </div>
+          </div>
         @endauth
         <a href="{{ route('shopping-cart') }}" class="nav-action-item" id="cartAction" aria-label="Shopping Cart" title="Shopping Cart">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -894,5 +921,101 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     observer.observe(badgeEl, { childList: true, characterData: true, subtree: true });
   });
+
+  // Phase 19: Guest Profile Hover & Keyboard Dropdown
+  const guestWrap = document.getElementById('ngGuestAccountWrap');
+  const guestTrigger = document.getElementById('accountAction');
+  const guestDropdown = document.getElementById('ngGuestAccountDropdown');
+
+  if (guestWrap && guestTrigger && guestDropdown) {
+    let guestCloseTimer = null;
+    let guestHoverAt = 0;
+
+    const openGuestDropdown = (fromHover = false) => {
+      if (guestCloseTimer) {
+        clearTimeout(guestCloseTimer);
+        guestCloseTimer = null;
+      }
+      if (fromHover && !guestWrap.classList.contains('is-open')) {
+        guestHoverAt = Date.now();
+      }
+      guestWrap.classList.add('is-open');
+      guestTrigger.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeGuestDropdown = (restoreFocus = false) => {
+      if (guestCloseTimer) {
+        clearTimeout(guestCloseTimer);
+        guestCloseTimer = null;
+      }
+      guestHoverAt = 0;
+      guestWrap.classList.remove('is-open');
+      guestTrigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) {
+        guestTrigger.focus();
+      }
+    };
+
+    guestWrap.addEventListener('mouseenter', function () {
+      if (window.innerWidth > 992) {
+        openGuestDropdown(true);
+      }
+    });
+
+    guestWrap.addEventListener('mouseleave', function () {
+      if (window.innerWidth > 992) {
+        guestCloseTimer = setTimeout(function () {
+          closeGuestDropdown();
+        }, 150);
+      }
+    });
+
+    guestDropdown.addEventListener('mouseenter', function () {
+      if (guestCloseTimer) {
+        clearTimeout(guestCloseTimer);
+        guestCloseTimer = null;
+      }
+    });
+
+    guestTrigger.addEventListener('click', function (e) {
+      if (window.innerWidth > 992) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (guestWrap.classList.contains('is-open')) {
+          if (guestHoverAt && (Date.now() - guestHoverAt) < 400) {
+            guestHoverAt = 0;
+            return;
+          }
+          closeGuestDropdown();
+        } else {
+          openGuestDropdown(false);
+        }
+      }
+    });
+
+    guestWrap.addEventListener('focusin', function () {
+      if (window.innerWidth > 992) {
+        openGuestDropdown(false);
+      }
+    });
+
+    guestWrap.addEventListener('focusout', function (e) {
+      if (window.innerWidth > 992 && !guestWrap.contains(e.relatedTarget)) {
+        closeGuestDropdown();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!guestWrap.contains(e.target)) {
+        closeGuestDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && guestWrap.classList.contains('is-open')) {
+        closeGuestDropdown(true);
+      }
+    });
+  }
 });
 </script>
