@@ -1,41 +1,41 @@
 <!-- ==========================================
      HEADER SECTION (NEW GENERATION)
      ========================================== -->
-<header>
-  <!-- Top Bar Ticker (Scrolling Announcement Strip) -->
-  @if(store_setting('show_top_info_bar', '1') == '1')
-    @php
-      $topEmail = store_setting('store_email', 'info@bawanytraders.pk');
-      $supportPhone = store_setting('header_support_phone', store_setting('primary_phone', '0314-0270274'));
-      $phoneDigits = preg_replace('/[^0-9+]/', '', $supportPhone);
-      $announcementText = 'Join Our Community Group Today Send Your Name, City & Area to';
-      $showSocial = store_setting('show_header_social_icons', '1') == '1';
-      $facebookUrl = store_setting('facebook_url');
-      $instagramUrl = store_setting('instagram_url');
-      $tiktokUrl = store_setting('tiktok_url');
-    @endphp
-    <div class="top-bar-ticker ng-announcement-bar">
-      <div class="ng-marquee-viewport" aria-label="Store announcement">
-        <div class="ng-marquee-track">
-          @for($m = 0; $m < 6; $m++)
-            <span class="ng-marquee-item">
-              {{ $announcementText }} <strong class="ng-marquee-highlight">{{ $supportPhone }}</strong>
-            </span>
-            <span class="ng-marquee-sep" aria-hidden="true">|</span>
-          @endfor
-        </div>
-      </div>
-      {{-- Preserved email/social metadata (visually hidden in Phase 5 announcement strip) --}}
-      <div class="ng-sr-hidden-meta" hidden>
-        @if(!empty($topEmail))<a href="mailto:{{ $topEmail }}">{{ $topEmail }}</a>@endif
-        @if($showSocial)
-          @if(!empty($facebookUrl) && $facebookUrl !== '#')<a href="{{ $facebookUrl }}">Facebook</a>@endif
-          @if(!empty($instagramUrl) && $instagramUrl !== '#')<a href="{{ $instagramUrl }}">Instagram</a>@endif
-          @if(!empty($tiktokUrl) && $tiktokUrl !== '#')<a href="{{ $tiktokUrl }}">TikTok</a>@endif
-        @endif
+@if(store_setting('show_top_info_bar', '1') == '1')
+  @php
+    $topEmail = store_setting('store_email', 'info@bawanytraders.pk');
+    $supportPhone = store_setting('header_support_phone', store_setting('primary_phone', '0314-0270274'));
+    $phoneDigits = preg_replace('/[^0-9+]/', '', $supportPhone);
+    $announcementText = 'Join Our Community Group Today Send Your Name, City & Area to';
+    $showSocial = store_setting('show_header_social_icons', '1') == '1';
+    $facebookUrl = store_setting('facebook_url');
+    $instagramUrl = store_setting('instagram_url');
+    $tiktokUrl = store_setting('tiktok_url');
+  @endphp
+  <div class="top-bar-ticker ng-announcement-bar">
+    <div class="ng-marquee-viewport" aria-label="Store announcement">
+      <div class="ng-marquee-track">
+        @for($m = 0; $m < 6; $m++)
+          <span class="ng-marquee-item">
+            {{ $announcementText }} <strong class="ng-marquee-highlight">{{ $supportPhone }}</strong>
+          </span>
+          <span class="ng-marquee-sep" aria-hidden="true">|</span>
+        @endfor
       </div>
     </div>
-  @endif
+    {{-- Preserved email/social metadata (visually hidden in Phase 5 announcement strip) --}}
+    <div class="ng-sr-hidden-meta" hidden>
+      @if(!empty($topEmail))<a href="mailto:{{ $topEmail }}">{{ $topEmail }}</a>@endif
+      @if($showSocial)
+        @if(!empty($facebookUrl) && $facebookUrl !== '#')<a href="{{ $facebookUrl }}">Facebook</a>@endif
+        @if(!empty($instagramUrl) && $instagramUrl !== '#')<a href="{{ $instagramUrl }}">Instagram</a>@endif
+        @if(!empty($tiktokUrl) && $tiktokUrl !== '#')<a href="{{ $tiktokUrl }}">TikTok</a>@endif
+      @endif
+    </div>
+  </div>
+@endif
+
+<header>
 
   <!-- Main Navigation Bar (Compact Single-Row) -->
   <div class="main-nav">

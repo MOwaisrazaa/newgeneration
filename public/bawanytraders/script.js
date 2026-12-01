@@ -598,75 +598,140 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   `;
   // ==========================================
-  // 10. Upgraded Category Slider Logic
+  // 10. Shop By Categories — Discrete 1-by-1 Right-to-Left Step Autoplay (1.5s pause, 400ms slide)
   // ==========================================
   const catSlider = document.getElementById('categorySlider');
   const catPrevBtn = document.getElementById('catPrevBtn');
   const catNextBtn = document.getElementById('catNextBtn');
   const catTrack = document.querySelector('.category-track');
+  const catGroup = document.getElementById('categoryGroup') || document.querySelector('.category-group');
 
-  if (catSlider && catTrack) {
-    let isHovered = false;
-    let scrollSpeed = 0.8; // Scroll speed in pixels per frame
-    let autoScrollActive = true;
-    let autoScrollTimeout = null;
+  if (catSlider && catTrack && catGroup) {
+    const AUTOPLAY_DELAY = 1500;
+    const ANIM_DURATION = 400;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // requestAnimationFrame scroll loop
-    const scrollStep = () => {
-      if (autoScrollActive && !isHovered && catSlider.scrollWidth > catSlider.clientWidth) {
-        catSlider.scrollLeft += scrollSpeed;
-        
-        // Loop back seamlessly when scrolling past the first group
-        const halfWidth = catTrack.scrollWidth / 2;
-        if (catSlider.scrollLeft >= halfWidth) {
-          catSlider.scrollLeft = 0;
-        }
+    let isPaused = false;
+    let isAnimating = false;
+    let stepTimer = null;
+    let resumeTimer = null;
+
+    const getStepWidth = () => {
+      const cards = catGroup.querySelectorAll('.category-card');
+      if (cards.length >= 2) {
+        return Math.round(cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left);
       }
-      requestAnimationFrame(scrollStep);
+      return cards[0] ? Math.round(cards[0].getBoundingClientRect().width) : 216;
     };
 
-    // Initialize auto-scrolling loop
-    requestAnimationFrame(scrollStep);
+    const canAdvance = () => catGroup.querySelectorAll('.category-card').length > 1;
 
-    // Pause auto-scrolling on hover or mobile touches
-    catSlider.addEventListener('mouseenter', () => { isHovered = true; });
-    catSlider.addEventListener('mouseleave', () => { isHovered = false; });
-    catSlider.addEventListener('touchstart', () => { isHovered = true; }, { passive: true });
-    catSlider.addEventListener('touchend', () => { isHovered = false; }, { passive: true });
+    const advanceOneNext = () => {
+      if (isAnimating || !canAdvance()) return;
+      const step = getStepWidth();
+      if (step <= 0) return;
 
-    // Helper to temporarily pause auto-scroll after manual navigation clicks
-    const pauseAutoScrollTemporarily = () => {
-      autoScrollActive = false;
-      if (autoScrollTimeout) clearTimeout(autoScrollTimeout);
-      autoScrollTimeout = setTimeout(() => {
-        autoScrollActive = true;
-      }, 3000); // Resume auto-scrolling after 3 seconds of inactivity
+      isAnimating = true;
+      catGroup.style.transition = `transform ${ANIM_DURATION}ms ease-in-out`;
+      catGroup.style.transform = `translateX(-${step}px)`;
+
+      setTimeout(() => {
+        const firstCard = catGroup.querySelector('.category-card');
+        catGroup.style.transition = 'none';
+        if (firstCard) {
+          catGroup.appendChild(firstCard);
+        }
+        catGroup.style.transform = 'translateX(0)';
+        void catGroup.offsetWidth;
+        isAnimating = false;
+      }, ANIM_DURATION + 20);
     };
 
-    // Prev Navigation Arrow Click
+    const advanceOnePrev = () => {
+      if (isAnimating || !canAdvance()) return;
+      const step = getStepWidth();
+      if (step <= 0) return;
+
+      const cards = catGroup.querySelectorAll('.category-card');
+      const lastCard = cards[cards.length - 1];
+      if (!lastCard) return;
+
+      isAnimating = true;
+      catGroup.style.transition = 'none';
+      catGroup.insertBefore(lastCard, cards[0]);
+      catGroup.style.transform = `translateX(-${step}px)`;
+      void catGroup.offsetWidth;
+
+      catGroup.style.transition = `transform ${ANIM_DURATION}ms ease-in-out`;
+      catGroup.style.transform = 'translateX(0)';
+
+      setTimeout(() => {
+        catGroup.style.transition = 'none';
+        isAnimating = false;
+      }, ANIM_DURATION + 20);
+    };
+
+    const scheduleNextStep = () => {
+      if (stepTimer) clearTimeout(stepTimer);
+      if (prefersReducedMotion || isPaused || !canAdvance()) return;
+      stepTimer = setTimeout(() => {
+        if (!isPaused) {
+          advanceOneNext();
+        }
+        scheduleNextStep();
+      }, AUTOPLAY_DELAY + ANIM_DURATION);
+    };
+
+    const pauseTemporarily = () => {
+      isPaused = true;
+      if (stepTimer) clearTimeout(stepTimer);
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        isPaused = false;
+        scheduleNextStep();
+      }, 3000);
+    };
+
+    catSlider.addEventListener('mouseenter', () => {
+      isPaused = true;
+      if (stepTimer) clearTimeout(stepTimer);
+    });
+    catSlider.addEventListener('mouseleave', () => {
+      isPaused = false;
+      scheduleNextStep();
+    });
+    catSlider.addEventListener('focusin', () => {
+      isPaused = true;
+      if (stepTimer) clearTimeout(stepTimer);
+    });
+    catSlider.addEventListener('focusout', (e) => {
+      if (!catSlider.contains(e.relatedTarget)) {
+        isPaused = false;
+        scheduleNextStep();
+      }
+    });
+    catSlider.addEventListener('touchstart', () => {
+      isPaused = true;
+      if (stepTimer) clearTimeout(stepTimer);
+    }, { passive: true });
+    catSlider.addEventListener('touchend', () => {
+      pauseTemporarily();
+    }, { passive: true });
+
     if (catPrevBtn) {
       catPrevBtn.addEventListener('click', () => {
-        pauseAutoScrollTemporarily();
-        // If we are at the very beginning, wrap back to the midpoint seamlessly first
-        if (catSlider.scrollLeft <= 5) {
-          catSlider.scrollLeft = catTrack.scrollWidth / 2;
-        }
-        catSlider.scrollBy({ left: -220, behavior: 'smooth' });
+        pauseTemporarily();
+        advanceOnePrev();
+      });
+    }
+    if (catNextBtn) {
+      catNextBtn.addEventListener('click', () => {
+        pauseTemporarily();
+        advanceOneNext();
       });
     }
 
-    // Next Navigation Arrow Click
-    if (catNextBtn) {
-      catNextBtn.addEventListener('click', () => {
-        pauseAutoScrollTemporarily();
-        // If we scroll past the midpoint, wrap back to 0 seamlessly first
-        const halfWidth = catTrack.scrollWidth / 2;
-        if (catSlider.scrollLeft >= halfWidth - 5) {
-          catSlider.scrollLeft = 0;
-        }
-        catSlider.scrollBy({ left: 220, behavior: 'smooth' });
-      });
-    }
+    scheduleNextStep();
   }
 
   // ==========================================

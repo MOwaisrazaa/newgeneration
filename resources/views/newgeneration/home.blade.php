@@ -88,8 +88,7 @@
         <!-- Scroll Slider Container -->
         <div class="category-slider-container" id="categorySlider">
           <div class="category-track">
-            <!-- Group 1 -->
-            <div class="category-group">
+            <div class="category-group" id="categoryGroup">
               @foreach($headerCategories ?? [] as $cat)
                 @php
                   $catImgUrl = $cat->image_url;
@@ -98,7 +97,7 @@
                       $catImgUrl = asset('bawanytraders/images/logo-dark.png');
                   }
                 @endphp
-                <a href="{{ route('bawany.collection', ['category' => $cat->slug]) }}" class="category-card" id="cat1-{{ $cat->slug }}">
+                <a href="{{ route('bawany.collection', ['category' => $cat->slug]) }}" class="category-card" id="cat1-{{ $cat->slug }}" title="{{ $cat->name }}">
                   <div class="category-img-wrapper skeleton-active" data-image-skeleton>
                     <img src="{{ $catImgUrl }}" alt="{{ $cat->name }}" class="skeleton-img {{ $isFallbackLogo ? 'ng-cat-fallback-img' : '' }}" loading="lazy">
                   </div>
@@ -106,28 +105,6 @@
                 </a>
               @endforeach
             </div>
-
-            <!-- Group 2 (Duplicate for Seamless Infinite Loop - only when enough items exist to scroll) -->
-            @if(($headerCategories ? $headerCategories->count() : 0) > 4)
-            <div class="category-group" aria-hidden="true">
-              @foreach($headerCategories ?? [] as $cat)
-                @php
-                  $catImgUrl = $cat->image_url;
-                  $isFallbackLogo = str_ends_with($catImgUrl, '/logo.png');
-                  if ($isFallbackLogo && file_exists(public_path('bawanytraders/images/logo-dark.png'))) {
-                      $catImgUrl = asset('bawanytraders/images/logo-dark.png');
-                  }
-                @endphp
-                <a href="{{ route('bawany.collection', ['category' => $cat->slug]) }}" class="category-card" id="cat2-{{ $cat->slug }}">
-                  <div class="category-img-wrapper skeleton-active" data-image-skeleton>
-                    <img src="{{ $catImgUrl }}" alt="{{ $cat->name }}" class="skeleton-img {{ $isFallbackLogo ? 'ng-cat-fallback-img' : '' }}" loading="lazy">
-                  </div>
-                  <span class="category-title">{{ $cat->name }}</span>
-                </a>
-              @endforeach
-            </div>
-            @endif
-
           </div>
         </div>
 
