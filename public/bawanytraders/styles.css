@@ -17301,6 +17301,355 @@ footer.ng-footer .ng-footer-attr-link {
   }
 }
 
+/* =====================================================
+   PHASE 24.1: CHECKOUT PAGE UI AND LAYOUT REFINEMENT
+   ===================================================== */
+.ng-co-header {
+  position: static !important;
+  height: 134px !important;
+}
+
+.ng-co-logo-mark {
+  width: 112px !important;
+  height: 64px !important;
+}
+
+.ng-co-logo-title {
+  font-size: 31px !important;
+}
+
+.ng-co-logo-subtitle {
+  font-size: 12.5px !important;
+}
+
+.ng-co-container {
+  max-width: 1366px !important;
+  padding: 0 16px !important;
+}
+
+.ng-co-left {
+  padding: 24px 18px 40px 0 !important;
+}
+
+.ng-co-right {
+  padding: 24px 0 40px 26px !important;
+}
+
+.ng-co-heading {
+  font-size: 23.5px !important;
+  font-weight: 500 !important;
+  color: #113B2E !important;
+}
+
+.ng-co-subheading {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+
+.ng-co-fields {
+  gap: 16px !important;
+}
+
+.ng-co-row-2 {
+  gap: 16px !important;
+}
+
+.ng-co-float-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.ng-co-float-input {
+  width: 100%;
+  height: 60px;
+  padding: 22px 14px 6px 14px;
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #0F172A;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ng-co-float-input:focus {
+  border-color: #0D5C46;
+  box-shadow: 0 0 0 3px rgba(13, 92, 70, 0.08);
+}
+
+.ng-co-float-ta {
+  padding: 26px 14px 8px 14px;
+  resize: vertical;
+}
+
+.ng-co-textarea-addr {
+  height: 94px !important;
+}
+
+.ng-co-textarea-notes {
+  height: 70px !important;
+}
+
+.ng-co-float-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #64748B;
+  pointer-events: none;
+  transition: top 0.15s ease, transform 0.15s ease, font-size 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 28px);
+}
+
+.ng-co-float-label-ta {
+  top: 18px;
+  transform: translateY(0);
+}
+
+.ng-co-float-input:focus + .ng-co-float-label,
+.ng-co-float-input:not(:placeholder-shown) + .ng-co-float-label,
+.ng-co-float-input:-webkit-autofill + .ng-co-float-label,
+.ng-co-float-label.is-floated {
+  top: 9px;
+  transform: translateY(0);
+  font-size: 11.5px;
+  color: #0D5C46;
+}
+
+.ng-co-item {
+  padding: 14px 0 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.ng-co-item-thumb {
+  width: 98px !important;
+  height: 98px !important;
+  border-radius: 10px !important;
+}
+
+.ng-co-item-name {
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ng-co-item-price {
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+}
+
+.ng-co-pay-card {
+  min-height: 76px !important;
+  padding: 14px 16px !important;
+  border-radius: 8px !important;
+  justify-content: center;
+}
+
+.ng-co-pay-card.is-selected {
+  border-color: #0D5C46 !important;
+  background: #F4FAF8 !important;
+}
+
+.ng-co-pay-name {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+
+.ng-co-pay-desc {
+  font-size: 12px !important;
+}
+
+.ng-co-pay-instructions {
+  margin-top: 10px !important;
+  padding: 8px 12px !important;
+  background: #EAF6F2 !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+
+.ng-co-pay-inst-title {
+  font-weight: 500 !important;
+  font-size: 12.5px !important;
+}
+
+.ng-co-coupon-float {
+  flex: 1 1 75%;
+  min-width: 0;
+}
+
+.ng-co-coupon-input {
+  height: 56px !important;
+}
+
+.ng-co-apply-btn {
+  height: 56px !important;
+  border-radius: 5px !important;
+}
+
+.ng-co-submit-btn {
+  height: 56px !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  transform: none !important;
+}
+
+@media (max-width: 920px) {
+  .ng-co-header {
+    height: 92px !important;
+  }
+  .ng-co-left {
+    padding: 20px 0 24px 0 !important;
+  }
+  .ng-co-right {
+    padding: 24px 0 36px 0 !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .ng-co-logo-mark {
+    width: 88px !important;
+    height: 50px !important;
+  }
+  .ng-co-logo-title {
+    font-size: 24px !important;
+  }
+  .ng-co-item-thumb {
+    width: 82px !important;
+    height: 82px !important;
+  }
+}
+
+/* =====================================================
+   PHASE 24.2: CHECKOUT ORDER SUMMARY CONTROLS
+   ===================================================== */
+.ng-co-item {
+  align-items: flex-start !important;
+}
+
+.ng-co-item-thumb {
+  width: 100px !important;
+  height: 100px !important;
+}
+
+.ng-co-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ng-co-item-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ng-co-item-old-price {
+  font-size: 13px;
+  color: #94A3B8;
+  text-decoration: line-through;
+}
+
+.ng-co-item-disc {
+  font-size: 12px;
+  color: #0D7E57;
+  font-weight: 500;
+}
+
+.ng-co-item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.ng-co-qty-pill {
+  width: 248px;
+  max-width: 100%;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.ng-co-qty-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #0D5C46;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.ng-co-qty-btn:hover:not(:disabled) {
+  background: #F2FAF7;
+}
+
+.ng-co-qty-btn:disabled,
+.ng-co-remove-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ng-co-qty-val {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0F172A;
+  text-align: center;
+  min-width: 28px;
+}
+
+.ng-co-remove-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ng-co-remove-btn:hover:not(:disabled) {
+  color: #DC2626;
+  background: #FEF2F2;
+}
+
+@media (max-width: 540px) {
+  .ng-co-item-thumb {
+    width: 82px !important;
+    height: 82px !important;
+  }
+  .ng-co-qty-pill {
+    width: 165px;
+    height: 36px;
+  }
+}
+
 @media (max-width: 380px) {
   .ng-shop-container {
     padding: 0 10px;

@@ -112,7 +112,9 @@
   @endunless
 
   <!-- Floating WhatsApp Button -->
-  @include('newgeneration.partials.whatsapp-float')
+  @unless(request()->routeIs('checkout'))
+    @include('newgeneration.partials.whatsapp-float')
+  @endunless
 
   <!-- Slide-In Shopping Cart Drawer -->
   @unless(request()->routeIs('shopping-cart'))
