@@ -110,6 +110,11 @@
   <!-- Floating WhatsApp Button -->
   @include('newgeneration.partials.whatsapp-float')
 
+  <!-- Slide-In Shopping Cart Drawer -->
+  @unless(request()->routeIs('shopping-cart'))
+    @include('newgeneration.partials.cart-drawer')
+  @endunless
+
   <!-- Scripts -->
   <script src="{{ asset('bawanytraders/script.js') }}"></script>
   <script src="{{ asset('bawanytraders/image-skeleton.js') }}"></script>

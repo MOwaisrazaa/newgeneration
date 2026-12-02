@@ -466,6 +466,10 @@ document.addEventListener('DOMContentLoaded', () => {
           const toastMessage = productName ? `Added "${productName}" to cart` : 'Added item to cart';
           showToast(toastMessage, 'fa-check-circle');
 
+          if (typeof window.ngOpenCartDrawer === 'function') {
+            window.ngOpenCartDrawer({ refresh: true });
+          }
+
           // Temporary visual success state on ONLY the clicked button (~1000ms)
           if (submitBtn) {
             const originalHTML = submitBtn.innerHTML;
@@ -2235,3 +2239,172 @@ window.toggleWishlist = function(slug, btn) {
     console.error('Wishlist toggle error:', err);
   });
 };
+
+// ==========================================
+// PHASE 23: SLIDE-IN SHOPPING CART DRAWER
+// ==========================================
+(function () {
+  function initCartDrawer() {
+    const drawer = document.getElementById('ngCartDrawer');
+    const overlay = document.getElementById('ngCartDrawerOverlay');
+    const closeBtn = document.getElementById('ngCartDrawerClose');
+    const continueBtn = document.getElementById('ngCartContinueBtn');
+    const checkoutBtn = document.getElementById('ngCartCheckoutBtn');
+    const emptyBox = document.getElementById('ngCartEmptyBox');
+    const invoiceTotalEl = document.getElementById('ngCartInvoiceTotal');
+    const deliveryValEl = document.getElementById('ngCartDeliveryVal');
+    const bodyHost = document.getElementById('ngCartDrawerBody');
+    const navCartLink = document.getElementById('cartAction');
+
+    if (!drawer || !overlay || !bodyHost) return;
+
+    let lastFocusedEl = null;
+    let isRefreshing = false;
+
+    function getLivewireComponent() {
+      const lwRoot = bodyHost.querySelector('[wire\\:id]');
+      if (lwRoot && window.Livewire && typeof window.Livewire.find === 'function') {
+        return window.Livewire.find(lwRoot.getAttribute('wire:id'));
+      }
+      return null;
+    }
+
+    function syncDrawerMeta() {
+      const qtyInputs = bodyHost.querySelectorAll('.cart-qty-val');
+      let totalQty = 0;
+      qtyInputs.forEach((inp) => {
+        totalQty += Math.max(0, parseInt(inp.value, 10) || 0);
+      });
+
+      const isEmpty = !!bodyHost.querySelector('#cartEmptyState') || qtyInputs.length === 0;
+
+      if (emptyBox) {
+        emptyBox.style.display = isEmpty ? 'flex' : 'none';
+      }
+      bodyHost.style.display = isEmpty ? 'none' : 'block';
+
+      if (invoiceTotalEl && deliveryValEl) {
+        if (isEmpty) {
+          invoiceTotalEl.textContent = 'Rs. 0';
+          deliveryValEl.textContent = 'Calculated at Checkout';
+        } else {
+          const summaryVals = bodyHost.querySelectorAll('.summary-card-redesigned .summary-row:not(.total-row) .summary-val');
+          invoiceTotalEl.textContent = summaryVals[0] ? summaryVals[0].textContent.trim() : 'Rs. 0';
+          deliveryValEl.textContent = summaryVals[1] ? summaryVals[1].textContent.trim() : 'Calculated at Checkout';
+        }
+      }
+
+      if (checkoutBtn) {
+        checkoutBtn.classList.toggle('is-disabled', isEmpty);
+        checkoutBtn.setAttribute('aria-disabled', isEmpty ? 'true' : 'false');
+        if (isEmpty) {
+          checkoutBtn.setAttribute('tabindex', '-1');
+        } else {
+          checkoutBtn.removeAttribute('tabindex');
+        }
+      }
+
+      if (!isRefreshing) {
+        const badges = document.querySelectorAll('#cartBadge, #cartCount, .cart-count-badge');
+        badges.forEach((badge) => {
+          if (badge.closest('#cartAction, .nav-action-item, header, nav')) {
+            badge.textContent = totalQty;
+            badge.classList.toggle('ng-badge-hidden', totalQty <= 0);
+            badge.style.display = totalQty > 0 ? 'inline-flex' : 'none';
+          }
+        });
+      }
+    }
+
+    function openDrawer(opts = {}) {
+      lastFocusedEl = document.activeElement;
+
+      if (opts.refresh) {
+        const lw = getLivewireComponent();
+        if (lw) {
+          isRefreshing = true;
+          const req = typeof lw.call === 'function'
+            ? lw.call('loadCartItems')
+            : (typeof lw.$refresh === 'function' ? lw.$refresh() : Promise.resolve());
+          Promise.resolve(req)
+            .finally(() => {
+              isRefreshing = false;
+              syncDrawerMeta();
+            });
+        }
+      } else {
+        syncDrawerMeta();
+      }
+
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      if (closeBtn) {
+        setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
+      }
+    }
+
+    function closeDrawer() {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus({ preventScroll: true });
+      }
+    }
+
+    window.ngOpenCartDrawer = openDrawer;
+    window.ngCloseCartDrawer = closeDrawer;
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (continueBtn) continueBtn.addEventListener('click', closeDrawer);
+    overlay.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        closeDrawer();
+      }
+    });
+
+    // Empty state CTA inside drawer closes drawer if user is already browsing
+    bodyHost.addEventListener('click', (e) => {
+      const emptyBtn = e.target.closest('#cartEmptyState a.btn');
+      if (emptyBtn && drawer.classList.contains('is-open')) {
+        e.preventDefault();
+        closeDrawer();
+      }
+    });
+
+    if (navCartLink) {
+      navCartLink.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openDrawer({ refresh: true });
+      });
+    }
+
+    // Observe Livewire DOM morphs inside drawer to sync count & checkout button
+    const observer = new MutationObserver(() => {
+      syncDrawerMeta();
+    });
+    observer.observe(bodyHost, { childList: true, subtree: true });
+
+    window.addEventListener('cartUpdated', () => {
+      setTimeout(syncDrawerMeta, 60);
+    });
+
+    syncDrawerMeta();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCartDrawer);
+  } else {
+    initCartDrawer();
+  }
+})();
