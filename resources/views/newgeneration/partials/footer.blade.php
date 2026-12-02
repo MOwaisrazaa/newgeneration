@@ -5,14 +5,19 @@
   <div class="container ng-footer-inner">
     <div class="ng-footer-grid" data-stagger="true">
 
-      <!-- Column 1: Brand details (34%) -->
+      <!-- Column 1: Brand details -->
       <div class="footer-column footer-brand ng-footer-col-brand reveal-on-scroll">
         <a href="{{ route('home') }}" class="ng-footer-logo-link" aria-label="NEW GENERATION Home">
-          @if(file_exists(public_path('bawanytraders/images/logo-dark.png')))
-            <img src="{{ asset('bawanytraders/images/logo-dark.png') }}" alt="NEW GENERATION" class="ng-footer-logo-img">
-          @else
-            <img src="{{ asset('bawanytraders/images/logo.png') }}" alt="NEW GENERATION" class="ng-footer-logo-img">
-          @endif
+          @php
+            $footerLogoPath = file_exists(public_path('bawanytraders/images/logo-dark.png'))
+              ? asset('bawanytraders/images/logo-dark.png')
+              : asset('bawanytraders/images/logo.png');
+          @endphp
+          <span class="ng-footer-logo-mark" style="-webkit-mask-image: url('{{ $footerLogoPath }}'); mask-image: url('{{ $footerLogoPath }}');" role="img" aria-label="NEW GENERATION"></span>
+          <span class="ng-footer-logo-text" aria-hidden="true">
+            <span class="ng-footer-logo-title">NEW</span>
+            <span class="ng-footer-logo-subtitle">GENERATION</span>
+          </span>
         </a>
         <p class="ng-footer-desc">NEW GENERATION offers quality gadgets, home essentials, electronics and everyday accessories at great value. Our goal is to provide reliable products and a convenient shopping experience.</p>
       </div>
@@ -82,7 +87,7 @@
         $copyName = store_setting('copyright_name', store_setting('public_store_name', 'NEW GENERATION'));
         $copyText = store_setting('copyright_text', 'All Rights Reserved.');
       @endphp
-      <p>&copy; {{ date('Y') }} <a href="{{ route('home') }}" class="ng-footer-copy-link">{{ $copyName }}</a>. {{ $copyText }}</p>
+      <p>{{ date('Y') }} &copy; <a href="{{ route('home') }}" class="ng-footer-copy-link">{{ $copyName }}</a>. {{ $copyText }}</p>
       <p>Powered by <a href="https://snipezon.com" target="_blank" rel="noopener noreferrer" class="ng-footer-attr-link">snipezon.com</a></p>
     </div>
   </div>

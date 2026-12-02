@@ -49,11 +49,11 @@
         <!-- Category Dropdown Button (Desktop 4-square white outline icon -> opens off-canvas sidebar) -->
         <div class="category-dropdown ng-desktop-only-cat">
           <button type="button" class="ng-cat-trigger-btn" id="categoryBtn" aria-label="Open categories &amp; navigation menu" title="Categories &amp; Menu" aria-expanded="false" aria-controls="mobileDrawer">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3.5" y="3.5" width="7" height="7" rx="1.2"></rect>
-              <rect x="13.5" y="3.5" width="7" height="7" rx="1.2"></rect>
-              <rect x="3.5" y="13.5" width="7" height="7" rx="1.2"></rect>
-              <circle cx="17" cy="17" r="3.5"></circle>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="8.5" height="8.5" rx="1.2"></rect>
+              <rect x="13.5" y="2" width="8.5" height="8.5" rx="1.2"></rect>
+              <rect x="2" y="13.5" width="8.5" height="8.5" rx="1.2"></rect>
+              <circle cx="17.75" cy="17.75" r="4.25"></circle>
             </svg>
           </button>
           <!-- Category Menu -->
@@ -226,9 +226,10 @@
         @endauth
         <a href="{{ route('shopping-cart') }}" class="nav-action-item" id="cartAction" aria-label="Shopping Cart" title="Shopping Cart">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            <path d="M3.5 5h2.4l1.9 9.2a1.6 1.6 0 0 0 1.56 1.3h8.34a1.6 1.6 0 0 0 1.56-1.25L20.5 8H6.6"></path>
+            <line x1="8.2" y1="11.6" x2="18.6" y2="11.6"></line>
+            <circle cx="9.8" cy="19.2" r="1.25"></circle>
+            <circle cx="17.4" cy="19.2" r="1.25"></circle>
           </svg>
           <span class="badge{{ $initialCartCount <= 0 ? ' ng-badge-hidden' : '' }}" id="cartBadge"@if($initialCartCount <= 0) style="display: none;"@endif>{{ $initialCartCount }}</span>
         </a>
