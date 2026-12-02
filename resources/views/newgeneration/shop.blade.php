@@ -14,17 +14,102 @@
       <span>SHOP</span>
     </nav>
 
-    <!-- Header Row: Simple Title + Grid Layout Controls -->
+    @php
+      $boundMin = (int) ($catalogMinPrice ?? 0);
+      $boundMax = (int) ($catalogMaxPrice ?? 15000);
+      $curMin = !is_null($minPrice ?? null) ? max($boundMin, min($boundMax, (int) $minPrice)) : $boundMin;
+      $curMax = !is_null($maxPrice ?? null) ? max($boundMin, min($boundMax, (int) $maxPrice)) : $boundMax;
+      if ($curMin > $curMax) {
+        $curMin = $boundMin;
+      }
+      $isPriceFiltered = (!is_null($minPrice ?? null) && $curMin > $boundMin) || (!is_null($maxPrice ?? null) && $curMax < $boundMax);
+      $baseQuery = array_filter([
+        'category' => request('category'),
+        'q' => request('q'),
+        'sort' => request('sort'),
+        'min_price' => request('min_price'),
+        'max_price' => request('max_price'),
+      ], fn ($v) => $v !== null && $v !== '');
+    @endphp
+
+    <!-- Header Row: Left Title + Center Price Filter + Right Grid Layout Controls -->
     <div class="ng-shop-header-row">
       <div class="ng-shop-title-group">
         <h1 class="ng-shop-heading">Shop</h1>
         @if($searchQuery)
           <span class="ng-shop-active-filter">
             Search: &ldquo;{{ $searchQuery }}&rdquo;
-            <a href="{{ route('bawany.collection', array_filter(['category' => request('category'), 'sort' => request('sort')])) }}" aria-label="Clear search">&times;</a>
+            <a href="{{ route('bawany.collection', array_diff_key($baseQuery, ['q' => 1])) }}" aria-label="Clear search">&times;</a>
           </span>
         @endif
       </div>
+
+      <!-- Center: Dual-Handle Price Range Filter -->
+      <form action="{{ route('bawany.collection') }}" method="GET" class="ng-shop-price-filter" id="shopPriceForm" aria-label="Filter products by price">
+        @if(request('category'))
+          <input type="hidden" name="category" value="{{ request('category') }}">
+        @endif
+        @if(request('q'))
+          <input type="hidden" name="q" value="{{ request('q') }}">
+        @endif
+        @if(request('sort'))
+          <input type="hidden" name="sort" value="{{ request('sort') }}">
+        @endif
+
+        <div class="ng-shop-price-top">
+          <span class="ng-shop-price-label">Price</span>
+          <div class="ng-shop-slider-wrap" data-bound-min="{{ $boundMin }}" data-bound-max="{{ $boundMax }}">
+            <div class="ng-shop-slider-track"></div>
+            <div class="ng-shop-slider-range" id="shopSliderRange"></div>
+            <input type="range"
+                   class="ng-shop-range-input ng-shop-range-min"
+                   id="shopRangeMin"
+                   min="{{ $boundMin }}"
+                   max="{{ $boundMax }}"
+                   value="{{ $curMin }}"
+                   aria-label="Minimum price slider">
+            <input type="range"
+                   class="ng-shop-range-input ng-shop-range-max"
+                   id="shopRangeMax"
+                   min="{{ $boundMin }}"
+                   max="{{ $boundMax }}"
+                   value="{{ $curMax }}"
+                   aria-label="Maximum price slider">
+          </div>
+          @if($isPriceFiltered)
+            <a href="{{ route('bawany.collection', array_diff_key($baseQuery, ['min_price' => 1, 'max_price' => 1])) }}"
+               class="ng-shop-price-reset"
+               title="Reset price filter"
+               aria-label="Reset price filter">Reset</a>
+          @endif
+        </div>
+
+        <div class="ng-shop-price-inputs">
+          <label class="ng-shop-price-box">
+            <span class="ng-shop-currency">Rs.</span>
+            <input type="number"
+                   name="min_price"
+                   id="shopMinPriceInput"
+                   class="ng-shop-price-num"
+                   min="{{ $boundMin }}"
+                   max="{{ $boundMax }}"
+                   value="{{ $curMin }}"
+                   aria-label="Minimum price">
+          </label>
+          <span class="ng-shop-price-dash" aria-hidden="true">-</span>
+          <label class="ng-shop-price-box">
+            <span class="ng-shop-currency">Rs.</span>
+            <input type="number"
+                   name="max_price"
+                   id="shopMaxPriceInput"
+                   class="ng-shop-price-num"
+                   min="{{ $boundMin }}"
+                   max="{{ $boundMax }}"
+                   value="{{ $curMax }}"
+                   aria-label="Maximum price">
+          </label>
+        </div>
+      </form>
 
       <!-- 4 / 3 / 2 Column Grid Switcher (Desktop) -->
       <div class="ng-shop-grid-controls" role="group" aria-label="Product grid column layout">
@@ -60,13 +145,13 @@
       <div class="ng-shop-sort-wrap">
         <span class="ng-shop-sort-label">Sort By:</span>
         <div class="ng-shop-sort-pills" role="navigation" aria-label="Sort products">
-          <a href="{{ route('bawany.collection', array_filter(['category' => request('category'), 'q' => request('q'), 'sort' => 'latest'])) }}"
+          <a href="{{ route('bawany.collection', array_merge($baseQuery, ['sort' => 'latest'])) }}"
              class="ng-shop-sort-pill {{ ($sort === 'latest' || empty($sort)) ? 'is-active' : '' }}">New Arrivals</a>
-          <a href="{{ route('bawany.collection', array_filter(['category' => request('category'), 'q' => request('q'), 'sort' => 'price_low'])) }}"
+          <a href="{{ route('bawany.collection', array_merge($baseQuery, ['sort' => 'price_low'])) }}"
              class="ng-shop-sort-pill {{ $sort === 'price_low' ? 'is-active' : '' }}">Price: Low to High</a>
-          <a href="{{ route('bawany.collection', array_filter(['category' => request('category'), 'q' => request('q'), 'sort' => 'price_high'])) }}"
+          <a href="{{ route('bawany.collection', array_merge($baseQuery, ['sort' => 'price_high'])) }}"
              class="ng-shop-sort-pill {{ $sort === 'price_high' ? 'is-active' : '' }}">Price: High to Low</a>
-          <a href="{{ route('bawany.collection', array_filter(['category' => request('category'), 'q' => request('q'), 'sort' => 'name_asc'])) }}"
+          <a href="{{ route('bawany.collection', array_merge($baseQuery, ['sort' => 'name_asc'])) }}"
              class="ng-shop-sort-pill {{ $sort === 'name_asc' ? 'is-active' : '' }}">Name: A to Z</a>
         </div>
       </div>
@@ -89,11 +174,11 @@
           </svg>
         </button>
         <div class="ng-shop-cat-menu" id="shopCategoryMenu" role="menu" aria-label="Filter by category">
-          <a href="{{ route('bawany.collection', array_filter(['q' => request('q'), 'sort' => request('sort')])) }}"
+          <a href="{{ route('bawany.collection', array_diff_key($baseQuery, ['category' => 1])) }}"
              class="ng-shop-cat-item {{ empty($selectedCategory) || $selectedCategory === 'all' ? 'is-active' : '' }}"
              role="menuitem">All Categories</a>
           @foreach($categories as $cat)
-            <a href="{{ route('bawany.collection', array_filter(['category' => $cat->slug, 'q' => request('q'), 'sort' => request('sort')])) }}"
+            <a href="{{ route('bawany.collection', array_merge($baseQuery, ['category' => $cat->slug])) }}"
                class="ng-shop-cat-item {{ $selectedCategory === $cat->slug ? 'is-active' : '' }}"
                role="menuitem">{{ $cat->name }}</a>
           @endforeach
@@ -259,6 +344,75 @@ document.addEventListener('DOMContentLoaded', function () {
         catBtn.focus();
       }
     });
+  }
+
+  var priceForm = document.getElementById('shopPriceForm');
+  var rangeMin = document.getElementById('shopRangeMin');
+  var rangeMax = document.getElementById('shopRangeMax');
+  var inputMin = document.getElementById('shopMinPriceInput');
+  var inputMax = document.getElementById('shopMaxPriceInput');
+  var rangeFill = document.getElementById('shopSliderRange');
+
+  if (priceForm && rangeMin && rangeMax && inputMin && inputMax && rangeFill) {
+    var boundMin = parseInt(rangeMin.min, 10) || 0;
+    var boundMax = parseInt(rangeMax.max, 10) || 15000;
+    var span = Math.max(1, boundMax - boundMin);
+
+    function paintTrack() {
+      var minVal = parseInt(rangeMin.value, 10);
+      var maxVal = parseInt(rangeMax.value, 10);
+      var leftPct = ((minVal - boundMin) / span) * 100;
+      var rightPct = ((maxVal - boundMin) / span) * 100;
+      rangeFill.style.left = leftPct + '%';
+      rangeFill.style.width = Math.max(0, rightPct - leftPct) + '%';
+    }
+
+    function syncFromSlider(isMin) {
+      var minVal = parseInt(rangeMin.value, 10);
+      var maxVal = parseInt(rangeMax.value, 10);
+      if (minVal > maxVal) {
+        if (isMin) {
+          minVal = maxVal;
+          rangeMin.value = minVal;
+        } else {
+          maxVal = minVal;
+          rangeMax.value = maxVal;
+        }
+      }
+      inputMin.value = minVal;
+      inputMax.value = maxVal;
+      paintTrack();
+    }
+
+    function syncFromInput(isMin) {
+      var minVal = parseInt(inputMin.value, 10);
+      var maxVal = parseInt(inputMax.value, 10);
+      if (isNaN(minVal)) minVal = boundMin;
+      if (isNaN(maxVal)) maxVal = boundMax;
+      minVal = Math.max(boundMin, Math.min(boundMax, minVal));
+      maxVal = Math.max(boundMin, Math.min(boundMax, maxVal));
+      if (minVal > maxVal) {
+        if (isMin) minVal = maxVal;
+        else maxVal = minVal;
+      }
+      inputMin.value = minVal;
+      inputMax.value = maxVal;
+      rangeMin.value = minVal;
+      rangeMax.value = maxVal;
+      paintTrack();
+    }
+
+    rangeMin.addEventListener('input', function () { syncFromSlider(true); });
+    rangeMax.addEventListener('input', function () { syncFromSlider(false); });
+    rangeMin.addEventListener('change', function () { priceForm.submit(); });
+    rangeMax.addEventListener('change', function () { priceForm.submit(); });
+
+    inputMin.addEventListener('input', function () { syncFromInput(true); });
+    inputMax.addEventListener('input', function () { syncFromInput(false); });
+    inputMin.addEventListener('change', function () { syncFromInput(true); priceForm.submit(); });
+    inputMax.addEventListener('change', function () { syncFromInput(false); priceForm.submit(); });
+
+    paintTrack();
   }
 });
 </script>

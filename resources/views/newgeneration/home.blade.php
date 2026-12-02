@@ -329,8 +329,11 @@
     <div class="container">
       <div class="ng-price-grid">
         @foreach($priceThresholds as $idx => $amount)
-          @php $gradId = 'ngPriceGrad' . $idx; @endphp
-          <div class="ng-price-badge" tabindex="0" role="group" aria-label="Shop under PKR {{ $amount }}">
+          @php
+            $gradId = 'ngPriceGrad' . $idx;
+            $numericMaxPrice = (int) str_replace(',', '', $amount);
+          @endphp
+          <a href="{{ route('bawany.collection', ['max_price' => $numericMaxPrice]) }}" class="ng-price-badge" aria-label="Shop under PKR {{ $amount }}" style="text-decoration: none; display: block;">
             <svg viewBox="0 0 180 154" fill="none" xmlns="http://www.w3.org/2000/svg" class="ng-price-badge-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="{{ $gradId }}" x1="25" y1="78" x2="155" y2="144" gradientUnits="userSpaceOnUse">
@@ -389,7 +392,7 @@
                 <tspan font-size="25" font-weight="800">{{ $amount }}</tspan>
               </text>
             </svg>
-          </div>
+          </a>
         @endforeach
       </div>
     </div>

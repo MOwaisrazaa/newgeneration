@@ -337,6 +337,29 @@ class NewGenerationController extends Controller
         $categorySlug = trim((string) request('category', ''));
         $sort = trim((string) request('sort', 'latest'));
 
+        $saleCol = \Illuminate\Support\Facades\Schema::hasColumn('products', 'sale_price') ? 'sale_price' : 'monthly_price';
+        $effectivePriceSql = "CASE WHEN {$saleCol} IS NOT NULL AND {$saleCol} > 0 AND weekly_price > 0 AND {$saleCol} < weekly_price THEN {$saleCol} ELSE COALESCE(weekly_price, 0) END";
+
+        $boundsRow = Product::storefront()
+            ->active()
+            ->selectRaw("MIN({$effectivePriceSql}) as min_p, MAX({$effectivePriceSql}) as max_p")
+            ->first();
+        $catalogMinPrice = max(0, (int) floor((float) ($boundsRow->min_p ?? 0)));
+        $catalogMaxPrice = max($catalogMinPrice + 100, (int) ceil((float) ($boundsRow->max_p ?? 15000)));
+
+        $rawMin = request('min_price');
+        $rawMax = request('max_price');
+        $minPrice = ($rawMin !== null && $rawMin !== '' && is_numeric($rawMin) && (float) $rawMin >= 0)
+            ? (int) floor((float) $rawMin)
+            : null;
+        $maxPrice = ($rawMax !== null && $rawMax !== '' && is_numeric($rawMax) && (float) $rawMax >= 0)
+            ? (int) ceil((float) $rawMax)
+            : null;
+
+        if (!is_null($minPrice) && !is_null($maxPrice) && $minPrice > $maxPrice) {
+            [$minPrice, $maxPrice] = [$maxPrice, $minPrice];
+        }
+
         $productsQuery = Product::storefront()
             ->with('category')
             ->active()
@@ -351,6 +374,12 @@ class NewGenerationController extends Controller
                         ->orWhere('slug', 'like', '%' . $query . '%')
                         ->orWhere('description', 'like', '%' . $query . '%');
                 });
+            })
+            ->when(!is_null($minPrice), function ($builder) use ($effectivePriceSql, $minPrice) {
+                $builder->whereRaw("({$effectivePriceSql}) >= ?", [$minPrice]);
+            })
+            ->when(!is_null($maxPrice), function ($builder) use ($effectivePriceSql, $maxPrice) {
+                $builder->whereRaw("({$effectivePriceSql}) <= ?", [$maxPrice]);
             });
 
         switch ($sort) {
@@ -381,6 +410,10 @@ class NewGenerationController extends Controller
             'cartCount' => $this->cartCount(),
             'searchQuery' => $query,
             'sort' => $sort,
+            'catalogMinPrice' => $catalogMinPrice,
+            'catalogMaxPrice' => $catalogMaxPrice,
+            'minPrice' => $minPrice,
+            'maxPrice' => $maxPrice,
         ]);
     }
 

@@ -15640,17 +15640,17 @@ footer.ng-footer .ng-footer-attr-link {
    PHASE 22.1: SHOP PAGE TOOLBAR REFINEMENT
    ===================================================== */
 .ng-shop-page {
-  padding: 15px 0 56px 0 !important;
+  padding: 14px 0 56px 0 !important;
 }
 
 .ng-shop-container {
-  padding: 0 14px !important;
+  padding: 0 16px !important;
 }
 
 .ng-shop-breadcrumb {
   font-size: 12px !important;
   font-weight: 400 !important;
-  margin-bottom: 14px !important;
+  margin-bottom: 12px !important;
 }
 
 .ng-shop-header-row {
@@ -15658,13 +15658,169 @@ footer.ng-footer .ng-footer-attr-link {
   grid-template-columns: 1fr auto 1fr !important;
   align-items: center !important;
   gap: 16px !important;
-  margin: 0 0 20px 0 !important;
+  min-height: 68px !important;
+  margin: 0 0 18px 0 !important;
   padding: 0 !important;
 }
 
 .ng-shop-title-group {
   grid-column: 1;
   justify-self: start;
+}
+
+.ng-shop-price-filter {
+  grid-column: 2;
+  justify-self: center;
+  width: 400px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.ng-shop-price-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.ng-shop-price-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #113B2E;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ng-shop-slider-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.ng-shop-slider-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+
+.ng-shop-slider-range {
+  position: absolute;
+  height: 2px;
+  background: #0D5C46;
+  border-radius: 2px;
+}
+
+.ng-shop-range-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ng-shop-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #0D5C46;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+}
+
+.ng-shop-range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #0D5C46;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+}
+
+.ng-shop-price-reset {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0D5C46;
+  text-decoration: underline;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ng-shop-price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ng-shop-price-box {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 36px;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.ng-shop-price-box:focus-within {
+  border-color: #0D5C46;
+}
+
+.ng-shop-currency {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #94A3B8;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ng-shop-price-num {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #0F172A;
+  text-align: right;
+  padding: 0;
+  -moz-appearance: textfield;
+}
+
+.ng-shop-price-num::-webkit-outer-spin-button,
+.ng-shop-price-num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ng-shop-price-dash {
+  color: #94A3B8;
+  font-size: 13px;
+  flex-shrink: 0;
 }
 
 .ng-shop-grid-controls {
@@ -15810,10 +15966,35 @@ footer.ng-footer .ng-footer-attr-link {
 }
 
 .ng-shop-divider {
-  margin: 13px 0 16px 0 !important;
+  margin: 14px 0 16px 0 !important;
+}
+
+@media (max-width: 920px) {
+  .ng-shop-header-row {
+    grid-template-columns: 1fr auto !important;
+    min-height: auto !important;
+    row-gap: 14px !important;
+  }
+  .ng-shop-title-group {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ng-shop-grid-controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ng-shop-price-filter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 768px) {
+  .ng-shop-container {
+    padding: 0 14px !important;
+  }
   .ng-shop-cat-menu {
     left: 0;
     right: auto;
