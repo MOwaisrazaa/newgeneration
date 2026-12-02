@@ -80,7 +80,9 @@
   @endif
 
   <!-- Header -->
-  @include('newgeneration.partials.header')
+  @unless(request()->routeIs('checkout'))
+    @include('newgeneration.partials.header')
+  @endunless
 
   <!-- Flash Messages / Toast Container -->
   @if (session('success'))
@@ -105,7 +107,9 @@
   </main>
 
   <!-- Footer -->
-  @include('newgeneration.partials.footer')
+  @unless(request()->routeIs('checkout'))
+    @include('newgeneration.partials.footer')
+  @endunless
 
   <!-- Floating WhatsApp Button -->
   @include('newgeneration.partials.whatsapp-float')
