@@ -15115,3 +15115,733 @@ footer.ng-footer .ng-footer-attr-link {
     padding: 6px 6px 6px 14px !important;
   }
 }
+
+/* =====================================================
+   PHASE 22: ALL PRODUCTS / SHOP PAGE UI REDESIGN
+   ===================================================== */
+.ng-shop-page,
+.ng-shop-page *,
+.ng-shop-page *::before,
+.ng-shop-page *::after {
+  box-sizing: border-box;
+}
+
+.ng-shop-page {
+  background: #FFFFFF;
+  padding: 18px 0 56px 0;
+  width: 100%;
+}
+
+.ng-shop-container {
+  width: 100%;
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.ng-shop-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748B;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+.ng-shop-breadcrumb a {
+  color: #64748B;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.ng-shop-breadcrumb a:hover {
+  color: #0D5C46;
+}
+
+.ng-shop-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ng-shop-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ng-shop-heading {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #113B2E;
+  margin: 0;
+}
+
+.ng-shop-active-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #EAF6F2;
+  color: #0D5C46;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ng-shop-active-filter a {
+  color: #0D5C46;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ng-shop-grid-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ng-shop-grid-btn {
+  background: #FFFFFF;
+  border: none;
+  padding: 4px;
+  color: #94A3B8;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.ng-shop-grid-btn:hover {
+  color: #475569;
+}
+
+.ng-shop-grid-btn.is-active {
+  color: #0D5C46;
+}
+
+.ng-shop-grid-btn:focus-visible {
+  outline: 2px solid #0D5C46;
+  outline-offset: 2px;
+}
+
+.ng-shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ng-shop-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ng-shop-sort-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #475569;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ng-shop-sort-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ng-shop-sort-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ng-shop-sort-pill:hover {
+  border-color: #0D5C46;
+  color: #0D5C46;
+}
+
+.ng-shop-sort-pill.is-active {
+  border-color: #0D5C46;
+  color: #0D5C46;
+  font-weight: 600;
+}
+
+.ng-shop-cat-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ng-shop-cat-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.ng-shop-cat-select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.ng-shop-cat-select:focus {
+  border-color: #0D5C46;
+}
+
+.ng-shop-divider {
+  width: 100%;
+  height: 1px;
+  background: #E2E8F0;
+  margin: 16px 0 22px 0;
+}
+
+.ng-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.ng-shop-grid[data-shop-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ng-shop-grid[data-shop-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ng-shop-card {
+  background: #EAF6F2;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(13, 92, 70, 0.08);
+  box-shadow: 0 2px 10px rgba(15, 45, 35, 0.05);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+
+.ng-shop-card:hover {
+  transform: none;
+  box-shadow: 0 4px 14px rgba(15, 45, 35, 0.08);
+}
+
+.ng-shop-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #FFFFFF;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.ng-shop-img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ng-shop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ng-shop-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: #0D7E57;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ng-shop-badge-oos {
+  background: #475569;
+}
+
+.ng-shop-info {
+  background: #EAF6F2;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ng-shop-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-shop-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ng-shop-title a:hover {
+  color: #0D5C46;
+}
+
+.ng-shop-card-sep {
+  width: 100%;
+  height: 1px;
+  background: rgba(16, 61, 44, 0.1);
+  margin: 9px 0;
+}
+
+.ng-shop-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ng-shop-price-old {
+  font-size: 13px;
+  color: #64748B;
+  text-decoration: line-through;
+}
+
+.ng-shop-price-cur {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.ng-shop-price-free {
+  color: #0D5C46;
+}
+
+.ng-shop-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.ng-shop-icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid rgba(13, 126, 87, 0.16);
+  color: #0D7E57;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 15px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ng-shop-icon-btn:hover {
+  border-color: #0D7E57;
+  background: #F8FFFC;
+}
+
+.ng-shop-wish-btn.active {
+  color: #E11D48;
+  border-color: rgba(225, 29, 72, 0.25);
+}
+
+.ng-shop-cart-form {
+  flex: 1 1 0%;
+  min-width: 0;
+  margin: 0;
+}
+
+.ng-shop-page .ng-shop-card .ng-shop-cart-btn {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px !important;
+  border-radius: 9999px !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(13, 126, 87, 0.16) !important;
+  color: #0F172A !important;
+  font-size: 13.5px;
+  font-weight: 500 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ng-shop-page .ng-shop-card .ng-shop-cart-btn svg {
+  color: #0D7E57 !important;
+  flex-shrink: 0;
+}
+
+.ng-shop-page .ng-shop-card .ng-shop-cart-btn:hover:not(.is-disabled) {
+  border-color: #0D7E57 !important;
+  background: #F8FFFC !important;
+  color: #0F172A !important;
+  transform: none !important;
+}
+
+.ng-shop-cart-btn.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ng-shop-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  background: #F8FAFC;
+  border-radius: 12px;
+  border: 1px dashed #CBD5E1;
+}
+
+.ng-shop-empty i {
+  font-size: 2.2rem;
+  color: #94A3B8;
+  margin-bottom: 12px;
+}
+
+.ng-shop-pagination {
+  margin-top: 36px;
+}
+
+@media (max-width: 1024px) {
+  .ng-shop-grid,
+  .ng-shop-grid[data-shop-cols="4"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ng-shop-container {
+    padding: 0 14px;
+  }
+  .ng-shop-grid-controls {
+    display: none;
+  }
+  .ng-shop-sort-wrap {
+    width: 100%;
+  }
+  .ng-shop-sort-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .ng-shop-sort-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .ng-shop-cat-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ng-shop-cat-select {
+    flex: 1;
+    max-width: 240px;
+  }
+  .ng-shop-grid,
+  .ng-shop-grid[data-shop-cols="4"],
+  .ng-shop-grid[data-shop-cols="3"],
+  .ng-shop-grid[data-shop-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ng-shop-info {
+    padding: 10px;
+  }
+  .ng-shop-title {
+    font-size: 13.5px;
+  }
+  .ng-shop-price-cur {
+    font-size: 14px;
+  }
+  .ng-shop-actions {
+    gap: 5px;
+  }
+  .ng-shop-icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .ng-shop-icon-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+  .ng-shop-page .ng-shop-card .ng-shop-cart-btn {
+    height: 32px;
+    font-size: 10.5px;
+    padding: 0 5px !important;
+    gap: 3px;
+  }
+  .ng-shop-page .ng-shop-card .ng-shop-cart-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* =====================================================
+   PHASE 22.1: SHOP PAGE TOOLBAR REFINEMENT
+   ===================================================== */
+.ng-shop-page {
+  padding: 15px 0 56px 0 !important;
+}
+
+.ng-shop-container {
+  padding: 0 14px !important;
+}
+
+.ng-shop-breadcrumb {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  margin-bottom: 14px !important;
+}
+
+.ng-shop-header-row {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin: 0 0 20px 0 !important;
+  padding: 0 !important;
+}
+
+.ng-shop-title-group {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.ng-shop-grid-controls {
+  grid-column: 3;
+  justify-self: end;
+  gap: 9px !important;
+}
+
+.ng-shop-heading {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  line-height: 24px !important;
+  margin: 0 !important;
+  color: #113B2E !important;
+}
+
+.ng-shop-grid-btn {
+  padding: 0 !important;
+  color: #8E98A4 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: color 0.15s ease !important;
+}
+
+.ng-shop-grid-btn:hover {
+  color: #475569 !important;
+  transform: none !important;
+}
+
+.ng-shop-grid-btn.is-active {
+  color: #0D5C46 !important;
+}
+
+.ng-shop-grid-btn svg {
+  display: block;
+}
+
+.ng-shop-sort-label {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+}
+
+.ng-shop-sort-pills {
+  gap: 8px !important;
+}
+
+.ng-shop-sort-pill {
+  height: 32px !important;
+  padding: 0 16px !important;
+  border-radius: 20px !important;
+  border: 1px solid #D1D5DB !important;
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+.ng-shop-sort-pill:hover {
+  border-color: #0D5C46 !important;
+  color: #0D5C46 !important;
+}
+
+.ng-shop-sort-pill.is-active {
+  border-color: #0D5C46 !important;
+  color: #0D5C46 !important;
+  font-weight: 500 !important;
+}
+
+.ng-shop-cat-popover {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ng-shop-cat-trigger {
+  height: 33px;
+  padding: 0 14px;
+  border-radius: 20px;
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ng-shop-cat-trigger:hover,
+.ng-shop-cat-trigger.is-active {
+  border-color: #0D5C46;
+  color: #0D5C46;
+}
+
+.ng-shop-cat-trigger.is-active {
+  font-weight: 500;
+}
+
+.ng-shop-cat-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+  padding: 6px;
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ng-shop-cat-popover.is-open .ng-shop-cat-menu {
+  display: flex;
+}
+
+.ng-shop-cat-item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #334155;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ng-shop-cat-item:hover {
+  background: #EAF6F2;
+  color: #0D5C46;
+}
+
+.ng-shop-cat-item.is-active {
+  background: #EAF6F2;
+  color: #0D5C46;
+  font-weight: 500;
+}
+
+.ng-shop-divider {
+  margin: 13px 0 16px 0 !important;
+}
+
+@media (max-width: 768px) {
+  .ng-shop-cat-menu {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .ng-shop-container {
+    padding: 0 10px;
+  }
+  .ng-shop-grid,
+  .ng-shop-grid[data-shop-cols="4"],
+  .ng-shop-grid[data-shop-cols="3"],
+  .ng-shop-grid[data-shop-cols="2"] {
+    gap: 10px;
+  }
+  .ng-shop-icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .ng-shop-cart-btn {
+    height: 32px;
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  .ng-shop-cart-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+}
