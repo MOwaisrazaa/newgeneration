@@ -126,18 +126,20 @@
         <!-- Prop 1: Customer Support -->
         <div class="trust-item reveal-on-scroll">
           <div class="trust-icon-wrapper" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
               <defs>
-                <linearGradient id="ngBenefitGradSupport" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <linearGradient id="ngBenefitGradSupport" x1="8" y1="8" x2="48" y2="48" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#176B4D"/>
                   <stop offset="100%" stop-color="#6ECB63"/>
                 </linearGradient>
               </defs>
-              <path d="M10 25V23C10 15.268 16.268 9 24 9C31.732 9 38 15.268 38 23V25" stroke="url(#ngBenefitGradSupport)" stroke-width="2" stroke-linecap="round"/>
-              <rect x="7" y="23" width="6" height="12" rx="3" stroke="url(#ngBenefitGradSupport)" stroke-width="2"/>
-              <rect x="35" y="23" width="6" height="12" rx="3" stroke="url(#ngBenefitGradSupport)" stroke-width="2"/>
-              <path d="M38 35C38 38.866 34.866 42 31 42H25" stroke="url(#ngBenefitGradSupport)" stroke-width="2" stroke-linecap="round"/>
-              <rect x="20" y="39.5" width="6" height="4" rx="2" stroke="url(#ngBenefitGradSupport)" stroke-width="1.8"/>
+              <path d="M12 28C12 19.163 19.163 12 28 12C36.837 12 44 19.163 44 28" stroke="url(#ngBenefitGradSupport)" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M44 28C44 36.837 36.837 44 28 44C21.6 44 16.08 40.24 13.52 34.8" stroke="url(#ngBenefitGradSupport)" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3.5 3.5"/>
+              <polyline points="9,24 12,28.5 16,25" stroke="url(#ngBenefitGradSupport)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 27V26C18 20.477 22.477 16 28 16C33.523 16 38 20.477 38 26V27" stroke="url(#ngBenefitGradSupport)" stroke-width="1.9" stroke-linecap="round"/>
+              <rect x="15.5" y="25.5" width="4.5" height="9" rx="2.25" stroke="url(#ngBenefitGradSupport)" stroke-width="1.85"/>
+              <rect x="36" y="25.5" width="4.5" height="9" rx="2.25" stroke="url(#ngBenefitGradSupport)" stroke-width="1.85"/>
+              <path d="M38 34.5C38 37.538 35.538 40 32.5 40H29" stroke="url(#ngBenefitGradSupport)" stroke-width="1.85" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="trust-text">
@@ -148,17 +150,18 @@
         <!-- Prop 2: Best Prices -->
         <div class="trust-item reveal-on-scroll">
           <div class="trust-icon-wrapper" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
               <defs>
-                <linearGradient id="ngBenefitGradPrices" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <linearGradient id="ngBenefitGradPrices" x1="8" y1="6" x2="48" y2="50" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#176B4D"/>
                   <stop offset="100%" stop-color="#6ECB63"/>
                 </linearGradient>
               </defs>
-              <path d="M24 7L27.9 10.1L32.8 9.6L34.7 14.2L39.3 16.1L38.8 21L41.9 24.9L38.8 28.8L39.3 33.7L34.7 35.6L32.8 40.2L27.9 39.7L24 42.8L20.1 39.7L15.2 40.2L13.3 35.6L8.7 33.7L9.2 28.8L6.1 24.9L9.2 21L8.7 16.1L13.3 14.2L15.2 9.6L20.1 10.1L24 7Z" stroke="url(#ngBenefitGradPrices)" stroke-width="2" stroke-linejoin="round"/>
-              <line x1="18.5" y1="30.5" x2="29.5" y2="19.5" stroke="url(#ngBenefitGradPrices)" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="19" cy="20" r="2.2" stroke="url(#ngBenefitGradPrices)" stroke-width="1.9"/>
-              <circle cx="29" cy="30" r="2.2" stroke="url(#ngBenefitGradPrices)" stroke-width="1.9"/>
+              <path d="M28 7L31.7 9.9L36.4 9.5L38.2 13.8L42.5 15.6L42.1 20.3L45 24L42.1 27.7L42.5 32.4L38.2 34.2L36.4 38.5L31.7 38.1L28 41L24.3 38.1L19.6 38.5L17.8 34.2L13.5 32.4L13.9 27.7L11 24L13.9 20.3L13.5 15.6L17.8 13.8L19.6 9.5L24.3 9.9L28 7Z" stroke="url(#ngBenefitGradPrices)" stroke-width="1.9" stroke-linejoin="round"/>
+              <line x1="22.5" y1="29.5" x2="33.5" y2="18.5" stroke="url(#ngBenefitGradPrices)" stroke-width="1.9" stroke-linecap="round"/>
+              <circle cx="23" cy="19.5" r="2.2" stroke="url(#ngBenefitGradPrices)" stroke-width="1.85"/>
+              <circle cx="33" cy="28.5" r="2.2" stroke="url(#ngBenefitGradPrices)" stroke-width="1.85"/>
+              <path d="M20.5 38.5V49L28 45L35.5 49V38.5" stroke="url(#ngBenefitGradPrices)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="trust-text">
@@ -169,18 +172,18 @@
         <!-- Prop 3: Secure Payment -->
         <div class="trust-item reveal-on-scroll">
           <div class="trust-icon-wrapper" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
               <defs>
-                <linearGradient id="ngBenefitGradSecure" x1="6" y1="8" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <linearGradient id="ngBenefitGradSecure" x1="7" y1="10" x2="49" y2="47" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#176B4D"/>
                   <stop offset="100%" stop-color="#6ECB63"/>
                 </linearGradient>
               </defs>
-              <path d="M26 36H10C7.791 36 6 34.209 6 32V15C6 12.791 7.791 11 10 11H34C36.209 11 38 12.791 38 15V21" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="6" y1="18" x2="38" y2="18" stroke="url(#ngBenefitGradSecure)" stroke-width="2"/>
-              <line x1="11" y1="27" x2="18" y2="27" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M34 22L41 25V31C41 35.8 37.9 39.7 34 41C30.1 39.7 27 35.8 27 31V25L34 22Z" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M31.2 31.2L33.2 33.2L37 29.2" stroke="url(#ngBenefitGradSecure)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 41H11C8.791 41 7 39.209 7 37V17C7 14.791 8.791 13 11 13H39C41.209 13 43 14.791 43 17V24" stroke="url(#ngBenefitGradSecure)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="7" y1="21" x2="43" y2="21" stroke="url(#ngBenefitGradSecure)" stroke-width="1.9"/>
+              <line x1="12.5" y1="31" x2="21.5" y2="31" stroke="url(#ngBenefitGradSecure)" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M39.5 25L47.5 28.2V35C47.5 40.4 44.1 44.8 39.5 46.5C34.9 44.8 31.5 40.4 31.5 35V28.2L39.5 25Z" stroke="url(#ngBenefitGradSecure)" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M36.2 35.4L38.6 37.8L43.2 33.2" stroke="url(#ngBenefitGradSecure)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="trust-text">

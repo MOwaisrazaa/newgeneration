@@ -79,8 +79,15 @@
   </div>
   @endif
 
+  @php
+    $isEmptyCheckoutPresentation = request()->routeIs('shopping-cart')
+      && session('error') === 'Your cart is empty or invalid.'
+      && (int) ($cartCount ?? 0) <= 0;
+    $hideStorefrontChrome = request()->routeIs('checkout') || $isEmptyCheckoutPresentation;
+  @endphp
+
   <!-- Header -->
-  @unless(request()->routeIs('checkout'))
+  @unless($hideStorefrontChrome)
     @include('newgeneration.partials.header')
   @endunless
 
@@ -93,7 +100,7 @@
     </div>
   @endif
 
-  @if (session('error') && !str_contains(strtolower((string) session('error')), 'sign in'))
+  @if (session('error') && !str_contains(strtolower((string) session('error')), 'sign in') && !$isEmptyCheckoutPresentation)
     <div style="max-width: 1200px; margin: 15px auto 0; padding: 0 15px;">
       <div style="background: rgba(231, 76, 60, 0.15); border-left: 4px solid #e74c3c; color: #e74c3c; padding: 12px 20px; border-radius: 8px; font-weight: 500;">
         <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> {{ session('error') }}
@@ -107,12 +114,12 @@
   </main>
 
   <!-- Footer -->
-  @unless(request()->routeIs('checkout'))
+  @unless($hideStorefrontChrome)
     @include('newgeneration.partials.footer')
   @endunless
 
   <!-- Floating WhatsApp Button -->
-  @unless(request()->routeIs('checkout'))
+  @unless($hideStorefrontChrome)
     @include('newgeneration.partials.whatsapp-float')
   @endunless
 

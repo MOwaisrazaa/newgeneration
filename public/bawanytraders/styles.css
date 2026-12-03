@@ -17650,6 +17650,217 @@ footer.ng-footer .ng-footer-attr-link {
   }
 }
 
+/* =====================================================
+   PHASE 24.3: EMPTY CHECKOUT STATE UI REDESIGN
+   ===================================================== */
+.ng-ec-page,
+.ng-ec-page *,
+.ng-ec-page *::before,
+.ng-ec-page *::after {
+  box-sizing: border-box;
+}
+
+.ng-ec-page {
+  background: #FFFFFF;
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ng-ec-header {
+  border-bottom: none !important;
+  height: 134px !important;
+}
+
+.ng-ec-band {
+  width: 100%;
+  min-height: 310px;
+  background: #F4F5F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  border: none;
+  box-shadow: none;
+}
+
+.ng-ec-band-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 100%;
+}
+
+.ng-ec-cart-svg {
+  width: 148px;
+  height: 148px;
+  display: block;
+}
+
+.ng-ec-title {
+  margin: 10px 0 18px 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #4B5E58;
+}
+
+.ng-ec-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: #009B80;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transform: none;
+  transition: background-color 0.15s ease;
+}
+
+.ng-ec-btn:hover {
+  background: #007F69;
+  color: #FFFFFF;
+  transform: none;
+}
+
+.ng-ec-bottom-white {
+  background: #FFFFFF;
+  width: 100%;
+}
+
+@media (max-width: 540px) {
+  .ng-ec-header {
+    height: 96px !important;
+  }
+  .ng-ec-band {
+    min-height: 270px;
+    padding: 28px 16px;
+  }
+  .ng-ec-cart-svg {
+    width: 120px;
+    height: 120px;
+  }
+  .ng-ec-title {
+    font-size: 21px;
+  }
+}
+
+/* =====================================================
+   PHASE 25: SERVICE BENEFITS SECTION REFINEMENT
+   ===================================================== */
+.trust-bar {
+  background: #FFFFFF !important;
+  padding: 16px 0 0 0 !important;
+  margin: 0 !important;
+}
+
+.trust-bar .container {
+  width: min(1320px, calc(100% - 46px)) !important;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.trust-bar .trust-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+.trust-bar .trust-item {
+  height: 102px !important;
+  min-height: 102px !important;
+  border-radius: 13px !important;
+  background: #E8F5F1 !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 21px !important;
+  padding: 14px 20px !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.trust-bar .trust-item:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.trust-bar .trust-icon-wrapper,
+.trust-bar .trust-icon-wrapper svg {
+  width: 56px !important;
+  height: 56px !important;
+  flex-shrink: 0 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+.trust-bar .trust-text h4 {
+  font-size: 21.5px !important;
+  font-weight: 500 !important;
+  line-height: 28px !important;
+  color: #1A1A1A !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 992px) {
+  .trust-bar .container {
+    width: calc(100% - 28px) !important;
+  }
+  .trust-bar .trust-item {
+    height: auto !important;
+    min-height: 86px !important;
+    gap: 14px !important;
+    padding: 12px 14px !important;
+  }
+  .trust-bar .trust-icon-wrapper,
+  .trust-bar .trust-icon-wrapper svg {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .trust-bar .trust-text h4 {
+    font-size: 16px !important;
+    line-height: 22px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .trust-bar .container {
+    width: calc(100% - 20px) !important;
+  }
+  .trust-bar .trust-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .trust-bar .trust-item {
+    flex-direction: column !important;
+    text-align: center !important;
+    min-height: 86px !important;
+    padding: 12px 6px !important;
+    gap: 6px !important;
+  }
+  .trust-bar .trust-icon-wrapper,
+  .trust-bar .trust-icon-wrapper svg {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .trust-bar .trust-text h4 {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+}
+
 @media (max-width: 380px) {
   .ng-shop-container {
     padding: 0 10px;

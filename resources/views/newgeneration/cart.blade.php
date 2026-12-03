@@ -3,6 +3,48 @@
 @section('title', 'Shopping Cart | New Generation')
 
 @section('content')
+@php
+  $isEmptyCheckoutRedirect = session('error') === 'Your cart is empty or invalid.' && (int) ($cartCount ?? 0) <= 0;
+@endphp
+
+@if($isEmptyCheckoutRedirect)
+  <div class="ng-ec-page">
+    <!-- Minimal Centered Logo Header -->
+    <div class="ng-co-header ng-ec-header" role="banner">
+      <div class="ng-co-header-inner">
+        <a href="{{ route('home') }}" class="ng-co-logo-link ng-ec-logo-link" aria-label="NEW GENERATION Home">
+          @php
+            $ecLogoPath = file_exists(public_path('bawanytraders/images/logo-dark.png'))
+              ? asset('bawanytraders/images/logo-dark.png')
+              : asset('bawanytraders/images/logo.png');
+          @endphp
+          <span class="ng-co-logo-mark ng-ec-logo-mark" style="-webkit-mask-image: url('{{ $ecLogoPath }}'); mask-image: url('{{ $ecLogoPath }}');" role="img" aria-label="NEW GENERATION"></span>
+          <span class="ng-co-logo-text" aria-hidden="true">
+            <span class="ng-co-logo-title ng-ec-logo-title">NEW</span>
+            <span class="ng-co-logo-subtitle ng-ec-logo-subtitle">GENERATION</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Full-Width Empty Cart Section -->
+    <section class="ng-ec-band" aria-label="Empty Shopping Cart">
+      <div class="ng-ec-band-inner">
+        <svg class="ng-ec-cart-svg" width="148" height="148" viewBox="0 0 148 148" fill="none" aria-hidden="true">
+          <path d="M22 30H38L52 96H114L126 48H42" stroke="#D1D5DB" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="116" r="7.5" stroke="#D1D5DB" stroke-width="5.5"/>
+          <circle cx="106" cy="116" r="7.5" stroke="#D1D5DB" stroke-width="5.5"/>
+          <line x1="70" y1="60" x2="94" y2="84" stroke="#D1D5DB" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="94" y1="60" x2="70" y2="84" stroke="#D1D5DB" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <h1 class="ng-ec-title">Your Cart Is Empty</h1>
+        <a href="{{ route('bawany.collection') }}" class="ng-ec-btn">Start Shopping</a>
+      </div>
+    </section>
+
+    <div class="ng-ec-bottom-white" aria-hidden="true"></div>
+  </div>
+@else
 
   <!-- BREADCRUMB -->
   <div class="breadcrumb-container" style="padding: 12px 0; background: var(--bg-light); border-bottom: 1px solid var(--border-color);">
@@ -77,5 +119,6 @@
       }
     }
   </style>
+@endif
 
 @endsection
